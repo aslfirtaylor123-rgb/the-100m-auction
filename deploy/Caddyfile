@@ -1,0 +1,6 @@
+# Replace auction.example.co.uk with your domain. Caddy gets HTTPS certificates automatically.
+# Use "reverse_proxy app:3000" with docker-compose, or "reverse_proxy 127.0.0.1:3000" on a plain server.
+auction.example.co.uk {
+	encode zstd gzip
+	reverse_proxy app:3000
+}

@@ -1,0 +1,24 @@
+{
+  "name": "the-100m-auction",
+  "version": "1.0.0",
+  "description": "The £100m Auction — a private multiplayer Premier League auction game for 2–10 managers.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test --test-concurrency=1 test/",
+    "refresh-data": "node src/cli/refresh.js",
+    "bots": "node scripts/bots.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

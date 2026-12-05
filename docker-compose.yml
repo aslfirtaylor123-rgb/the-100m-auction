@@ -1,0 +1,27 @@
+# docker compose up -d   (edit Caddyfile with your domain first; put secrets in .env)
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      TRUST_PROXY: "1"
+      DATABASE_PATH: /data/auction.db
+    volumes:
+      - auction-data:/data
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - app
+volumes:
+  auction-data:
+  caddy-data:

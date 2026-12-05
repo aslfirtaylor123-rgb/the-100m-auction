@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Data admin · The £100m Auction</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <main class="admin">
+    <header class="row-between">
+      <h1>Data admin</h1>
+      <a href="/" class="small">Back to the game</a>
+    </header>
+
+    <section class="card" id="login-card">
+      <form id="form-login" class="stack" style="max-width:360px">
+        <label>Admin password<input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+        <p class="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <div id="admin-body" hidden>
+      <section class="card">
+        <div class="row-between"><h2>Current ranking</h2><div class="actions">
+          <button class="btn btn-small" id="btn-refresh" type="button">Refresh from FPL now</button>
+          <button class="btn btn-small" id="btn-export" type="button">Export CSV</button>
+        </div></div>
+        <div id="status" class="small"></div>
+      </section>
+
+      <section class="card">
+        <h2>Positions</h2>
+        <p class="muted small">FPL only says Goalkeeper, Defender, Midfielder or Forward. Each player needs detailed positions (GK, RB, CB, LB, DM, CM, AM, RW, ST, LW). Players marked <span class="badge badge-amber">Review</span> have a provisional guess. Edits apply to rooms that start after you save; live games keep the snapshot they started with.</p>
+        <div class="filters">
+          <input id="q" type="search" placeholder="Search name or club">
+          <label class="check"><input type="checkbox" id="only-review" checked> Only players needing review</label>
+        </div>
+        <div class="table-scroll">
+          <table class="players" id="players">
+            <thead><tr><th>#</th><th>Player</th><th>Club</th><th>Pts</th><th>Positions</th><th>Source</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>CSV import</h2>
+        <p class="muted small">Columns: <code>player_id, fpl_code, name, club, fpl_points, minutes, positions</code>. Separate several positions with <code>|</code>, e.g. <code>RW|ST</code>. A sample is in <code>data/sample-players.csv</code>; Export CSV gives you the current list to edit.</p>
+        <form id="form-import" class="stack">
+          <label>Mode
+            <select name="mode">
+              <option value="positions">Correct positions only (match on player_id or fpl_code)</option>
+              <option value="dataset">Replace the whole player list (300+ rows, ranked by fpl_points, then minutes)</option>
+            </select>
+          </label>
+          <label id="season-wrap" hidden>Season label for this data<input name="season" placeholder="2026/27"></label>
+          <label>CSV file<input type="file" name="file" accept=".csv,text/csv"></label>
+          <label>…or paste CSV<textarea name="csv" rows="5" spellcheck="false"></textarea></label>
+          <button class="btn btn-primary" type="submit">Import</button>
+          <div id="import-result" class="small"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>

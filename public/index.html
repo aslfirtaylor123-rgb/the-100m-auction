@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1736">
+  <title>The £100m Auction</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" hidden>DEMO MODE: fictional players and clubs. This is not the current top 300.</div>
+
+  <!-- HOME -->
+  <main id="view-home" class="view home" hidden>
+    <header class="home-head">
+      <div class="crest" aria-hidden="true">£100m</div>
+      <h1>The £100m Auction</h1>
+      <p class="lede">Build a Premier League 4-3-3 with £100m. One real player at a time. You never know who's next.</p>
+      <p id="home-data" class="data-line"></p>
+    </header>
+
+    <div class="home-cards">
+      <section class="card" aria-labelledby="create-title">
+        <h2 id="create-title">Host a room</h2>
+        <form id="form-create" class="stack" autocomplete="off">
+          <label>Your name<input name="name" maxlength="20" required placeholder="e.g. Ben"></label>
+          <label>Team name<input name="team" maxlength="28" required placeholder="e.g. Ben's Bandits"></label>
+          <label id="passcode-wrap" hidden>Host passcode<input name="passcode" type="password" autocomplete="off"></label>
+          <div id="demo-wrap" class="demo-offer" hidden>
+            <p><strong>Live player data isn't available right now</strong> and there's no saved copy yet.</p>
+            <label class="check"><input type="checkbox" name="demo"> Use demo mode (fictional players, clearly labelled)</label>
+          </div>
+          <button class="btn btn-primary" type="submit">Create room</button>
+          <p class="form-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="join-title">
+        <h2 id="join-title">Join your mates</h2>
+        <form id="form-join" class="stack" autocomplete="off">
+          <label>Room code<input name="code" maxlength="8" required placeholder="ABCDE" autocapitalize="characters" spellcheck="false" class="code-input"></label>
+          <label>Your name<input name="name" maxlength="20" required></label>
+          <label>Team name<input name="team" maxlength="28" required></label>
+          <button class="btn btn-primary" type="submit">Join room</button>
+          <p class="form-error" role="alert"></p>
+        </form>
+        <p id="rejoin-last" class="muted small" hidden></p>
+      </section>
+    </div>
+    <footer class="home-foot muted small">No accounts needed. Your seat is saved in this browser. <a href="/admin">Data admin</a></footer>
+  </main>
+
+  <!-- LOBBY -->
+  <main id="view-lobby" class="view lobby" hidden>
+    <header class="lobby-head">
+      <p class="muted small">Room code</p>
+      <div class="room-code" id="lobby-code">-----</div>
+      <div class="invite">
+        <input id="invite-link" readonly aria-label="Invite link">
+        <button class="btn" id="btn-copy-invite" type="button">Copy link</button>
+        <button class="btn" id="btn-share-invite" type="button" hidden>Share</button>
+      </div>
+    </header>
+    <section class="card">
+      <div class="row-between">
+        <h2>Managers <span id="lobby-count" class="muted"></span></h2>
+        <button class="btn" id="btn-ready" type="button" aria-pressed="false">I'm ready</button>
+      </div>
+      <ul id="lobby-managers" class="manager-list"></ul>
+      <div id="host-controls" class="stack" hidden>
+        <button class="btn btn-primary btn-big" id="btn-start" type="button">Start the auction</button>
+        <p id="start-note" class="muted small"></p>
+      </div>
+      <p id="guest-note" class="muted small" hidden>Waiting for the host to start. Once it starts, the room locks to new managers.</p>
+      <p class="form-error" id="lobby-error" role="alert"></p>
+    </section>
+    <section class="card small">
+      <h2>Player data</h2>
+      <p id="lobby-data" class="data-line"></p>
+      <p id="lobby-poolcheck" class="small"></p>
+    </section>
+    <p class="center"><button class="btn btn-ghost small" id="btn-leave" type="button">Leave room</button></p>
+  </main>
+
+  <!-- GAME -->
+  <main id="view-game" class="view game" data-tab="auction" hidden>
+    <header class="topbar">
+      <div class="tb-left">
+        <span class="chip" id="tb-code" title="Room code"></span>
+        <span class="muted small" id="tb-lot"></span>
+        <span class="badge badge-amber" id="tb-paused" hidden>Paused</span>
+      </div>
+      <div class="tb-right">
+        <button class="btn btn-small" id="btn-pool-desktop" type="button">Player pool</button>
+        <button class="btn btn-small" id="btn-pause" type="button" hidden>Pause</button>
+        <span class="balance" id="tb-balance" title="Your money left"></span>
+      </div>
+    </header>
+
+    <div class="game-main">
+      <!-- Auction -->
+      <section class="panel panel-auction" id="panel-auction" aria-label="Auction">
+        <div class="lot" id="lot">
+          <div class="lot-stripe" id="lot-stripe"></div>
+          <div class="lot-body">
+            <div class="avatar" id="lot-avatar"><span id="lot-initials"></span><img id="lot-photo" alt="" hidden></div>
+            <div class="lot-info">
+              <p class="lot-meta"><span id="lot-club"></span></p>
+              <h2 class="lot-name" id="lot-name">Waiting…</h2>
+              <div class="pos-chips" id="lot-positions"></div>
+              <p class="lot-stats muted" id="lot-stats"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bidstate" aria-live="polite">
+          <div class="price-wrap">
+            <div class="price-label muted" id="price-label">Opening price</div>
+            <div class="price" id="price">£1m</div>
+          </div>
+          <div class="leader-wrap">
+            <div class="price-label muted">Leading</div>
+            <div class="leader" id="leader">No bids yet</div>
+            <div class="leader-team muted" id="leader-team"></div>
+          </div>
+          <div class="result" id="result" hidden></div>
+        </div>
+
+        <div class="clock" id="clock" role="timer" aria-label="Time left">
+          <div class="clock-bar"><div class="clock-fill" id="clock-fill"></div></div>
+          <div class="clock-secs" id="clock-secs">15</div>
+        </div>
+
+        <div class="controls" id="controls">
+          <p class="reason" id="reason" aria-live="polite"></p>
+          <p class="maxbid">Your max bid <strong id="maxbid">£0m</strong><span class="muted" id="slots-left"></span></p>
+          <div class="btn-row">
+            <button class="btn btn-pass" id="btn-pass" type="button" aria-keyshortcuts="P">Pass</button>
+            <button class="btn btn-bid" id="btn-bid" type="button" aria-keyshortcuts="B">Bid £1m</button>
+          </div>
+          <form class="jump" id="form-jump" autocomplete="off">
+            <label for="jump-amount" class="muted small">Jump bid</label>
+            <span class="jump-input"><span aria-hidden="true">£</span><input id="jump-amount" type="number" inputmode="numeric" min="1" step="1" aria-label="Custom bid in millions"><span aria-hidden="true">m</span></span>
+            <button class="btn btn-small" type="submit">Bid</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- My XI -->
+      <section class="panel panel-xi" id="panel-xi" aria-label="My XI">
+        <div class="row-between panel-head">
+          <h2 id="xi-title">My XI</h2>
+          <span class="muted small" id="xi-summary"></span>
+        </div>
+        <div class="pitch-wrap"><div class="pitch" id="my-pitch"></div></div>
+        <p class="muted small" id="xi-hint">Tap a signing, then tap another slot they can play to move or swap them.</p>
+      </section>
+
+      <!-- Activity -->
+      <section class="panel panel-activity" id="panel-activity" aria-label="Activity">
+        <h2 class="panel-head">Managers</h2>
+        <table class="standings" id="standings">
+          <thead><tr><th scope="col">Manager</th><th scope="col">XI</th><th scope="col">Left</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <h2 class="panel-head">Activity</h2>
+        <ol class="feed" id="feed"></ol>
+        <p class="data-line small" id="game-data"></p>
+      </section>
+
+      <!-- Pool -->
+      <section class="panel panel-pool" id="panel-pool" aria-label="Player pool">
+        <div class="row-between panel-head">
+          <h2>Player pool</h2>
+          <button class="btn btn-small btn-ghost" id="btn-close-pool" type="button" aria-label="Close player pool">Close</button>
+        </div>
+        <p class="muted small" id="pool-label"></p>
+        <div class="pool-filters">
+          <input id="pool-search" type="search" placeholder="Search players or clubs" aria-label="Search players">
+          <div class="seg" id="pool-pos" role="group" aria-label="Position filter"></div>
+          <div class="seg" id="pool-status" role="group" aria-label="Status filter"></div>
+        </div>
+        <ol class="pool-list" id="pool-list"></ol>
+      </section>
+    </div>
+
+    <nav class="tabbar" aria-label="Sections">
+      <button type="button" data-tab="auction" aria-keyshortcuts="1">Auction</button>
+      <button type="button" data-tab="xi" aria-keyshortcuts="2">My XI</button>
+      <button type="button" data-tab="pool" aria-keyshortcuts="3">Pool</button>
+      <button type="button" data-tab="activity" aria-keyshortcuts="4">Activity</button>
+    </nav>
+  </main>
+
+  <!-- FINAL -->
+  <main id="view-final" class="view final" hidden>
+    <header class="final-head">
+      <p class="muted small">Full time</p>
+      <h1>Final teams</h1>
+      <p id="final-record" class="record"></p>
+    </header>
+    <section class="card">
+      <div class="team-switch">
+        <button class="btn btn-small" id="btn-prev-team" type="button" aria-label="Previous team">‹</button>
+        <div class="team-chips" id="team-chips" role="tablist" aria-label="Teams"></div>
+        <button class="btn btn-small" id="btn-next-team" type="button" aria-label="Next team">›</button>
+      </div>
+      <div class="final-team-head">
+        <div><h2 id="final-team-name"></h2><p class="muted" id="final-team-sub"></p></div>
+        <button class="btn btn-primary" id="btn-download" type="button">Download image</button>
+      </div>
+      <div class="pitch-wrap"><div class="pitch" id="final-pitch"></div></div>
+    </section>
+    <section class="card">
+      <h2>Compare</h2>
+      <div class="table-scroll">
+        <table class="compare" id="compare">
+          <thead><tr><th scope="col">Team</th><th scope="col">Spent</th><th scope="col">Left</th><th scope="col">Priciest</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="data-line small" id="final-data"></p>
+    </section>
+  </main>
+
+  <!-- Messages -->
+  <div id="view-message" class="view message" hidden>
+    <div class="card center">
+      <h2 id="message-title"></h2>
+      <p id="message-body"></p>
+      <p><a class="btn" href="/">Back to start</a></p>
+    </div>
+  </div>
+
+  <div id="conn" class="conn" hidden role="status">Reconnecting…</div>
+  <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+
+  <script src="/socket.io/socket.io.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
