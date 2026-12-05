@@ -25,6 +25,7 @@ export function loadConfig(overrides = {}) {
     bidSeconds: num(env.BID_SECONDS, 15),
     extendSeconds: 5,
     resultMs: num(env.RESULT_PAUSE_MS, 3000),
+    jumpLockMs: num(env.JUMP_BID_LOCK_MS, 2000),
     trustProxy: env.TRUST_PROXY === '1',
     socketRatePerSec: num(env.SOCKET_RATE_PER_SEC, 10),
     showPhotos: env.SHOW_PLAYER_PHOTOS !== '0',

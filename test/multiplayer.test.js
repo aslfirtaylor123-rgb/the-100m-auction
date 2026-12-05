@@ -13,7 +13,7 @@ const fetchImpl = async () => ({ ok: true, status: 200, json: async () => boot }
 const quiet = { info() {}, warn() {}, error: console.error };
 
 async function startServer(extra = {}) {
-  const srv = createAppServer({ skipEnvFile: true, dbPath: ':memory:', fetchImpl, bidSeconds: 2, resultMs: 20, log: quiet, adminPassword: 'pw', hostPasscode: '', socketRatePerSec: 1000, ...extra });
+  const srv = createAppServer({ skipEnvFile: true, dbPath: ':memory:', fetchImpl, bidSeconds: 2, resultMs: 20, log: quiet, adminPassword: 'pw', hostPasscode: '', socketRatePerSec: 1000, jumpLockMs: 0, ...extra });
   await srv.data.refresh();
   await new Promise((r) => srv.server.listen(0, '127.0.0.1', r));
   srv.url = `http://127.0.0.1:${srv.server.address().port}`;

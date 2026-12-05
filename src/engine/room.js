@@ -46,7 +46,7 @@ export class Room {
       updatedAt: now(),
       status: 'lobby', // lobby | auction | finished
       hostId: null,
-      settings: { budget: BUDGET, bidSeconds: 15, extendSeconds: 5, resultMs: 3000, ...settings },
+      settings: { budget: BUDGET, bidSeconds: 15, extendSeconds: 5, resultMs: 3000, jumpLockMs: 2000, ...settings },
       managers: [],
       dataMeta: null,
       players: {},
@@ -64,6 +64,8 @@ export class Room {
       startedAt: null,
       finishedAt: null,
       stuck: null,
+      votes: {}, // voterId -> managerId whose XI they think is best
+      votesRevealed: false,
     };
     const room = new Room(state, { now, random });
     const res = room.join({ name, team });
@@ -424,6 +426,10 @@ export class Room {
     if (lot.leaderId === mid) return this.remember(mid, opId, fail("You're already the highest bidder.", 'leader'));
     if (lot.passed.includes(mid)) return this.remember(mid, opId, fail("You've passed on this player.", 'passed'));
     if (!Number.isInteger(amount) || amount < 1) return this.remember(mid, opId, fail('Bids must be whole £1m amounts.'));
+    if (lot.lockedUntil && this.now() < lot.lockedUntil) {
+      const leader = this.manager(lot.leaderId);
+      return this.remember(mid, opId, fail(`${leader?.name || 'Someone'} just jumped to ${fmtM(lot.price)}. Bidding reopens in a moment.`, 'jump_lock'));
+    }
     const next = this.nextBid();
     if (amount < next) {
       // A stale tap: the price moved before this reached us. Never bump it silently.
@@ -435,12 +441,20 @@ export class Room {
     if (amount > max) return this.remember(mid, opId, fail(this.budgetReason(m), 'budget'));
 
     const now = this.now();
+    const isJump = amount > next;
     lot.price = amount;
     lot.leaderId = mid;
-    lot.bids.push({ managerId: mid, amount, at: now });
+    lot.bids.push({ managerId: mid, amount, at: now, jump: isJump });
     const extendMs = this.s.settings.extendSeconds * 1000;
     if (lot.deadline - now < extendMs) lot.deadline = now + extendMs;
-    const entry = this.log('bid', `${m.name} bid ${fmtM(amount)} for ${p.name}`, { managerId: mid, playerId: p.id, amount });
+    const lockMs = this.s.settings.jumpLockMs ?? 2000;
+    if (isJump && lockMs > 0) {
+      // A jump bid freezes bidding briefly so everyone sees the new price,
+      // and leaves at least the usual late-bid window once bidding reopens.
+      lot.lockedUntil = now + lockMs;
+      lot.deadline = Math.max(lot.deadline, lot.lockedUntil + extendMs);
+    }
+    const entry = this.log('bid', `${m.name} ${isJump ? 'jumped to' : 'bid'} ${fmtM(amount)} for ${p.name}`, { managerId: mid, playerId: p.id, amount, jump: isJump });
     this.checkEarlyFinish();
     this.touch();
     return this.remember(mid, opId, { ok: true, entry });
@@ -573,6 +587,8 @@ export class Room {
       if (lot.phase === 'bidding') {
         lot.remainingMs = Math.max(0, lot.deadline - now);
         lot.deadline = null;
+        lot.lockRemainingMs = lot.lockedUntil ? Math.max(0, lot.lockedUntil - now) : 0;
+        lot.lockedUntil = null;
       } else {
         lot.remainingMs = Math.max(0, lot.resultUntil - now);
         lot.resultUntil = null;
@@ -592,8 +608,11 @@ export class Room {
     this.s.paused = false;
     if (lot) {
       const remaining = lot.remainingMs ?? 0;
-      if (lot.phase === 'bidding') lot.deadline = now + Math.max(remaining, 1000);
-      else lot.resultUntil = now + remaining;
+      if (lot.phase === 'bidding') {
+        lot.deadline = now + Math.max(remaining, 1000);
+        lot.lockedUntil = lot.lockRemainingMs ? now + lot.lockRemainingMs : null;
+        lot.lockRemainingMs = 0;
+      } else lot.resultUntil = now + remaining;
       lot.remainingMs = null;
     }
     this.log('resume', 'The host resumed the auction');
@@ -622,6 +641,63 @@ export class Room {
     return { ok: true };
   }
 
+  // ---------- voting (after full time) ----------
+  /** Vote for the best XI. You can't vote for your own team; you can change your vote until results are revealed. */
+  vote(mid, targetId) {
+    if (this.s.status !== 'finished') return fail('Voting opens when every XI is complete.');
+    const voter = this.manager(mid);
+    if (!voter) return fail('Unknown manager.');
+    const votes = (this.s.votes ||= {});
+    if (this.s.votesRevealed) return fail('Voting has closed. The results are in.');
+    if (targetId === mid) return fail("You can't vote for your own team.", 'self_vote');
+    const target = this.manager(targetId);
+    if (!target) return fail('Pick one of the teams in this room.');
+    const changed = votes[mid] && votes[mid] !== targetId;
+    votes[mid] = targetId;
+    this.log('vote', `${voter.name} ${changed ? 'changed their vote' : 'voted'}`, { managerId: mid });
+    if (this.s.managers.every((m) => votes[m.id])) this.closeVoting('Everyone has voted.');
+    this.touch();
+    return { ok: true };
+  }
+
+  revealVotes(byId) {
+    if (!this.isHost(byId)) return fail('Only the host can reveal the results early.');
+    if (this.s.status !== 'finished') return fail('Voting opens when every XI is complete.');
+    if (this.s.votesRevealed) return { ok: true };
+    if (!Object.keys(this.s.votes || {}).length) return fail('Nobody has voted yet.');
+    this.closeVoting('The host revealed the results.');
+    this.touch();
+    return { ok: true };
+  }
+
+  voteTally() {
+    const tally = Object.fromEntries(this.s.managers.map((m) => [m.id, 0]));
+    for (const t of Object.values(this.s.votes || {})) if (t in tally) tally[t]++;
+    return tally;
+  }
+
+  closeVoting(why) {
+    this.s.votesRevealed = true;
+    const tally = this.voteTally();
+    const top = Math.max(...Object.values(tally));
+    const winners = this.s.managers.filter((m) => tally[m.id] === top && top > 0);
+    const names = winners.map((m) => `${m.team} (${m.name})`).join(' and ');
+    this.log('votes', `${why} ${winners.length > 1 ? `It's a tie: ${names}` : `Best XI: ${names}`} with ${top} vote${top === 1 ? '' : 's'}.`);
+  }
+
+  votingView() {
+    const votes = this.s.votes || {};
+    const base = {
+      revealed: !!this.s.votesRevealed,
+      voted: Object.keys(votes).filter((id) => this.manager(id)),
+      total: this.s.managers.length,
+    };
+    if (!this.s.votesRevealed) return base;
+    const tally = this.voteTally();
+    const top = Math.max(...Object.values(tally));
+    return { ...base, tally, ballots: votes, winners: top > 0 ? Object.keys(tally).filter((id) => tally[id] === top) : [] };
+  }
+
   // ---------- views ----------
   lotView() {
     const lot = this.s.lot;
@@ -637,6 +713,8 @@ export class Room {
       bidCount: lot.bids.length,
       deadline: lot.deadline,
       remainingMs: lot.remainingMs,
+      lockedUntil: lot.lockedUntil || null,
+      lockMs: this.s.settings.jumpLockMs ?? 2000,
       resultUntil: lot.resultUntil,
       result: lot.result,
       bidSeconds: this.s.settings.bidSeconds,
@@ -674,6 +752,7 @@ export class Room {
       startedAt: s.startedAt,
       finishedAt: s.finishedAt,
       stuck: s.stuck,
+      voting: s.status === 'finished' ? this.votingView() : null,
     };
   }
 
@@ -688,6 +767,7 @@ export class Room {
       emptySlots: this.emptySlots(m),
       maxBid: this.maxBid(m),
       complete: this.isComplete(m),
+      myVote: (this.s.votes || {})[mid] || null,
     };
     if (this.s.status !== 'auction' || !lot) return { ...base, canBid: false, canPass: false, reason: '' };
     const elig = lot.eligible[mid] || { ok: false, reason: '' };

@@ -212,6 +212,15 @@
       </div>
       <div class="pitch-wrap"><div class="pitch" id="final-pitch"></div></div>
     </section>
+    <section class="card" id="vote-card" aria-labelledby="vote-title">
+      <div class="row-between">
+        <h2 id="vote-title">Vote for the best XI</h2>
+        <button class="btn btn-small" id="btn-reveal" type="button" hidden>Reveal results now</button>
+      </div>
+      <p class="small" id="vote-status" aria-live="polite"></p>
+      <div class="vote-options" id="vote-options" role="group" aria-label="Teams you can vote for"></div>
+      <ol class="vote-results" id="vote-results" hidden></ol>
+    </section>
     <section class="card">
       <h2>Compare</h2>
       <div class="table-scroll">

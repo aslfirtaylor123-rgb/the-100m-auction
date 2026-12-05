@@ -193,6 +193,8 @@ export function createAppServer(overrides = {}) {
     on('pause', () => rooms.act(code, (r) => r.pause(managerId)));
     on('resume', () => rooms.act(code, (r) => r.resume(managerId)));
     on('move', (p) => rooms.act(code, (r) => r.move(managerId, String(p.playerId || ''), String(p.slot || ''))));
+    on('vote', (p) => rooms.act(code, (r) => r.vote(managerId, String(p.managerId || ''))));
+    on('revealVotes', () => rooms.act(code, (r) => r.revealVotes(managerId)));
     on('claim', (p) => rooms.act(code, (r) => r.createClaim(managerId, String(p.managerId || ''))));
     on('kick', (p) => {
       const target = String(p.managerId || '');

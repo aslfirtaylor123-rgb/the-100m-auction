@@ -215,6 +215,7 @@ label.check input { width: auto; min-height: 0; }
 .leader-team { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.9rem; }
 .flash { animation: flash 0.5s ease-out; }
 @keyframes flash { from { background: rgba(34, 197, 94, 0.35); } to { background: var(--navy-950); } }
+.bidstate.jumped { border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber) inset; }
 .result {
   position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 10px; border-radius: var(--radius);
   font-size: clamp(1.2rem, 5vw, 1.6rem); font-weight: 900; background: rgba(5, 12, 32, 0.96);
@@ -362,3 +363,17 @@ button.slot { cursor: pointer; appearance: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- voting ---------- */
+.vote-options { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin-top: 10px; }
+.vote-btn {
+  appearance: none; text-align: left; font: inherit; color: var(--text); cursor: pointer; min-height: 56px;
+  background: var(--navy-800); border: 2px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px;
+}
+.vote-btn span { color: var(--muted); font-size: 0.85rem; }
+.vote-btn[aria-pressed="true"] { border-color: var(--green); background: rgba(34, 197, 94, 0.15); }
+.vote-btn[aria-pressed="true"]::after { content: "Your vote"; color: #86efac; font-size: 0.78rem; font-weight: 800; }
+.vote-results { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.vote-results li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--navy-800); border: 1px solid var(--line); }
+.vote-results li.winner { border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+.vote-count { font-size: 1.6rem; font-weight: 900; font-variant-numeric: tabular-nums; }

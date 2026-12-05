@@ -110,7 +110,7 @@ test('a late bid restores the countdown to five seconds', () => {
 });
 
 test('simultaneous "Bid £8m" taps: first valid one wins, stale tap is rejected, not raised', () => {
-  const { room, ids } = startedRoom({ managers: 3 });
+  const { room, ids } = startedRoom({ managers: 3, settings: { jumpLockMs: 0 } });
   const [a, b, c] = ids;
   const lotNo = room.s.lot.no;
   room.bid(c, { lotNo, amount: 7 });
@@ -129,7 +129,7 @@ test('simultaneous "Bid £8m" taps: first valid one wins, stale tap is rejected,
 });
 
 test('leader cannot outbid themselves or withdraw; outbid manager can bid again', () => {
-  const { room, ids } = startedRoom({ managers: 3 });
+  const { room, ids } = startedRoom({ managers: 3, settings: { jumpLockMs: 0 } });
   const [a, b] = ids;
   const lotNo = room.s.lot.no;
   room.bid(a, { lotNo, amount: 3 });
@@ -364,4 +364,96 @@ test('a full 10-manager game with random bidders ends with every XI legal and mo
   }
   assert.equal(Object.keys(room.s.sold).length, 110);
   assert.ok(spent > 110);
+});
+
+test('a jump bid freezes bidding for 2 seconds, then reopens with at least 5 seconds left', () => {
+  const { room, ids, now } = startedRoom({ managers: 3 });
+  const [a, b, c] = ids;
+  const lotNo = room.s.lot.no;
+  // A normal +£1m bid does not freeze anything.
+  assert.equal(room.bid(a, { lotNo, amount: 1 }).ok, true);
+  assert.equal(room.s.lot.lockedUntil ?? null, null);
+  now.advance(12_500); // 2.5s left on the clock
+  // B jumps from £2m (the minimum) to £8m.
+  assert.equal(room.bid(b, { lotNo, amount: 8 }).ok, true);
+  assert.equal(room.s.lot.lockedUntil - now(), 2000);
+  assert.equal(room.s.lot.deadline - now(), 7000, 'lock + the usual 5 seconds');
+  assert.match(room.s.activity.at(-1).text, /jumped to £8m/);
+  // During the freeze nobody can bid, even the exact next amount.
+  now.advance(1999);
+  const blocked = room.bid(c, { lotNo, amount: 9 });
+  assert.equal(blocked.code, 'jump_lock');
+  assert.match(blocked.error, /just jumped to £8m/);
+  // Passing is still allowed during the freeze.
+  assert.equal(room.pass(a, { lotNo }).ok, true);
+  now.advance(1);
+  assert.equal(room.bid(c, { lotNo, amount: 9 }).ok, true, 'bidding reopens after 2 seconds');
+});
+
+test('pausing during a jump-bid freeze keeps the rest of the freeze for after resume', () => {
+  const { room, ids, now } = startedRoom({ managers: 3 });
+  const [host, b, c] = ids;
+  const lotNo = room.s.lot.no;
+  room.bid(b, { lotNo, amount: 5 });
+  now.advance(500);
+  room.pause(host);
+  now.advance(30_000);
+  room.resume(host);
+  assert.equal(room.s.lot.lockedUntil - now(), 1500);
+  assert.equal(room.bid(c, { lotNo, amount: 6 }).code, 'jump_lock');
+});
+
+function finishedRoom(managers = 3) {
+  const { room, ids, now } = startedRoom({ managers, settings: { jumpLockMs: 0 } });
+  let guard = 0;
+  while (room.s.status === 'auction' && guard++ < 2000) {
+    const lot = room.s.lot;
+    if (lot.phase === 'bidding') {
+      const buyer = ids.find((id) => room.youView(id).canBid);
+      if (buyer) room.bid(buyer, { lotNo: lot.no, amount: 1 });
+      for (const id of ids) if (room.s.lot.phase === 'bidding' && room.youView(id).canPass) room.pass(id, { lotNo: lot.no });
+    }
+    now.advance(20_000);
+    room.tick();
+  }
+  assert.equal(room.s.status, 'finished');
+  return { room, ids };
+}
+
+test('voting: no voting for your own team, changeable, results hidden until everyone votes', () => {
+  const { room, ids } = finishedRoom(3);
+  const [a, b, c] = ids;
+  assert.equal(room.vote(a, a).code, 'self_vote');
+  assert.equal(room.vote(a, a).error, "You can't vote for your own team.");
+  assert.equal(room.vote(a, 'nobody').ok, false);
+  assert.equal(room.vote(a, b).ok, true);
+  assert.equal(room.vote(a, c).ok, true, 'can change vote');
+  assert.equal(room.youView(a).myVote, c);
+  let view = room.publicView().voting;
+  assert.equal(view.revealed, false);
+  assert.equal(view.tally, undefined, 'no tally leaks before reveal');
+  assert.deepEqual(view.voted, [a]);
+  room.vote(b, c);
+  room.vote(c, a);
+  view = room.publicView().voting;
+  assert.equal(view.revealed, true, 'auto-reveals once everyone has voted');
+  assert.equal(view.tally[c], 2);
+  assert.deepEqual(view.winners, [c]);
+  assert.equal(room.vote(a, b).ok, false, 'voting closes after the reveal');
+  assert.match(room.s.activity.at(-1).text, /Best XI: Team 2 \(M2\) with 2 votes/);
+});
+
+test('voting: host can reveal early; ties are shown as ties; not before full time', () => {
+  const { room: live, ids: liveIds } = startedRoom({ managers: 2 });
+  assert.equal(live.vote(liveIds[0], liveIds[1]).ok, false);
+  const { room, ids } = finishedRoom(4);
+  const [host, b, c, d] = ids;
+  assert.equal(room.revealVotes(host).ok, false, 'nothing to reveal yet');
+  room.vote(b, c);
+  room.vote(c, b);
+  assert.equal(room.revealVotes(b).ok, false, 'only the host');
+  assert.equal(room.revealVotes(host).ok, true);
+  const view = room.publicView().voting;
+  assert.deepEqual(new Set(view.winners), new Set([b, c]));
+  assert.match(room.s.activity.at(-1).text, /It's a tie/);
 });

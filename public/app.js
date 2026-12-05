@@ -203,6 +203,7 @@ function enterRoom(code, saved) {
   });
   socket.on('you', (y) => {
     S.you = y;
+    if (S.view === 'final') renderVoting();
     if (S.view === 'game') {
       renderControls();
       renderTopbar();
@@ -470,14 +471,26 @@ function renderControls() {
   const bid = $('btn-bid');
   const pass = $('btn-pass');
   bid.textContent = `Bid ${fmtM(next)}`;
-  const canBid = !!y?.canBid && lot?.phase === 'bidding';
+  const locked = jumpLocked(lot);
+  const canBid = !!y?.canBid && lot?.phase === 'bidding' && !locked;
   const canPass = !!y?.canPass && lot?.phase === 'bidding';
   bid.disabled = !canBid;
+  document.querySelector('.bidstate')?.classList.toggle('jumped', locked);
   pass.disabled = !canPass;
   const reason = $('reason');
   let text = y?.reason || '';
   if (!text && lot?.phase === 'bidding' && canBid) text = lot.leaderId ? `Bid ${fmtM(next)} to lead, or pass. Passing is final for this player.` : 'Bidding opens at £1m. Passing is final for this player.';
   if (lot?.phase === 'result') text = 'Next player coming up…';
+  clearTimeout(S.lockTimer);
+  if (locked) {
+    // Don't rely on animation frames (paused in background tabs): wake up when the freeze ends.
+    S.lockTimer = setTimeout(renderControls, Math.min(1000, Math.max(30, lot.lockedUntil - serverNow() + 30)));
+  }
+  if (locked && !y?.isLeader && lot?.phase === 'bidding') {
+    const who = S.room.managers.find((m) => m.id === lot.leaderId);
+    const secs = Math.max(1, Math.ceil((lot.lockedUntil - serverNow()) / 1000));
+    text = `Jump bid! ${who?.name || 'Someone'} went to ${fmtM(lot.price)}. Bidding reopens in ${secs}s…`;
+  }
   if (!y && S.room?.status === 'auction') text = "You're not one of the managers in this game.";
   reason.textContent = text;
   reason.classList.toggle('ok', !y?.reason || lot?.phase !== 'bidding');
@@ -492,8 +505,21 @@ function renderControls() {
   $('form-jump').querySelector('button').disabled = !canBid;
 }
 
+/** True while bidding is frozen after a jump bid (server enforces it too). */
+function jumpLocked(lot) {
+  return !!(lot && lot.phase === 'bidding' && !S.room?.paused && lot.lockedUntil && lot.lockedUntil > serverNow());
+}
+
 function frame() {
   const lot = S.room?.lot;
+  if (S.view === 'game' && lot) {
+    // Re-render controls as the jump-bid freeze counts down and ends.
+    const lockKey = jumpLocked(lot) ? Math.ceil((lot.lockedUntil - serverNow()) / 1000) : 0;
+    if (lockKey !== S.lockKey) {
+      S.lockKey = lockKey;
+      renderControls();
+    }
+  }
   const clock = $('clock');
   if (S.view === 'game' && lot) {
     const total = (lot.bidSeconds || 15) * 1000;
@@ -516,6 +542,7 @@ async function doBid(amount) {
   const lot = S.room?.lot;
   const y = S.you;
   if (!lot || !y?.canBid || lot.phase !== 'bidding') return;
+  if (jumpLocked(lot)) return toast('Jump bid just went in. Bidding reopens in a moment.', true);
   if (!Number.isInteger(amount) || amount < lot.price + 1) return toast(`The next bid is at least ${fmtM(lot.price + 1)}.`, true);
   if (amount > y.maxBid) return toast(`Your max bid is ${fmtM(y.maxBid)}.`, true);
   const key = `${lot.no}:${lot.price}`;
@@ -744,6 +771,7 @@ function renderFinal() {
     })
     .join('');
   $('final-data').innerHTML = dataLine(r.dataMeta);
+  renderVoting();
   document.querySelector('#team-chips [aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
@@ -903,3 +931,56 @@ document.addEventListener('keydown', (e) => {
 
 frame();
 boot();
+
+// ---------------------------------------------------------------- voting
+function renderVoting() {
+  const r = S.room;
+  const v = r?.voting;
+  if (!v) return;
+  const teamOf = (id) => r.managers.find((m) => m.id === id);
+  const myVote = S.you?.myVote || null;
+  const isHost = r.hostId === S.me;
+  const options = $('vote-options');
+  const results = $('vote-results');
+  $('btn-reveal').hidden = !isHost || v.revealed || !v.voted.length;
+  if (!v.revealed) {
+    results.hidden = true;
+    options.hidden = false;
+    const mine = myVote ? teamOf(myVote) : null;
+    $('vote-status').innerHTML =
+      `<strong>${v.voted.length} of ${v.total}</strong> have voted. Results stay hidden until everyone has voted${isHost ? ' or you reveal them' : ''}. ` +
+      (mine ? `You voted for <strong>${esc(mine.team)}</strong>. You can change it until the results are out.` : "Pick the best XI. You can't vote for your own team.");
+    options.innerHTML = r.managers
+      .filter((m) => m.id !== S.me)
+      .map((m) => `<button type="button" class="vote-btn" data-vote="${esc(m.id)}" aria-pressed="${m.id === myVote}"><strong>${esc(m.team)}</strong><span>${esc(m.name)}</span></button>`)
+      .join('');
+    return;
+  }
+  options.hidden = true;
+  results.hidden = false;
+  const winners = new Set(v.winners || []);
+  $('vote-status').innerHTML = winners.size
+    ? `${winners.size > 1 ? "It's a tie!" : 'Best XI:'} <strong>${[...winners].map((id) => esc(teamOf(id)?.team)).join(' and ')}</strong>`
+    : 'No votes were cast.';
+  const votersFor = (id) => Object.entries(v.ballots || {}).filter(([, t]) => t === id).map(([voter]) => teamOf(voter)?.name).filter(Boolean);
+  results.innerHTML = [...r.managers]
+    .sort((a, b) => (v.tally[b.id] || 0) - (v.tally[a.id] || 0))
+    .map((m) => {
+      const n = v.tally[m.id] || 0;
+      const from = votersFor(m.id);
+      return `<li class="${winners.has(m.id) ? 'winner' : ''}"><span><strong>${esc(m.team)}</strong> <span class="muted">${esc(m.name)}</span>${winners.has(m.id) ? ' <span class="badge badge-green">Winner</span>' : ''}<br><span class="muted small">${from.length ? `Votes from ${from.map(esc).join(', ')}` : 'No votes'}</span></span><span class="vote-count">${n}</span></li>`;
+    })
+    .join('');
+}
+
+$('vote-options').addEventListener('click', async (e) => {
+  const id = e.target.closest('[data-vote]')?.dataset.vote;
+  if (!id) return;
+  const res = await send('vote', { managerId: id });
+  if (!res.ok) toast(res.error, true);
+});
+$('btn-reveal').addEventListener('click', async () => {
+  if (!confirm('Reveal the results now? Anyone who has not voted will miss out.')) return;
+  const res = await send('revealVotes', {});
+  if (!res.ok) toast(res.error, true);
+});
