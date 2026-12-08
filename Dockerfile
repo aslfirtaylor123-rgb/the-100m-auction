@@ -6,6 +6,7 @@ RUN npm ci --omit=dev
 COPY src ./src
 COPY public ./public
 COPY data/positions-seed.csv data/sample-players.csv ./data/
+COPY data/modes ./data/modes
 # The SQLite file lives on a mounted volume at /data (a Railway volume, or the
 # docker-compose named volume). No VOLUME line: Railway rejects it.
 ENV DATABASE_PATH=/data/auction.db
