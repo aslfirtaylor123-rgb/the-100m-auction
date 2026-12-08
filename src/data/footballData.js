@@ -1,6 +1,7 @@
-// Optional detailed-position provider: football-data.org v4 (free tier covers the
-// Premier League; needs a free API key in FOOTBALL_DATA_API_KEY). One request returns
-// every PL squad. Squad "position" values are used only when they are detailed
+// Optional detailed-position provider: football-data.org v4 (the free tier covers the
+// Premier League, La Liga, Serie A, Ligue 1 and the Bundesliga; needs a free API key in
+// FOOTBALL_DATA_API_KEY). One request returns every squad in a competition.
+// Squad "position" values are used only when they are detailed
 // (e.g. "Right-Back"); broad ones ("Defence") are ignored and the player stays flagged.
 
 import { fetchJson, normName } from './fpl.js';
@@ -9,8 +10,8 @@ import { mapProviderPosition } from './positions.js';
 export const FD_SOURCE = 'football-data.org';
 const TLA_ALIASES = { NFO: ['NOT', 'NFO'], WHU: ['WHU'], BHA: ['BHA', 'BRI'], TOT: ['TOT'], MUN: ['MUN'], MCI: ['MCI'] };
 
-export async function fetchFootballDataSquads(key, { fetchImpl, season } = {}) {
-  const url = `https://api.football-data.org/v4/competitions/PL/teams${season ? `?season=${season}` : ''}`;
+export async function fetchFootballDataSquads(key, { fetchImpl, season, competition = 'PL' } = {}) {
+  const url = `https://api.football-data.org/v4/competitions/${encodeURIComponent(competition)}/teams${season ? `?season=${season}` : ''}`;
   const json = await fetchJson(url, { fetchImpl, headers: { 'X-Auth-Token': key } });
   if (!Array.isArray(json?.teams)) throw new Error('football-data.org returned no teams');
   return json.teams.map((t) => ({

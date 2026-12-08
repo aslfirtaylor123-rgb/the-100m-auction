@@ -9,6 +9,7 @@ import {
 } from '../shared/formation.js';
 import { fmtM } from '../shared/money.js';
 import { checkRoomFeasibility, checkPoolForRoomSize } from './feasibility.js';
+import { DEFAULT_MODE, MODE_BY_ID, isMode } from '../shared/modes.js';
 
 export const MIN_MANAGERS = 2;
 export const MAX_MANAGERS = 10;
@@ -38,10 +39,11 @@ export class Room {
     this.random = random;
   }
 
-  static create({ code, name, team, settings, now = Date.now, random }) {
+  static create({ code, name, team, settings, mode = DEFAULT_MODE, now = Date.now, random }) {
     const state = {
       v: 1,
       code,
+      mode: isMode(mode) ? mode : DEFAULT_MODE, // chosen by the host in the lobby; locked at start
       createdAt: now(),
       updatedAt: now(),
       status: 'lobby', // lobby | auction | finished
@@ -215,6 +217,26 @@ export class Room {
     return { ok: true };
   }
 
+  /** Host-only, lobby-only. Changing mode clears everyone else's ready state. */
+  setMode(byId, modeId) {
+    if (!this.manager(byId)) return fail('Unknown manager.');
+    if (!this.isHost(byId)) return fail('Only the host can change the game mode.', 'not_host');
+    if (this.s.status !== 'lobby') return fail('The game mode is locked once the auction starts.', 'locked');
+    if (!isMode(modeId)) return fail('Unknown game mode.', 'bad_mode');
+    if (this.s.mode === modeId) return { ok: true };
+    this.s.mode = modeId;
+    let cleared = 0;
+    for (const m of this.s.managers) {
+      if (m.id !== this.s.hostId && m.ready) {
+        m.ready = false;
+        cleared++;
+      }
+    }
+    this.log('mode', `The host switched the game to ${MODE_BY_ID[modeId].name}.${cleared ? " Everyone needs to tap I'm ready again." : ''}`, { mode: modeId });
+    this.touch();
+    return { ok: true, cleared };
+  }
+
   // ---------- starting ----------
   /**
    * @param {string} byId
@@ -227,6 +249,10 @@ export class Room {
     if (ready.length < MIN_MANAGERS) return fail(`You need at least ${MIN_MANAGERS} ready managers to start.`);
     if (ready.length > MAX_MANAGERS) return fail(`A room can have at most ${MAX_MANAGERS} managers.`);
     if (!snapshot || !snapshot.players?.length) return fail('No player data is available yet.');
+    const mode = this.s.mode || DEFAULT_MODE;
+    if (snapshot.meta?.mode && snapshot.meta.mode !== mode) {
+      return fail(`That player pool belongs to a different game mode. Expected ${MODE_BY_ID[mode].name}.`, 'wrong_pool');
+    }
 
     const players = {};
     for (const p of snapshot.players) players[p.id] = p;
@@ -250,7 +276,7 @@ export class Room {
     }
     this.s.players = players;
     this.s.ranking = ids;
-    this.s.dataMeta = { ...snapshot.meta, unplayable: unplayable.length };
+    this.s.dataMeta = { ...snapshot.meta, mode, modeName: MODE_BY_ID[mode].name, modeKind: MODE_BY_ID[mode].kind, unplayable: unplayable.length };
     this.s.draw = this.shuffle(poolIds);
     this.s.aside = [];
     this.s.sold = {};
@@ -258,7 +284,7 @@ export class Room {
     this.s.startedAt = this.now();
     this.s.claims = {};
     for (const m of dropped) this.log('leave', `${m.name} wasn't ready and was left out`, { managerId: m.id });
-    this.log('start', `The auction is under way with ${ready.length} managers. Seats are now locked.`);
+    this.log('start', `The transfer window is open: ${MODE_BY_ID[mode].name}, ${ready.length} managers. Seats and the player pool are now locked.`);
     this.startNextLot();
     this.touch();
     return { ok: true };
@@ -738,6 +764,7 @@ export class Room {
     const s = this.s;
     return {
       code: s.code,
+      mode: s.mode || DEFAULT_MODE,
       status: s.status,
       hostId: s.hostId,
       paused: s.paused,

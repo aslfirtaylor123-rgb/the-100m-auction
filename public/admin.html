@@ -26,8 +26,15 @@
 
     <div id="admin-body" hidden>
       <section class="card">
+        <label style="max-width:420px">Game mode
+          <select id="admin-mode"></select>
+        </label>
+        <div id="modes-summary" class="small" style="margin-top:10px"></div>
+      </section>
+
+      <section class="card">
         <div class="row-between"><h2>Current ranking</h2><div class="actions">
-          <button class="btn btn-small" id="btn-refresh" type="button">Refresh from FPL now</button>
+          <button class="btn btn-small" id="btn-refresh" type="button">Refresh now</button>
           <button class="btn btn-small" id="btn-export" type="button">Export CSV</button>
         </div></div>
         <div id="status" class="small"></div>
@@ -35,14 +42,14 @@
 
       <section class="card">
         <h2>Positions</h2>
-        <p class="muted small">FPL only says Goalkeeper, Defender, Midfielder or Forward. Each player needs detailed positions (GK, RB, CB, LB, DM, CM, AM, RW, ST, LW). Players marked <span class="badge badge-amber">Review</span> have a provisional guess. Edits apply to rooms that start after you save; live games keep the snapshot they started with.</p>
+        <p class="muted small">Sources often give only Goalkeeper, Defender, Midfielder or Forward. Each player needs detailed positions (GK, RB, CB, LB, DM, CM, AM, RW, ST, LW). Players marked <span class="badge badge-amber">Review</span> have a provisional guess. Edits apply to rooms that start after you save; live games keep the snapshot they started with.</p>
         <div class="filters">
           <input id="q" type="search" placeholder="Search name or club">
           <label class="check"><input type="checkbox" id="only-review" checked> Only players needing review</label>
         </div>
         <div class="table-scroll">
           <table class="players" id="players">
-            <thead><tr><th>#</th><th>Player</th><th>Club</th><th>Pts</th><th>Positions</th><th>Source</th><th></th></tr></thead>
+            <thead><tr><th>#</th><th>Player</th><th>Club</th><th id="stat-head">Pts</th><th>Positions</th><th>Source</th><th></th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -50,15 +57,15 @@
 
       <section class="card">
         <h2>CSV import</h2>
-        <p class="muted small">Columns: <code>player_id, fpl_code, name, club, fpl_points, minutes, positions</code>. Separate several positions with <code>|</code>, e.g. <code>RW|ST</code>. A sample is in <code>data/sample-players.csv</code>; Export CSV gives you the current list to edit.</p>
+        <p class="muted small" id="csv-help"></p>
         <form id="form-import" class="stack">
-          <label>Mode
-            <select name="mode">
+          <label>What to import
+            <select name="type">
               <option value="positions">Correct positions only (match on player_id or fpl_code)</option>
-              <option value="dataset">Replace the whole player list (300+ rows, ranked by fpl_points, then minutes)</option>
+              <option value="dataset">Replace the whole player list for this mode (exactly 300 rows)</option>
             </select>
           </label>
-          <label id="season-wrap" hidden>Season label for this data<input name="season" placeholder="2026/27"></label>
+          <label id="season-wrap" hidden>Season or edition label for this data<input name="season" placeholder="2026/27"></label>
           <label>CSV file<input type="file" name="file" accept=".csv,text/csv"></label>
           <label>…or paste CSV<textarea name="csv" rows="5" spellcheck="false"></textarea></label>
           <button class="btn btn-primary" type="submit">Import</button>

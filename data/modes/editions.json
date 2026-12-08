@@ -1,0 +1,14 @@
+{
+  "world-legends": {
+    "label": "Curated all-time top 300",
+    "edition": "2026/27 edition",
+    "updated": "2026-12-08",
+    "ranking": "Curated ranking across every league and era. Weighs peak level, longevity, major honours (World Cups, continental titles, league titles), individual awards and influence on the game. One entry per player, shown with the club he is most associated with."
+  },
+  "pl-legends": {
+    "label": "Curated Premier League top 300",
+    "edition": "2026/27 edition",
+    "updated": "2026-12-08",
+    "ranking": "Curated ranking of Premier League careers only, from 1992 onwards. Weighs Premier League titles, appearances and longevity, goals and assists, PFA and FWA awards, Team of the Year selections and peak level. Time at clubs outside the Premier League doesn't count."
+  }
+}

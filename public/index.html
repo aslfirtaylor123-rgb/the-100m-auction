@@ -3,35 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1736">
+  <meta name="theme-color" content="#121514">
   <title>The £100m Auction</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/barlow-condensed/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div id="demo-banner" class="demo-banner" hidden>DEMO MODE: fictional players and clubs. This is not the current top 300.</div>
+  <div id="demo-banner" class="demo-banner" hidden>DEMO MODE: fictional players and clubs. These are not real players or real rankings.</div>
 
   <!-- HOME -->
   <main id="view-home" class="view home" hidden>
     <header class="home-head">
-      <div class="crest" aria-hidden="true">£100m</div>
-      <h1>The £100m Auction</h1>
-      <p class="lede">Build a Premier League 4-3-3 with £100m. One real player at a time. You never know who's next.</p>
-      <p id="home-data" class="data-line"></p>
+      <p class="kicker"><span class="crest" aria-hidden="true">£100m</span> The £100m Auction</p>
+      <h1>Build your XI. Own the window.</h1>
+      <p class="lede">£100m. Eleven signings. One player up for auction at a time.</p>
     </header>
 
     <div class="home-cards">
       <section class="card" aria-labelledby="create-title">
-        <h2 id="create-title">Host a room</h2>
+        <h2 id="create-title">Host an auction</h2>
         <form id="form-create" class="stack" autocomplete="off">
           <label>Your name<input name="name" maxlength="20" required placeholder="e.g. Ben"></label>
           <label>Team name<input name="team" maxlength="28" required placeholder="e.g. Ben's Bandits"></label>
+          <label>Game mode
+            <select name="mode" id="create-mode"></select>
+          </label>
+          <div class="mode-brief" id="create-mode-brief" aria-live="polite"></div>
           <label id="passcode-wrap" hidden>Host passcode<input name="passcode" type="password" autocomplete="off"></label>
-          <div id="demo-wrap" class="demo-offer" hidden>
-            <p><strong>Live player data isn't available right now</strong> and there's no saved copy yet.</p>
-            <label class="check"><input type="checkbox" name="demo"> Use demo mode (fictional players, clearly labelled)</label>
-          </div>
-          <button class="btn btn-primary" type="submit">Create room</button>
+          <button class="btn btn-primary" type="submit">Host an auction</button>
           <p class="form-error" role="alert"></p>
         </form>
       </section>
@@ -42,7 +43,7 @@
           <label>Room code<input name="code" maxlength="8" required placeholder="ABCDE" autocapitalize="characters" spellcheck="false" class="code-input"></label>
           <label>Your name<input name="name" maxlength="20" required></label>
           <label>Team name<input name="team" maxlength="28" required></label>
-          <button class="btn btn-primary" type="submit">Join room</button>
+          <button class="btn btn-primary" type="submit">Join your mates</button>
           <p class="form-error" role="alert"></p>
         </form>
         <p id="rejoin-last" class="muted small" hidden></p>
@@ -54,7 +55,7 @@
   <!-- LOBBY -->
   <main id="view-lobby" class="view lobby" hidden>
     <header class="lobby-head">
-      <p class="muted small">Room code</p>
+      <p class="kicker">Room code</p>
       <div class="room-code" id="lobby-code">-----</div>
       <div class="invite">
         <input id="invite-link" readonly aria-label="Invite link">
@@ -62,6 +63,22 @@
         <button class="btn" id="btn-share-invite" type="button" hidden>Share</button>
       </div>
     </header>
+
+    <section class="card mode-card" aria-labelledby="mode-title">
+      <div class="row-between">
+        <h2 id="mode-title" class="kicker">Game mode</h2>
+        <span class="muted small" id="mode-owner"></span>
+      </div>
+      <label class="mode-select-wrap" id="mode-select-wrap" hidden>
+        <span class="sr-only">Choose the game mode</span>
+        <select id="mode-select"></select>
+      </label>
+      <h3 class="mode-name" id="mode-name"></h3>
+      <p class="mode-desc" id="mode-desc"></p>
+      <dl class="mode-facts" id="mode-facts"></dl>
+      <p class="mode-status" id="mode-status" aria-live="polite"></p>
+    </section>
+
     <section class="card">
       <div class="row-between">
         <h2>Managers <span id="lobby-count" class="muted"></span></h2>
@@ -69,16 +86,11 @@
       </div>
       <ul id="lobby-managers" class="manager-list"></ul>
       <div id="host-controls" class="stack" hidden>
-        <button class="btn btn-primary btn-big" id="btn-start" type="button">Start the auction</button>
+        <button class="btn btn-primary btn-big" id="btn-start" type="button">Open the transfer window</button>
         <p id="start-note" class="muted small"></p>
       </div>
-      <p id="guest-note" class="muted small" hidden>Waiting for the host to start. Once it starts, the room locks to new managers.</p>
+      <p id="guest-note" class="muted small" hidden>Waiting for the host to open the transfer window. Once it opens, the room locks to new managers.</p>
       <p class="form-error" id="lobby-error" role="alert"></p>
-    </section>
-    <section class="card small">
-      <h2>Player data</h2>
-      <p id="lobby-data" class="data-line"></p>
-      <p id="lobby-poolcheck" class="small"></p>
     </section>
     <p class="center"><button class="btn btn-ghost small" id="btn-leave" type="button">Leave room</button></p>
   </main>
@@ -88,53 +100,60 @@
     <header class="topbar">
       <div class="tb-left">
         <span class="chip" id="tb-code" title="Room code"></span>
+        <span class="tb-mode" id="tb-mode"></span>
         <span class="muted small" id="tb-lot"></span>
         <span class="badge badge-amber" id="tb-paused" hidden>Paused</span>
       </div>
       <div class="tb-right">
         <button class="btn btn-small" id="btn-pool-desktop" type="button">Player pool</button>
         <button class="btn btn-small" id="btn-pause" type="button" hidden>Pause</button>
-        <span class="balance" id="tb-balance" title="Your money left"></span>
+        <span class="balance" title="Your money left"><span class="balance-label">Your budget</span> <strong id="tb-balance"></strong></span>
       </div>
     </header>
 
     <div class="game-main">
       <!-- Auction -->
       <section class="panel panel-auction" id="panel-auction" aria-label="Auction">
-        <div class="lot" id="lot">
+        <article class="lot" id="lot" aria-live="off">
           <div class="lot-stripe" id="lot-stripe"></div>
+          <div class="lot-top">
+            <span class="lot-kicker">Up for auction</span>
+            <span class="lot-state" id="lot-state" role="status"></span>
+          </div>
           <div class="lot-body">
             <div class="avatar" id="lot-avatar"><span id="lot-initials"></span><img id="lot-photo" alt="" hidden></div>
             <div class="lot-info">
-              <p class="lot-meta"><span id="lot-club"></span></p>
+              <p class="lot-meta" id="lot-club"></p>
               <h2 class="lot-name" id="lot-name">Waiting…</h2>
               <div class="pos-chips" id="lot-positions"></div>
-              <p class="lot-stats muted" id="lot-stats"></p>
             </div>
           </div>
-        </div>
+          <p class="lot-stats" id="lot-stats"></p>
 
-        <div class="bidstate" aria-live="polite">
-          <div class="price-wrap">
-            <div class="price-label muted" id="price-label">Opening price</div>
-            <div class="price" id="price">£1m</div>
+          <div class="bidstate" aria-live="polite">
+            <div class="price-wrap">
+              <div class="price-label">Leading bid</div>
+              <div class="price" id="price">–</div>
+            </div>
+            <div class="leader-wrap">
+              <div class="leader" id="leader">No bids yet</div>
+              <div class="leader-team" id="leader-team"></div>
+            </div>
+            <div class="result" id="result" hidden></div>
           </div>
-          <div class="leader-wrap">
-            <div class="price-label muted">Leading</div>
-            <div class="leader" id="leader">No bids yet</div>
-            <div class="leader-team muted" id="leader-team"></div>
-          </div>
-          <div class="result" id="result" hidden></div>
-        </div>
 
-        <div class="clock" id="clock" role="timer" aria-label="Time left">
-          <div class="clock-bar"><div class="clock-fill" id="clock-fill"></div></div>
-          <div class="clock-secs" id="clock-secs">15</div>
-        </div>
+          <div class="clock" id="clock" role="timer" aria-label="Time left">
+            <div class="clock-secs"><span id="clock-secs">15</span><small>s</small></div>
+            <div class="clock-track">
+              <div class="clock-bar"><div class="clock-fill" id="clock-fill"></div></div>
+              <div class="clock-cue" id="clock-cue" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
 
         <div class="controls" id="controls">
           <p class="reason" id="reason" aria-live="polite"></p>
-          <p class="maxbid">Your max bid <strong id="maxbid">£0m</strong><span class="muted" id="slots-left"></span></p>
+          <p class="maxbid"><span class="maxbid-label">Your max bid</span> <strong id="maxbid">£0m</strong><span class="muted" id="slots-left"></span></p>
           <div class="btn-row">
             <button class="btn btn-pass" id="btn-pass" type="button" aria-keyshortcuts="P">Pass</button>
             <button class="btn btn-bid" id="btn-bid" type="button" aria-keyshortcuts="B">Bid £1m</button>
@@ -158,13 +177,13 @@
       </section>
 
       <!-- Activity -->
-      <section class="panel panel-activity" id="panel-activity" aria-label="Activity">
+      <section class="panel panel-activity" id="panel-activity" aria-label="Transfer activity">
         <h2 class="panel-head">Managers</h2>
         <table class="standings" id="standings">
           <thead><tr><th scope="col">Manager</th><th scope="col">XI</th><th scope="col">Left</th></tr></thead>
           <tbody></tbody>
         </table>
-        <h2 class="panel-head">Activity</h2>
+        <h2 class="panel-head">Transfer activity</h2>
         <ol class="feed" id="feed"></ol>
         <p class="data-line small" id="game-data"></p>
       </section>
@@ -196,8 +215,8 @@
   <!-- FINAL -->
   <main id="view-final" class="view final" hidden>
     <header class="final-head">
-      <p class="muted small">Full time</p>
-      <h1>Final teams</h1>
+      <p class="kicker" id="final-kicker">Full time</p>
+      <h1>Deadline Day Round-up</h1>
       <p id="final-record" class="record"></p>
     </header>
     <section class="card">

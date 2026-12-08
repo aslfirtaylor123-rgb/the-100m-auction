@@ -1,0 +1,301 @@
+rank,player_id,name,full_name,club,club_name,era,positions
+1,pele,Pelé,Pelé,SAN,Santos,1950s–1970s,ST|AM
+2,lionel-messi,Lionel Messi,Lionel Messi,BAR,Barcelona,2000s–2020s,RW|AM|ST
+3,diego-maradona,Diego Maradona,Diego Maradona,NAP,Napoli,1970s–1990s,AM|ST
+4,cristiano-ronaldo,Cristiano Ronaldo,Cristiano Ronaldo,RMA,Real Madrid,2000s–2020s,LW|ST|RW
+5,johan-cruyff,Johan Cruyff,Johan Cruyff,AJA,Ajax,1960s–1980s,ST|AM|LW
+6,alfredo-di-stefano,Alfredo Di Stéfano,Alfredo Di Stéfano,RMA,Real Madrid,1940s–1960s,ST|AM
+7,franz-beckenbauer,Franz Beckenbauer,Franz Beckenbauer,BAY,Bayern Munich,1960s–1980s,CB|DM
+8,zinedine-zidane,Zinedine Zidane,Zinedine Zidane,RMA,Real Madrid,1990s–2000s,AM|CM
+9,ronaldo-nazario,Ronaldo Nazário,Ronaldo Nazário,INT,Inter,1990s–2000s,ST
+10,michel-platini,Michel Platini,Michel Platini,JUV,Juventus,1970s–1980s,AM|CM
+11,ferenc-puskas,Ferenc Puskás,Ferenc Puskás,RMA,Real Madrid,1940s–1960s,ST|AM
+12,marco-van-basten,Marco van Basten,Marco van Basten,MIL,AC Milan,1980s–1990s,ST
+13,paolo-maldini,Paolo Maldini,Paolo Maldini,MIL,AC Milan,1980s–2000s,LB|CB
+14,garrincha,Garrincha,Garrincha,BOT,Botafogo,1950s–1960s,RW
+15,gerd-muller,Gerd Müller,Gerd Müller,BAY,Bayern Munich,1960s–1970s,ST
+16,eusebio,Eusébio,Eusébio,BEN,Benfica,1960s–1970s,ST
+17,lev-yashin,Lev Yashin,Lev Yashin,DMO,Dynamo Moscow,1950s–1960s,GK
+18,ronaldinho,Ronaldinho,Ronaldinho,BAR,Barcelona,1990s–2010s,LW|AM
+19,xavi-hernandez,Xavi Hernández,Xavi Hernández,BAR,Barcelona,1990s–2010s,CM
+20,andres-iniesta,Andrés Iniesta,Andrés Iniesta,BAR,Barcelona,2000s–2010s,CM|AM|LW
+21,george-best,George Best,George Best,MUN,Manchester United,1960s–1970s,RW|LW
+22,bobby-charlton,Bobby Charlton,Bobby Charlton,MUN,Manchester United,1950s–1970s,AM|CM
+23,franco-baresi,Franco Baresi,Franco Baresi,MIL,AC Milan,1970s–1990s,CB
+24,roberto-baggio,Roberto Baggio,Roberto Baggio,JUV,Juventus,1980s–2000s,AM|ST
+25,zico,Zico,Zico,FLA,Flamengo,1970s–1980s,AM
+26,thierry-henry,Thierry Henry,Thierry Henry,ARS,Arsenal,1990s–2010s,ST|LW
+27,kaka,Kaká,Kaká,MIL,AC Milan,2000s–2010s,AM
+28,gianluigi-buffon,Gianluigi Buffon,Gianluigi Buffon,JUV,Juventus,1990s–2020s,GK
+29,cafu,Cafu,Cafu,MIL,AC Milan,1990s–2000s,RB
+30,roberto-carlos,Roberto Carlos,Roberto Carlos,RMA,Real Madrid,1990s–2010s,LB
+31,lothar-matthaus,Lothar Matthäus,Lothar Matthäus,BAY,Bayern Munich,1980s–2000s,CM|DM|CB
+32,romario,Romário,Romário,VAS,Vasco da Gama,1980s–2000s,ST
+33,bobby-moore,Bobby Moore,Bobby Moore,WHU,West Ham United,1950s–1970s,CB
+34,andrea-pirlo,Andrea Pirlo,Andrea Pirlo,MIL,AC Milan,1990s–2010s,CM|DM
+35,iker-casillas,Iker Casillas,Iker Casillas,RMA,Real Madrid,1990s–2010s,GK
+36,luis-figo,Luís Figo,Luís Figo,RMA,Real Madrid,1990s–2000s,RW
+37,rivaldo,Rivaldo,Rivaldo,BAR,Barcelona,1990s–2000s,LW|AM
+38,karl-heinz-rummenigge,Karl-Heinz Rummenigge,Karl-Heinz Rummenigge,BAY,Bayern Munich,1970s–1980s,RW|ST
+39,johan-neeskens,Johan Neeskens,Johan Neeskens,AJA,Ajax,1970s–1980s,CM
+40,ruud-gullit,Ruud Gullit,Ruud Gullit,MIL,AC Milan,1980s–1990s,AM|ST|CM
+41,frank-rijkaard,Frank Rijkaard,Frank Rijkaard,MIL,AC Milan,1980s–1990s,DM|CB
+42,gordon-banks,Gordon Banks,Gordon Banks,LEI,Leicester City,1950s–1970s,GK
+43,dino-zoff,Dino Zoff,Dino Zoff,JUV,Juventus,1960s–1980s,GK
+44,manuel-neuer,Manuel Neuer,Manuel Neuer,BAY,Bayern Munich,2000s–2020s,GK
+45,sergio-ramos,Sergio Ramos,Sergio Ramos,RMA,Real Madrid,2000s–2020s,CB|RB
+46,robert-lewandowski,Robert Lewandowski,Robert Lewandowski,BAY,Bayern Munich,2000s–2020s,ST
+47,luka-modric,Luka Modrić,Luka Modrić,RMA,Real Madrid,2000s–2020s,CM
+48,kylian-mbappe,Kylian Mbappé,Kylian Mbappé,PSG,Paris Saint-Germain,2010s–2020s,ST|LW
+49,zlatan-ibrahimovic,Zlatan Ibrahimović,Zlatan Ibrahimović,MIL,AC Milan,2000s–2020s,ST
+50,raymond-kopa,Raymond Kopa,Raymond Kopa,REI,Stade de Reims,1950s–1960s,AM|RW
+51,socrates,Sócrates,Sócrates,COR,Corinthians,1970s–1980s,AM|CM
+52,jairzinho,Jairzinho,Jairzinho,BOT,Botafogo,1960s–1970s,RW
+53,rivellino,Rivellino,Rivellino,COR,Corinthians,1960s–1970s,LW|AM
+54,kenny-dalglish,Kenny Dalglish,Kenny Dalglish,LIV,Liverpool,1970s–1980s,ST|AM
+55,fabio-cannavaro,Fabio Cannavaro,Fabio Cannavaro,JUV,Juventus,1990s–2010s,CB
+56,alessandro-nesta,Alessandro Nesta,Alessandro Nesta,MIL,AC Milan,1990s–2010s,CB
+57,carles-puyol,Carles Puyol,Carles Puyol,BAR,Barcelona,1990s–2010s,CB|RB
+58,philipp-lahm,Philipp Lahm,Philipp Lahm,BAY,Bayern Munich,2000s–2010s,RB|LB|DM
+59,dani-alves,Dani Alves,Dani Alves,BAR,Barcelona,2000s–2020s,RB
+60,marcelo,Marcelo,Marcelo,RMA,Real Madrid,2000s–2020s,LB
+61,paul-breitner,Paul Breitner,Paul Breitner,BAY,Bayern Munich,1970s–1980s,LB|CM
+62,giacinto-facchetti,Giacinto Facchetti,Giacinto Facchetti,INT,Inter,1960s–1970s,LB
+63,nilton-santos,Nílton Santos,Nílton Santos,BOT,Botafogo,1940s–1960s,LB
+64,djalma-santos,Djalma Santos,Djalma Santos,PAL,Palmeiras,1950s–1960s,RB
+65,carlos-alberto-torres,Carlos Alberto Torres,Carlos Alberto Torres,SAN,Santos,1960s–1970s,RB
+66,daniel-passarella,Daniel Passarella,Daniel Passarella,RIV,River Plate,1970s–1980s,CB
+67,elias-figueroa,Elías Figueroa,Elías Figueroa,INR,Internacional,1960s–1980s,CB
+68,ruud-krol,Ruud Krol,Ruud Krol,AJA,Ajax,1960s–1980s,LB|CB
+69,gaetano-scirea,Gaetano Scirea,Gaetano Scirea,JUV,Juventus,1970s–1980s,CB
+70,virgil-van-dijk,Virgil van Dijk,Virgil van Dijk,LIV,Liverpool,2010s–2020s,CB
+71,lilian-thuram,Lilian Thuram,Lilian Thuram,JUV,Juventus,1990s–2000s,RB|CB
+72,javier-zanetti,Javier Zanetti,Javier Zanetti,INT,Inter,1990s–2010s,RB|DM|LB
+73,claude-makelele,Claude Makélélé,Claude Makélélé,CHE,Chelsea,1990s–2000s,DM
+74,sergio-busquets,Sergio Busquets,Sergio Busquets,BAR,Barcelona,2000s–2020s,DM
+75,patrick-vieira,Patrick Vieira,Patrick Vieira,ARS,Arsenal,1990s–2010s,DM|CM
+76,xabi-alonso,Xabi Alonso,Xabi Alonso,RMA,Real Madrid,2000s–2010s,CM|DM
+77,bastian-schweinsteiger,Bastian Schweinsteiger,Bastian Schweinsteiger,BAY,Bayern Munich,2000s–2010s,CM|DM
+78,toni-kroos,Toni Kroos,Toni Kroos,RMA,Real Madrid,2000s–2020s,CM
+79,kevin-de-bruyne,Kevin De Bruyne,Kevin De Bruyne,MCI,Manchester City,2010s–2020s,AM|CM
+80,steven-gerrard,Steven Gerrard,Steven Gerrard,LIV,Liverpool,1990s–2010s,CM|AM
+81,ashley-cole,Ashley Cole,Ashley Cole,CHE,Chelsea,2000s–2010s,LB
+82,andreas-brehme,Andreas Brehme,Andreas Brehme,INT,Inter,1980s–1990s,LB
+83,n-golo-kante,N'Golo Kanté,N'Golo Kanté,CHE,Chelsea,2010s–2020s,DM|CM
+84,frank-lampard,Frank Lampard,Frank Lampard,CHE,Chelsea,1990s–2010s,CM|AM
+85,paul-scholes,Paul Scholes,Paul Scholes,MUN,Manchester United,1990s–2010s,CM|AM
+86,ryan-giggs,Ryan Giggs,Ryan Giggs,MUN,Manchester United,1990s–2010s,LW|CM
+87,eric-cantona,Eric Cantona,Eric Cantona,MUN,Manchester United,1980s–1990s,ST|AM
+88,francesco-totti,Francesco Totti,Francesco Totti,ROM,Roma,1990s–2010s,AM|ST
+89,alessandro-del-piero,Alessandro Del Piero,Alessandro Del Piero,JUV,Juventus,1990s–2010s,ST|AM|LW
+90,peter-schmeichel,Peter Schmeichel,Peter Schmeichel,MUN,Manchester United,1980s–2000s,GK
+91,oliver-kahn,Oliver Kahn,Oliver Kahn,BAY,Bayern Munich,1980s–2000s,GK
+92,sepp-maier,Sepp Maier,Sepp Maier,BAY,Bayern Munich,1960s–1970s,GK
+93,giuseppe-meazza,Giuseppe Meazza,Giuseppe Meazza,INT,Inter,1920s–1940s,ST|AM
+94,valentino-mazzola,Valentino Mazzola,Valentino Mazzola,TOR,Torino,1940s,AM|CM
+95,gianni-rivera,Gianni Rivera,Gianni Rivera,MIL,AC Milan,1960s–1970s,AM
+96,wayne-rooney,Wayne Rooney,Wayne Rooney,MUN,Manchester United,2000s–2010s,ST|AM
+97,alan-shearer,Alan Shearer,Alan Shearer,NEW,Newcastle United,1980s–2000s,ST
+98,stanley-matthews,Stanley Matthews,Stanley Matthews,BLP,Blackpool,1930s–1960s,RW
+99,tom-finney,Tom Finney,Tom Finney,PNE,Preston North End,1940s–1960s,RW|LW
+100,john-charles,John Charles,John Charles,JUV,Juventus,1950s–1960s,ST|CB
+101,duncan-edwards,Duncan Edwards,Duncan Edwards,MUN,Manchester United,1950s,CM|DM
+102,paolo-rossi,Paolo Rossi,Paolo Rossi,JUV,Juventus,1970s–1980s,ST
+103,gabriel-batistuta,Gabriel Batistuta,Gabriel Batistuta,FIO,Fiorentina,1990s–2000s,ST
+104,hristo-stoichkov,Hristo Stoichkov,Hristo Stoichkov,BAR,Barcelona,1980s–2000s,LW|ST
+105,george-weah,George Weah,George Weah,MIL,AC Milan,1980s–2000s,ST
+106,samuel-etoo,Samuel Eto'o,Samuel Eto'o,BAR,Barcelona,1990s–2010s,ST|RW
+107,didier-drogba,Didier Drogba,Didier Drogba,CHE,Chelsea,1990s–2010s,ST
+108,andriy-shevchenko,Andriy Shevchenko,Andriy Shevchenko,MIL,AC Milan,1990s–2010s,ST
+109,raul-gonzalez,Raúl,Raúl,RMA,Real Madrid,1990s–2010s,ST|AM
+110,luis-suarez,Luis Suárez,Luis Suárez,BAR,Barcelona,2000s–2020s,ST
+111,karim-benzema,Karim Benzema,Karim Benzema,RMA,Real Madrid,2000s–2020s,ST
+112,neymar,Neymar,Neymar,BAR,Barcelona,2000s–2020s,LW|ST
+113,mohamed-salah,Mohamed Salah,Mohamed Salah,LIV,Liverpool,2010s–2020s,RW
+114,arjen-robben,Arjen Robben,Arjen Robben,BAY,Bayern Munich,2000s–2010s,RW
+115,franck-ribery,Franck Ribéry,Franck Ribéry,BAY,Bayern Munich,2000s–2010s,LW
+116,dennis-bergkamp,Dennis Bergkamp,Dennis Bergkamp,ARS,Arsenal,1980s–2000s,AM|ST
+117,michael-laudrup,Michael Laudrup,Michael Laudrup,BAR,Barcelona,1980s–1990s,AM
+118,gheorghe-hagi,Gheorghe Hagi,Gheorghe Hagi,GAL,Galatasaray,1980s–2000s,AM
+119,francisco-gento,Francisco Gento,Francisco Gento,RMA,Real Madrid,1950s–1970s,LW
+120,omar-sivori,Omar Sívori,Omar Sívori,JUV,Juventus,1950s–1960s,AM|ST
+121,sandro-mazzola,Sandro Mazzola,Sandro Mazzola,INT,Inter,1960s–1970s,AM|ST
+122,luigi-riva,Luigi Riva,Luigi Riva,CAG,Cagliari,1960s–1970s,LW|ST
+123,fritz-walter,Fritz Walter,Fritz Walter,FCK,Kaiserslautern,1940s–1950s,AM
+124,uwe-seeler,Uwe Seeler,Uwe Seeler,HSV,Hamburger SV,1950s–1970s,ST
+125,gunter-netzer,Günter Netzer,Günter Netzer,BMG,Borussia Mönchengladbach,1960s–1970s,CM|AM
+126,josef-bican,Josef Bican,Josef Bican,SLA,Slavia Prague,1930s–1950s,ST
+127,leonidas-da-silva,Leônidas da Silva,Leônidas da Silva,SAO,São Paulo,1930s–1950s,ST
+128,didi,Didi,Didi,BOT,Botafogo,1940s–1960s,CM|AM
+129,juan-alberto-schiaffino,Juan Alberto Schiaffino,Juan Alberto Schiaffino,PEN,Peñarol,1940s–1960s,AM
+130,obdulio-varela,Obdulio Varela,Obdulio Varela,PEN,Peñarol,1930s–1950s,DM|CB
+131,jose-nasazzi,José Nasazzi,José Nasazzi,NAC,Nacional,1920s–1930s,CB|RB
+132,sandor-kocsis,Sándor Kocsis,Sándor Kocsis,HON,Honvéd,1940s–1960s,ST
+133,nandor-hidegkuti,Nándor Hidegkuti,Nándor Hidegkuti,MTK,MTK Budapest,1940s–1950s,AM|ST
+134,josef-masopust,Josef Masopust,Josef Masopust,DUK,Dukla Prague,1950s–1960s,CM
+135,oleg-blokhin,Oleg Blokhin,Oleg Blokhin,DYK,Dynamo Kyiv,1970s–1980s,LW|ST
+136,mario-kempes,Mario Kempes,Mario Kempes,VAL,Valencia,1970s–1980s,ST
+137,just-fontaine,Just Fontaine,Just Fontaine,REI,Stade de Reims,1950s–1960s,ST
+138,jean-pierre-papin,Jean-Pierre Papin,Jean-Pierre Papin,OM,Marseille,1980s–1990s,ST
+139,fernando-redondo,Fernando Redondo,Fernando Redondo,RMA,Real Madrid,1980s–2000s,DM
+140,juan-roman-riquelme,Juan Román Riquelme,Juan Román Riquelme,BOC,Boca Juniors,1990s–2010s,AM
+141,enzo-francescoli,Enzo Francescoli,Enzo Francescoli,RIV,River Plate,1980s–1990s,AM|ST
+142,thiago-silva,Thiago Silva,Thiago Silva,PSG,Paris Saint-Germain,2000s–2020s,CB
+143,fernando-hierro,Fernando Hierro,Fernando Hierro,RMA,Real Madrid,1980s–2000s,CB|DM
+144,marcel-desailly,Marcel Desailly,Marcel Desailly,MIL,AC Milan,1980s–2000s,CB|DM
+145,ronald-koeman,Ronald Koeman,Ronald Koeman,BAR,Barcelona,1980s–1990s,CB|DM
+146,rio-ferdinand,Rio Ferdinand,Rio Ferdinand,MUN,Manchester United,1990s–2010s,CB
+147,john-terry,John Terry,John Terry,CHE,Chelsea,1990s–2010s,CB
+148,gerard-pique,Gerard Piqué,Gerard Piqué,BAR,Barcelona,2000s–2020s,CB
+149,matthias-sammer,Matthias Sammer,Matthias Sammer,BVB,Borussia Dortmund,1980s–1990s,CB|DM
+150,giuseppe-bergomi,Giuseppe Bergomi,Giuseppe Bergomi,INT,Inter,1980s–1990s,CB|RB
+151,claudio-gentile,Claudio Gentile,Claudio Gentile,JUV,Juventus,1970s–1980s,CB|RB
+152,antonio-cabrini,Antonio Cabrini,Antonio Cabrini,JUV,Juventus,1970s–1980s,LB
+153,berti-vogts,Berti Vogts,Berti Vogts,BMG,Borussia Mönchengladbach,1960s–1970s,RB
+154,manfred-kaltz,Manfred Kaltz,Manfred Kaltz,HSV,Hamburger SV,1970s–1980s,RB
+155,junior,Júnior,Júnior,FLA,Flamengo,1970s–1990s,LB|CM
+156,paulo-roberto-falcao,Paulo Roberto Falcão,Paulo Roberto Falcão,ROM,Roma,1970s–1980s,CM|DM
+157,gerson,Gérson,Gérson,BOT,Botafogo,1950s–1970s,CM
+158,tostao,Tostão,Tostão,CRU,Cruzeiro,1960s–1970s,ST|AM
+159,mario-zagallo,Mário Zagallo,Mário Zagallo,BOT,Botafogo,1950s–1960s,LW
+160,thibaut-courtois,Thibaut Courtois,Thibaut Courtois,RMA,Real Madrid,2010s–2020s,GK
+161,ricardo-zamora,Ricardo Zamora,Ricardo Zamora,ESY,Espanyol,1910s–1930s,GK
+162,edwin-van-der-sar,Edwin van der Sar,Edwin van der Sar,MUN,Manchester United,1990s–2010s,GK
+163,petr-cech,Petr Čech,Petr Čech,CHE,Chelsea,2000s–2010s,GK
+164,alisson-becker,Alisson Becker,Alisson Becker,LIV,Liverpool,2010s–2020s,GK
+165,peter-shilton,Peter Shilton,Peter Shilton,NFO,Nottingham Forest,1960s–1990s,GK
+166,pat-jennings,Pat Jennings,Pat Jennings,TOT,Tottenham Hotspur,1960s–1980s,GK
+167,jan-oblak,Jan Oblak,Jan Oblak,ATM,Atlético Madrid,2010s–2020s,GK
+168,david-beckham,David Beckham,David Beckham,MUN,Manchester United,1990s–2010s,RW|CM
+169,gareth-bale,Gareth Bale,Gareth Bale,RMA,Real Madrid,2000s–2020s,RW|LW
+170,pavel-nedved,Pavel Nedvěd,Pavel Nedvěd,JUV,Juventus,1990s–2000s,LW|AM|CM
+171,kurt-hamrin,Kurt Hamrin,Kurt Hamrin,FIO,Fiorentina,1950s–1970s,RW
+172,piet-keizer,Piet Keizer,Piet Keizer,AJA,Ajax,1960s–1970s,LW
+173,rob-rensenbrink,Rob Rensenbrink,Rob Rensenbrink,AND,Anderlecht,1960s–1980s,LW|ST
+174,jimmy-johnstone,Jimmy Johnstone,Jimmy Johnstone,CEL,Celtic,1960s–1970s,RW
+175,bruno-conti,Bruno Conti,Bruno Conti,ROM,Roma,1970s–1990s,RW|LW
+176,dragan-dzajic,Dragan Džajić,Dragan Džajić,CZV,Red Star Belgrade,1960s–1970s,LW
+177,thomas-muller,Thomas Müller,Thomas Müller,BAY,Bayern Munich,2000s–2020s,AM|RW|ST
+178,gianluca-zambrotta,Gianluca Zambrotta,Gianluca Zambrotta,JUV,Juventus,1990s–2010s,RB|LB|RW
+179,mauro-tassotti,Mauro Tassotti,Mauro Tassotti,MIL,AC Milan,1970s–1990s,RB
+180,gary-neville,Gary Neville,Gary Neville,MUN,Manchester United,1990s–2010s,RB
+181,leandro,Leandro,Leandro,FLA,Flamengo,1970s–1990s,RB
+182,trent-alexander-arnold,Trent Alexander-Arnold,Trent Alexander-Arnold,LIV,Liverpool,2010s–2020s,RB|CM
+183,joshua-kimmich,Joshua Kimmich,Joshua Kimmich,BAY,Bayern Munich,2010s–2020s,DM|CM|RB
+184,patrice-evra,Patrice Evra,Patrice Evra,MUN,Manchester United,1990s–2010s,LB
+185,bixente-lizarazu,Bixente Lizarazu,Bixente Lizarazu,BAY,Bayern Munich,1980s–2000s,LB
+186,denis-irwin,Denis Irwin,Denis Irwin,MUN,Manchester United,1980s–2000s,LB|RB
+187,jordi-alba,Jordi Alba,Jordi Alba,BAR,Barcelona,2000s–2020s,LB
+188,hugo-sanchez,Hugo Sánchez,Hugo Sánchez,RMA,Real Madrid,1970s–1990s,ST
+189,emilio-butragueno,Emilio Butragueño,Emilio Butragueño,RMA,Real Madrid,1980s–1990s,ST
+190,telmo-zarra,Telmo Zarra,Telmo Zarra,ATH,Athletic Club,1940s–1950s,ST
+191,silvio-piola,Silvio Piola,Silvio Piola,LAZ,Lazio,1930s–1950s,ST
+192,jimmy-greaves,Jimmy Greaves,Jimmy Greaves,TOT,Tottenham Hotspur,1950s–1970s,ST
+193,denis-law,Denis Law,Denis Law,MUN,Manchester United,1950s–1970s,ST
+194,kevin-keegan,Kevin Keegan,Kevin Keegan,LIV,Liverpool,1970s–1980s,ST|AM
+195,gary-lineker,Gary Lineker,Gary Lineker,TOT,Tottenham Hotspur,1970s–1990s,ST
+196,ian-rush,Ian Rush,Ian Rush,LIV,Liverpool,1970s–1990s,ST
+197,jurgen-klinsmann,Jürgen Klinsmann,Jürgen Klinsmann,INT,Inter,1980s–1990s,ST
+198,rudi-voller,Rudi Völler,Rudi Völler,ROM,Roma,1980s–1990s,ST
+199,antoine-griezmann,Antoine Griezmann,Antoine Griezmann,ATM,Atlético Madrid,2010s–2020s,ST|AM|RW
+200,sergio-aguero,Sergio Agüero,Sergio Agüero,MCI,Manchester City,2000s–2020s,ST
+201,erling-haaland,Erling Haaland,Erling Haaland,MCI,Manchester City,2010s–2020s,ST
+202,harry-kane,Harry Kane,Harry Kane,TOT,Tottenham Hotspur,2010s–2020s,ST
+203,eden-hazard,Eden Hazard,Eden Hazard,CHE,Chelsea,2000s–2020s,LW|AM
+204,angel-di-maria,Ángel Di María,Ángel Di María,RMA,Real Madrid,2000s–2020s,RW|LW|AM
+205,javier-mascherano,Javier Mascherano,Javier Mascherano,BAR,Barcelona,2000s–2010s,DM|CB
+206,diego-simeone,Diego Simeone,Diego Simeone,ATM,Atlético Madrid,1980s–2000s,DM|CM
+207,juan-sebastian-veron,Juan Sebastián Verón,Juan Sebastián Verón,LAZ,Lazio,1990s–2010s,CM|AM
+208,lucio,Lúcio,Lúcio,INT,Inter,1990s–2010s,CB
+209,aldair,Aldair,Aldair,ROM,Roma,1980s–2000s,CB
+210,nemanja-vidic,Nemanja Vidić,Nemanja Vidić,MUN,Manchester United,2000s–2010s,CB
+211,jaap-stam,Jaap Stam,Jaap Stam,MUN,Manchester United,1990s–2000s,CB
+212,laurent-blanc,Laurent Blanc,Laurent Blanc,MHS,Montpellier,1980s–2000s,CB
+213,mats-hummels,Mats Hummels,Mats Hummels,BVB,Borussia Dortmund,2000s–2020s,CB
+214,giorgio-chiellini,Giorgio Chiellini,Giorgio Chiellini,JUV,Juventus,2000s–2020s,CB|LB
+215,leonardo-bonucci,Leonardo Bonucci,Leonardo Bonucci,JUV,Juventus,2000s–2020s,CB
+216,alessandro-costacurta,Alessandro Costacurta,Alessandro Costacurta,MIL,AC Milan,1980s–2000s,CB|RB
+217,billy-wright,Billy Wright,Billy Wright,WOL,Wolverhampton Wanderers,1930s–1950s,CB|CM
+218,pepe,Pepe,Pepe,RMA,Real Madrid,2000s–2020s,CB
+219,raphael-varane,Raphaël Varane,Raphaël Varane,RMA,Real Madrid,2010s–2020s,CB
+220,walter-samuel,Walter Samuel,Walter Samuel,INT,Inter,1990s–2010s,CB
+221,diego-godin,Diego Godín,Diego Godín,ATM,Atlético Madrid,2000s–2020s,CB
+222,vincent-kompany,Vincent Kompany,Vincent Kompany,MCI,Manchester City,2000s–2010s,CB
+223,jurgen-kohler,Jürgen Kohler,Jürgen Kohler,BVB,Borussia Dortmund,1980s–2000s,CB
+224,alan-hansen,Alan Hansen,Alan Hansen,LIV,Liverpool,1970s–1990s,CB
+225,frank-de-boer,Frank de Boer,Frank de Boer,AJA,Ajax,1980s–2000s,CB|LB
+226,taffarel,Cláudio Taffarel,Cláudio Taffarel,GAL,Galatasaray,1980s–2000s,GK
+227,dida,Dida,Dida,MIL,AC Milan,1990s–2010s,GK
+228,jose-luis-chilavert,José Luis Chilavert,José Luis Chilavert,VEL,Vélez Sarsfield,1980s–2000s,GK
+229,ubaldo-fillol,Ubaldo Fillol,Ubaldo Fillol,RIV,River Plate,1970s–1980s,GK
+230,amadeo-carrizo,Amadeo Carrizo,Amadeo Carrizo,RIV,River Plate,1940s–1960s,GK
+231,walter-zenga,Walter Zenga,Walter Zenga,INT,Inter,1980s–1990s,GK
+232,michel-preudhomme,Michel Preud'homme,Michel Preud'homme,BEN,Benfica,1970s–1990s,GK
+233,rinat-dasayev,Rinat Dasayev,Rinat Dasayev,SPM,Spartak Moscow,1970s–1990s,GK
+234,jean-marie-pfaff,Jean-Marie Pfaff,Jean-Marie Pfaff,BAY,Bayern Munich,1970s–1980s,GK
+235,frantisek-planicka,František Plánička,František Plánička,SLA,Slavia Prague,1920s–1930s,GK
+236,gyula-grosics,Gyula Grosics,Gyula Grosics,HON,Honvéd,1940s–1960s,GK
+237,manuel-amoros,Manuel Amoros,Manuel Amoros,ASM,Monaco,1980s–1990s,RB|LB
+238,achraf-hakimi,Achraf Hakimi,Achraf Hakimi,PSG,Paris Saint-Germain,2010s–2020s,RB|RW
+239,michel-salgado,Míchel Salgado,Míchel Salgado,RMA,Real Madrid,1990s–2000s,RB
+240,andy-robertson,Andy Robertson,Andy Robertson,LIV,Liverpool,2010s–2020s,LB
+241,hans-peter-briegel,Hans-Peter Briegel,Hans-Peter Briegel,FCK,Kaiserslautern,1970s–1980s,LB|CM
+242,branco,Branco,Branco,FLU,Fluminense,1980s–1990s,LB
+243,wolfgang-overath,Wolfgang Overath,Wolfgang Overath,KOL,1. FC Köln,1960s–1970s,CM|AM
+244,luis-suarez-miramontes,Luis Suárez Miramontes,Luis Suárez Miramontes,INT,Inter,1950s–1970s,CM|AM
+245,mario-coluna,Mário Coluna,Mário Coluna,BEN,Benfica,1950s–1970s,CM
+246,zbigniew-boniek,Zbigniew Boniek,Zbigniew Boniek,JUV,Juventus,1970s–1980s,AM|LW
+247,kazimierz-deyna,Kazimierz Deyna,Kazimierz Deyna,LEG,Legia Warsaw,1960s–1980s,AM|CM
+248,grzegorz-lato,Grzegorz Lato,Grzegorz Lato,STM,Stal Mielec,1960s–1980s,RW
+249,zoltan-czibor,Zoltán Czibor,Zoltán Czibor,HON,Honvéd,1940s–1960s,LW
+250,julinho,Julinho,Julinho,FIO,Fiorentina,1950s–1960s,RW
+251,jurgen-grabowski,Jürgen Grabowski,Jürgen Grabowski,SGE,Eintracht Frankfurt,1960s–1980s,RW|AM
+252,dragan-stojkovic,Dragan Stojković,Dragan Stojković,CZV,Red Star Belgrade,1980s–2000s,AM
+253,dejan-savicevic,Dejan Savićević,Dejan Savićević,MIL,AC Milan,1980s–2000s,AM|RW
+254,marc-overmars,Marc Overmars,Marc Overmars,ARS,Arsenal,1990s–2000s,LW|RW
+255,rui-costa,Rui Costa,Rui Costa,FIO,Fiorentina,1990s–2000s,AM
+256,deco,Deco,Deco,POR,FC Porto,1990s–2010s,AM|CM
+257,bernd-schuster,Bernd Schuster,Bernd Schuster,BAR,Barcelona,1970s–1990s,CM|AM
+258,michael-ballack,Michael Ballack,Michael Ballack,BAY,Bayern Munich,1990s–2010s,CM|AM
+259,clarence-seedorf,Clarence Seedorf,Clarence Seedorf,MIL,AC Milan,1990s–2010s,CM|AM
+260,edgar-davids,Edgar Davids,Edgar Davids,JUV,Juventus,1990s–2000s,CM|DM
+261,roy-keane,Roy Keane,Roy Keane,MUN,Manchester United,1990s–2000s,DM|CM
+262,didier-deschamps,Didier Deschamps,Didier Deschamps,JUV,Juventus,1980s–2000s,DM|CM
+263,jean-tigana,Jean Tigana,Jean Tigana,GIR,Bordeaux,1970s–1990s,CM|DM
+264,alain-giresse,Alain Giresse,Alain Giresse,GIR,Bordeaux,1970s–1980s,AM|CM
+265,pep-guardiola,Pep Guardiola,Pep Guardiola,BAR,Barcelona,1990s–2000s,DM|CM
+266,rodri,Rodri,Rodri,MCI,Manchester City,2010s–2020s,DM|CM
+267,cesc-fabregas,Cesc Fàbregas,Cesc Fàbregas,ARS,Arsenal,2000s–2010s,CM|AM
+268,david-silva,David Silva,David Silva,MCI,Manchester City,2000s–2020s,AM|CM|LW
+269,mesut-ozil,Mesut Özil,Mesut Özil,ARS,Arsenal,2000s–2020s,AM
+270,wesley-sneijder,Wesley Sneijder,Wesley Sneijder,INT,Inter,2000s–2010s,AM
+271,gennaro-gattuso,Gennaro Gattuso,Gennaro Gattuso,MIL,AC Milan,1990s–2010s,DM
+272,daniele-de-rossi,Daniele De Rossi,Daniele De Rossi,ROM,Roma,2000s–2010s,DM|CM
+273,demetrio-albertini,Demetrio Albertini,Demetrio Albertini,MIL,AC Milan,1980s–2000s,CM|DM
+274,marco-tardelli,Marco Tardelli,Marco Tardelli,JUV,Juventus,1970s–1980s,CM|DM
+275,giancarlo-antognoni,Giancarlo Antognoni,Giancarlo Antognoni,FIO,Fiorentina,1970s–1980s,AM|CM
+276,yaya-toure,Yaya Touré,Yaya Touré,MCI,Manchester City,2000s–2010s,CM|DM
+277,graeme-souness,Graeme Souness,Graeme Souness,LIV,Liverpool,1970s–1980s,CM|DM
+278,bryan-robson,Bryan Robson,Bryan Robson,MUN,Manchester United,1970s–1990s,CM
+279,glenn-hoddle,Glenn Hoddle,Glenn Hoddle,TOT,Tottenham Hotspur,1970s–1990s,AM|CM
+280,john-barnes,John Barnes,John Barnes,LIV,Liverpool,1980s–1990s,LW
+281,abedi-pele,Abedi Pelé,Abedi Pelé,OM,Marseille,1980s–2000s,AM|LW
+282,jay-jay-okocha,Jay-Jay Okocha,Jay-Jay Okocha,PSG,Paris Saint-Germain,1990s–2000s,AM
+283,roger-milla,Roger Milla,Roger Milla,MHS,Montpellier,1970s–1990s,ST
+284,son-heung-min,Son Heung-min,Son Heung-min,TOT,Tottenham Hotspur,2010s–2020s,LW|ST
+285,cha-bum-kun,Cha Bum-kun,Cha Bum-kun,SGE,Eintracht Frankfurt,1970s–1980s,ST|RW
+286,davor-suker,Davor Šuker,Davor Šuker,RMA,Real Madrid,1980s–2000s,ST
+287,zvonimir-boban,Zvonimir Boban,Zvonimir Boban,MIL,AC Milan,1980s–2000s,AM|CM
+288,henrik-larsson,Henrik Larsson,Henrik Larsson,CEL,Celtic,1990s–2000s,ST
+289,diego-forlan,Diego Forlán,Diego Forlán,ATM,Atlético Madrid,2000s–2010s,ST
+290,edinson-cavani,Edinson Cavani,Edinson Cavani,PSG,Paris Saint-Germain,2000s–2020s,ST
+291,hernan-crespo,Hernán Crespo,Hernán Crespo,PAR,Parma,1990s–2010s,ST
+292,filippo-inzaghi,Filippo Inzaghi,Filippo Inzaghi,MIL,AC Milan,1990s–2010s,ST
+293,christian-vieri,Christian Vieri,Christian Vieri,INT,Inter,1990s–2000s,ST
+294,gianluca-vialli,Gianluca Vialli,Gianluca Vialli,SAM,Sampdoria,1980s–1990s,ST
+295,david-villa,David Villa,David Villa,VAL,Valencia,2000s–2010s,ST|LW
+296,fernando-torres,Fernando Torres,Fernando Torres,LIV,Liverpool,2000s–2010s,ST
+297,ruud-van-nistelrooy,Ruud van Nistelrooy,Ruud van Nistelrooy,MUN,Manchester United,1990s–2010s,ST
+298,robin-van-persie,Robin van Persie,Robin van Persie,ARS,Arsenal,2000s–2010s,ST
+299,bebeto,Bebeto,Bebeto,DEP,Deportivo La Coruña,1980s–2000s,ST
+300,ademir,Ademir,Ademir,VAS,Vasco da Gama,1940s–1950s,ST

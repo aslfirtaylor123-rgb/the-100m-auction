@@ -247,3 +247,56 @@ test('a manager who was not ready when the host started is told they are not in 
     await srv.close();
   }
 });
+
+test('game mode: guests see the change, only the host can change it, readiness resets, start locks the pool', { timeout: 20_000 }, async () => {
+  const srv = await startServer();
+  try {
+    const host = await post(`${srv.url}/api/rooms`, { name: 'Host', team: 'H', mode: 'world-legends' });
+    assert.equal(host.status, 201);
+    const code = host.body.code;
+    const guest = await post(`${srv.url}/api/rooms/${code}/join`, { name: 'Guest', team: 'G' });
+    const [h, g] = [host.body, guest.body].map((seat) => Object.assign(connect(srv.url, code, seat.token), { seat }));
+    await Promise.all([h.ready, g.ready]);
+    await waitFor(() => h.room && g.room, 2000, 'lobby state');
+    assert.equal(g.room.mode, 'world-legends');
+    assert.equal(g.room.modeStatus.available, true);
+    assert.equal(g.room.poolCheck.ok, true);
+
+    // Unavailable modes can be selected but not started, with a specific reason.
+    assert.equal((await h.emit('mode', { mode: 'seriea-current' })).ok, true);
+    await waitFor(() => g.room.mode === 'seriea-current', 2000, 'guest sees unavailable mode');
+    assert.equal(g.room.modeStatus.available, false);
+    assert.match(g.room.modeStatus.reason, /API_FOOTBALL_KEY/);
+    assert.equal(g.room.poolCheck.ok, false);
+    await g.emit('ready', { ready: true });
+    const blocked = await h.emit('start');
+    assert.equal(blocked.ok, false);
+    assert.match(blocked.error, /Serie A .* can't be played right now/);
+
+    // A guest can't change the mode.
+    const denied = await g.emit('mode', { mode: 'demo' });
+    assert.equal(denied.ok, false);
+    assert.equal(denied.code, 'not_host');
+
+    // Host switches: guest sees it and must ready again.
+    await waitFor(() => g.room.managers.find((m) => m.name === 'Guest').ready, 2000, 'guest ready');
+    assert.equal((await h.emit('mode', { mode: 'pl-legends' })).ok, true);
+    await waitFor(() => g.room.mode === 'pl-legends', 2000, 'guest sees mode change');
+    assert.equal(g.room.managers.find((m) => m.name === 'Guest').ready, false);
+    assert.ok(g.room.activity.some((a) => a.kind === 'mode'));
+
+    await g.emit('ready', { ready: true });
+    assert.equal((await h.emit('start')).ok, true);
+    await waitFor(() => g.room.status === 'auction', 2000, 'auction started');
+    assert.equal(g.room.dataMeta.mode, 'pl-legends');
+    await waitFor(() => g.cat, 2000, 'catalogue');
+    const names = new Set(Object.values(g.cat.players || g.cat).map((p) => p.name));
+    assert.ok(names.has('Alan Shearer') || names.has('Thierry Henry'), 'the catalogue is the Premier League legends pool');
+    const locked = await h.emit('mode', { mode: 'world-legends' });
+    assert.equal(locked.ok, false);
+    assert.equal(locked.code, 'locked');
+    for (const c of [h, g]) c.s.close();
+  } finally {
+    await srv.close();
+  }
+});

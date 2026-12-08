@@ -9,6 +9,7 @@ import { openDb } from './db.js';
 import { DataService } from './data/dataService.js';
 import { RoomManager, normaliseCode } from './rooms.js';
 import { adminRouter } from './admin.js';
+import { DEFAULT_MODE, MODE_BY_ID } from './shared/modes.js';
 
 function rateLimiter({ windowMs, max }) {
   const hits = new Map();
@@ -44,13 +45,17 @@ export function createAppServer(overrides = {}) {
       'Referrer-Policy': 'same-origin',
       'X-Frame-Options': 'DENY',
       'Content-Security-Policy':
-        "default-src 'self'; img-src 'self' data: blob: https://resources.premierleague.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ws: wss:; frame-ancestors 'none'",
+        "default-src 'self'; img-src 'self' data: blob: https://resources.premierleague.com https://media.api-sports.io; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ws: wss:; frame-ancestors 'none'",
     });
     next();
   });
 
   const pub = path.join(ROOT, 'public');
   app.use('/shared', express.static(path.join(ROOT, 'src', 'shared'), { maxAge: 0 }));
+  // Self-hosted fonts (SIL Open Font Licence), so no third-party requests.
+  const fontOpts = { maxAge: '30d', immutable: true };
+  app.use('/fonts/inter', express.static(path.join(ROOT, 'node_modules', '@fontsource', 'inter', 'files'), fontOpts));
+  app.use('/fonts/barlow-condensed', express.static(path.join(ROOT, 'node_modules', '@fontsource', 'barlow-condensed', 'files'), fontOpts));
   app.use(express.static(pub, { index: false, maxAge: 0 }));
   const sendIndex = (req, res) => res.sendFile(path.join(pub, 'index.html'));
   app.get('/', sendIndex);
@@ -62,13 +67,14 @@ export function createAppServer(overrides = {}) {
   const joinLimit = rateLimiter({ windowMs: 60 * 1000, max: 30 });
 
   app.get('/api/status', (req, res) => {
-    const st = data.status();
+    const modes = data.modesSummary();
+    const pl = modes.find((m) => m.id === DEFAULT_MODE);
     res.json({
-      available: st.available,
-      meta: st.meta ? { label: st.meta.label, ranking: st.meta.ranking, season: st.meta.season, source: st.meta.source, refreshedAt: st.meta.refreshedAt, kind: st.kind } : null,
-      usingCache: !!st.usingCache,
-      lastError: st.lastError ? { at: st.lastError.at } : null,
-      needsReview: st.needsReview || 0,
+      available: !!pl?.available,
+      meta: pl?.count ? { label: pl.label, ranking: pl.ranking, season: pl.season, source: pl.source, refreshedAt: pl.refreshedAt, kind: pl.sourceKind } : null,
+      usingCache: !!pl?.usingCache,
+      defaultMode: DEFAULT_MODE,
+      modes,
       hostPasscodeRequired: !!config.hostPasscode,
       t: Date.now(),
     });
@@ -76,11 +82,11 @@ export function createAppServer(overrides = {}) {
 
   app.post('/api/rooms', (req, res) => {
     if (!createLimit(req.ip)) return res.status(429).json({ ok: false, error: 'Too many rooms created. Try again in a few minutes.' });
-    const { name, team, passcode, demo } = req.body || {};
+    const { name, team, passcode, demo, mode } = req.body || {};
     if (config.hostPasscode && !safeEqual(passcode || '', config.hostPasscode)) {
       return res.status(403).json({ ok: false, error: 'That host passcode is wrong.' });
     }
-    const out = rooms.create({ name, team, demo: !!demo });
+    const out = rooms.create({ name, team, demo: !!demo, mode: typeof mode === 'string' ? mode : DEFAULT_MODE });
     res.status(out.ok ? 201 : 400).json(out);
   });
 
@@ -93,7 +99,9 @@ export function createAppServer(overrides = {}) {
       status: room.s.status,
       managers: room.s.managers.length,
       joinable: room.s.status === 'lobby' && room.s.managers.length < 10,
-      demo: !!room.s.useDemo,
+      mode: room.s.mode,
+      modeName: MODE_BY_ID[room.s.mode]?.name || '',
+      demo: room.s.mode === 'demo',
     });
   });
 
@@ -190,6 +198,7 @@ export function createAppServer(overrides = {}) {
     on('bid', (p) => rooms.act(code, (r) => r.bid(managerId, { lotNo: Number(p.lotNo), amount: Number(p.amount), opId: p.opId }), { light: true }));
     on('pass', (p) => rooms.act(code, (r) => r.pass(managerId, { lotNo: Number(p.lotNo), opId: p.opId }), { light: true }));
     on('ready', (p) => rooms.act(code, (r) => r.setReady(managerId, !!p.ready)));
+    on('mode', (p) => rooms.act(code, (r) => r.setMode(managerId, String(p.mode || ''))));
     on('pause', () => rooms.act(code, (r) => r.pause(managerId)));
     on('resume', () => rooms.act(code, (r) => r.resume(managerId)));
     on('move', (p) => rooms.act(code, (r) => r.move(managerId, String(p.playerId || ''), String(p.slot || ''))));
@@ -216,8 +225,12 @@ export function createAppServer(overrides = {}) {
     });
     on('start', () => {
       const res = rooms.act(code, (r) => {
-        const pool = data.pool({ demo: !!r.s.useDemo });
-        if (!pool) return { ok: false, error: 'No player data is available yet. Try again in a moment.' };
+        if (!r.isHost(managerId)) return { ok: false, error: 'Only the host can start the auction.' };
+        const mode = r.s.mode || DEFAULT_MODE;
+        const st = data.modeStatus(mode);
+        if (!st.available) return { ok: false, code: 'mode_unavailable', error: `${MODE_BY_ID[mode].name} can't be played right now. ${st.reason}` };
+        const pool = data.pool({ mode });
+        if (!pool) return { ok: false, error: 'No player data is available for this mode yet. Try again in a moment.' };
         return r.start(managerId, pool);
       });
       return res;
@@ -248,9 +261,8 @@ if (isMain) {
   const { config } = srv;
   if (config.autoRefresh) srv.data.startSchedule();
   srv.server.listen(config.port, config.host, () => {
-    const st = srv.data.status();
     console.log(`The £100m Auction is running on http://localhost:${config.port}`);
-    console.log(st.available ? `Player data: ${st.meta.label}, ${st.meta.season} (${st.kind})` : 'Player data: fetching… (demo mode is available meanwhile)');
+    for (const m of srv.data.modesSummary()) console.log(`  ${m.available ? 'Playable  ' : 'Unavailable'} ${m.name}${m.available ? ` (${m.season}, up to ${m.maxManagers} managers)` : `: ${m.reason}`}`);
     if (!config.adminPassword) console.log('Admin page disabled: set ADMIN_PASSWORD in .env to enable /admin');
   });
   const shutdown = () => srv.close().then(() => process.exit(0));

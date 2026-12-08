@@ -89,13 +89,13 @@ test('CSV: position corrections become overrides; dataset import needs 300 rows'
   const ds = svc();
   await ds.refresh();
   const before = ds.pool().players.find((p) => p.name === 'Saka');
-  const res = ds.importCsv(`player_id,name,positions\n${before.id},Saka,RW|LW\n999999,Nobody,ZZ\n`, { mode: 'positions' });
+  const res = ds.importCsv(`player_id,name,positions\n${before.id},Saka,RW|LW\n999999,Nobody,ZZ\n`, { type: 'positions' });
   assert.equal(res.ok, true);
   assert.equal(res.updated, 1);
   assert.match(res.errors[0], /unknown position/);
   assert.deepEqual(ds.pool().players.find((p) => p.name === 'Saka').positions, ['RW', 'LW']);
 
-  const small = ds.importCsv(fs.readFileSync('data/sample-players.csv', 'utf8'), { mode: 'dataset' });
+  const small = ds.importCsv(fs.readFileSync('data/sample-players.csv', 'utf8'), { type: 'dataset' });
   assert.equal(small.ok, false);
   assert.match(small.errors[0], /at least 300/);
 
@@ -104,12 +104,12 @@ test('CSV: position corrections become overrides; dataset import needs 300 rows'
   assert.equal(records.length, 300);
   const rows = records.map((r) => ({ ...r }));
   const csv = toCsv(['player_id', 'fpl_code', 'name', 'club', 'fpl_points', 'minutes', 'positions'], rows);
-  const full = ds.importCsv(csv, { mode: 'dataset', season: '2026/27', filename: 'mine.csv' });
+  const full = ds.importCsv(csv, { type: 'dataset', season: '2026/27', filename: 'mine.csv' });
   assert.equal(full.ok, true, JSON.stringify(full.errors));
   const pool = ds.pool();
   assert.equal(pool.meta.kind, 'csv');
   assert.match(pool.meta.source, /CSV import/);
-  ds.setActiveSource('live');
+  ds.setActiveSource('pl-current', 'live');
   assert.equal(ds.pool().meta.kind, 'live');
 });
 

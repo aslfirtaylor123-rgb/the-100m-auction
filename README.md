@@ -1,6 +1,14 @@
 # The £100m Auction
 
-A private, live multiplayer auction for 2–10 mates. Each manager gets £100m to buy a Premier League 4-3-3 from the current **Top 300 by FPL points**, revealed one player at a time.
+A private, live multiplayer auction for 2–10 mates. Each manager gets £100m to buy a 4-3-3 from a pool of 300 real players, revealed one player at a time. The host picks the pool:
+
+| Mode | Pool | Needs |
+|---|---|---|
+| **Premier League — Current Top 300** (default) | Top 300 by FPL points this season | nothing (FPL is public) |
+| La Liga / Serie A / Ligue 1 / Bundesliga — Current Top 300 | Top 300 by contribution score (league minutes × average match rating ÷ 90), current squads only | `API_FOOTBALL_KEY`, or a CSV import on /admin |
+| **World Football — Top 300 Players Ever** | Curated all-time ranking across leagues and eras | nothing (bundled list) |
+| **Premier League — All-Time Top 300** | Curated ranking of Premier League careers from 1992 | nothing (bundled list) |
+| Demo — Fictional Players | Made-up players, clearly labelled | nothing |
 
 - **Stack:** Node.js (22.13+ / 24 recommended), Express, Socket.IO, SQLite (Node's built-in `node:sqlite`, no native build). Plain HTML/CSS/JS frontend, no build step.
 - **One process, one SQLite file.** Run it on any small VPS behind Caddy (automatic HTTPS) on your own domain.
@@ -51,13 +59,17 @@ Refreshing or reconnecting from the same browser restores your seat automaticall
 
 ## 4. Player data
 
+Each mode has its own pool, snapshot and admin page view. A mode is only playable when its pool has exactly 300 unique players with playable positions **and** can fill a legal 4-3-3 for every manager in the room (checked with the same max-flow, multi-position players counted once). Otherwise the lobby shows the exact reason and Start is disabled. The server never swaps in demo players or players from another mode. The pool is frozen into the room when the host opens the transfer window.
+
+### Premier League — Current Top 300
+
 | What | Where it comes from |
 |---|---|
 | Players, clubs, FPL points, minutes | `fantasy.premierleague.com/api/bootstrap-static/` (public, no key), fetched server-side every 6 hours and on demand from /admin |
 | Eligibility | 20 current PL clubs only. Players FPL marks as left or loaned out (`status = u`) or removed are excluded, and duplicates are collapsed. |
 | Ranking | FPL total points, then minutes, then FPL player ID. The top 300 is labelled **Top 300 by FPL points** with season, source and last successful refresh. |
 | Detailed positions | In order: (1) your edits in /admin or a CSV import, (2) football-data.org if you add a free key, (3) the bundled seed mapping `data/positions-seed.csv`, (4) a provisional guess from FPL's broad category, **flagged for review** |
-| Outages | The last good snapshot is kept in SQLite and used, with a note, if FPL is down. With no data at all, hosts get a clearly labelled **demo mode** with fictional players. It is never presented as the real top 300. |
+| Outages | The last good snapshot is kept in SQLite and used, with a note, if FPL is down. With no data at all, the mode is unavailable and the lobby says why; the host can pick another mode, including the clearly labelled **Demo** mode with fictional players. Demo players are never presented as the real top 300. |
 
 **Review positions before your first game.** FPL only says GK/DEF/MID/FWD. The seed mapping covers about 270 of today's top 300, written from general football knowledge, so treat it as a starting point. Players who joined recently or whom the seed doesn't know are flagged. Open **/admin**, sign in with `ADMIN_PASSWORD`, and fix anything marked *Review*. Edits apply to rooms started afterwards.
 
@@ -65,6 +77,19 @@ CSV import (`/admin`):
 - *Correct positions only*: columns `player_id` or `fpl_code`, plus `positions` (`RW|ST`). The other columns are optional.
 - *Replace the whole player list*: `player_id, name, club, fpl_points, minutes` plus optional `fpl_code, positions`. Needs at least 300 rows; it is re-ranked by points, then minutes, then ID. Switch back to live data from the same page.
 - See `data/sample-players.csv` for the format. **Export CSV** gives you the current 300 to edit.
+
+### La Liga, Serie A, Ligue 1, Bundesliga — Current Top 300
+
+- Source: API-Football (`v3.football.api-sports.io`): the current season from `/leagues`, the clubs from `/teams`, current squads from `/players/squads`, and season statistics from `/players`. The server makes all calls, about one every 6.5 seconds to stay inside the free plan's per-minute limit, so a full league takes a few minutes. The free plan's daily cap allows about one refresh per league per day.
+- Ranking: **contribution score** = league minutes × minute-weighted average match rating ÷ 90. Ties go to more minutes, then the lower API-Football ID. Only players in a current squad of that league count, which handles transfers out. One entry per player.
+- Positions: football-data.org squad positions when `FOOTBALL_DATA_API_KEY` is set (codes PD, SA, FL1, BL1); otherwise a broad guess from API-Football, flagged for review on /admin.
+- No key? Import a 300-row CSV for that mode on /admin (`rank, player_id, name, club, club_name, score, minutes, rating, positions`).
+
+### World Football and Premier League all-time lists
+
+Bundled, curated lists in `data/modes/` (`world-legends.csv`, `pl-legends.csv`), with their edition date in `data/modes/editions.json`. `data/modes/README.md` sets out the selection criteria. Each card shows the player's era and a representative club. These are editorial rankings, so review and adjust them: export from /admin, edit, and import (`rank, player_id, name, full_name, club, club_name, era, positions`). Duplicate names are rejected.
+
+### Notes on positions
 
 football-data.org's documentation only shows broad squad positions (Goalkeeper/Defence/Midfield/Offence). The integration uses detailed values if the API returns them and otherwise ignores them, so the seed mapping and your edits are the dependable source.
 
@@ -122,7 +147,9 @@ src/shared/formation.js   4-3-3 slots, positions, squad placement/rearranging (s
 src/engine/feasibility.js room-wide max-flow check: can every team still be completed?
 src/engine/room.js        auction state machine (bids, passes, clock, reveal order, budgets)
 src/rooms.js              rooms in memory + SQLite persistence, timers, socket broadcasts
-src/data/                 FPL fetch & ranking, positions, football-data.org, CSV, demo pool
+src/shared/modes.js       the game modes (shared with the browser)
+src/data/                 FPL and API-Football fetch & ranking, positions, football-data.org, CSV, demo pool
+data/modes/               curated all-time lists, their edition dates and selection criteria
 src/server.js             Express + Socket.IO entry point
 src/admin.js              /api/admin (refresh, positions, CSV)
 public/                   the game UI and admin page

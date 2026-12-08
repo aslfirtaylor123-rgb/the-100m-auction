@@ -1,0 +1,301 @@
+rank,player_id,name,full_name,club,club_name,era,positions
+1,thierry-henry,Thierry Henry,Thierry Henry,ARS,Arsenal,1990s–2010s,ST|LW
+2,alan-shearer,Alan Shearer,Alan Shearer,NEW,Newcastle United,1990s–2000s,ST
+3,ryan-giggs,Ryan Giggs,Ryan Giggs,MUN,Manchester United,1990s–2010s,LW|CM
+4,frank-lampard,Frank Lampard,Frank Lampard,CHE,Chelsea,1990s–2010s,CM|AM
+5,steven-gerrard,Steven Gerrard,Steven Gerrard,LIV,Liverpool,1990s–2010s,CM|AM
+6,cristiano-ronaldo,Cristiano Ronaldo,Cristiano Ronaldo,MUN,Manchester United,2000s–2020s,LW|RW|ST
+7,mohamed-salah,Mohamed Salah,Mohamed Salah,LIV,Liverpool,2010s–2020s,RW
+8,kevin-de-bruyne,Kevin De Bruyne,Kevin De Bruyne,MCI,Manchester City,2010s–2020s,AM|CM
+9,wayne-rooney,Wayne Rooney,Wayne Rooney,MUN,Manchester United,2000s–2010s,ST|AM
+10,paul-scholes,Paul Scholes,Paul Scholes,MUN,Manchester United,1990s–2010s,CM|AM
+11,eric-cantona,Eric Cantona,Eric Cantona,MUN,Manchester United,1990s,ST|AM
+12,roy-keane,Roy Keane,Roy Keane,MUN,Manchester United,1990s–2000s,DM|CM
+13,patrick-vieira,Patrick Vieira,Patrick Vieira,ARS,Arsenal,1990s–2000s,DM|CM
+14,sergio-aguero,Sergio Agüero,Sergio Agüero,MCI,Manchester City,2010s–2020s,ST
+15,dennis-bergkamp,Dennis Bergkamp,Dennis Bergkamp,ARS,Arsenal,1990s–2000s,AM|ST
+16,john-terry,John Terry,John Terry,CHE,Chelsea,1990s–2010s,CB
+17,peter-schmeichel,Peter Schmeichel,Peter Schmeichel,MUN,Manchester United,1990s–2000s,GK
+18,harry-kane,Harry Kane,Harry Kane,TOT,Tottenham Hotspur,2010s–2020s,ST
+19,virgil-van-dijk,Virgil van Dijk,Virgil van Dijk,LIV,Liverpool,2010s–2020s,CB
+20,rio-ferdinand,Rio Ferdinand,Rio Ferdinand,MUN,Manchester United,1990s–2010s,CB
+21,didier-drogba,Didier Drogba,Didier Drogba,CHE,Chelsea,2000s–2010s,ST
+22,petr-cech,Petr Čech,Petr Čech,CHE,Chelsea,2000s–2010s,GK
+23,david-silva,David Silva,David Silva,MCI,Manchester City,2010s–2020s,AM|CM|LW
+24,eden-hazard,Eden Hazard,Eden Hazard,CHE,Chelsea,2010s,LW|AM
+25,ashley-cole,Ashley Cole,Ashley Cole,CHE,Chelsea,2000s–2010s,LB
+26,gary-neville,Gary Neville,Gary Neville,MUN,Manchester United,1990s–2010s,RB
+27,nemanja-vidic,Nemanja Vidić,Nemanja Vidić,MUN,Manchester United,2000s–2010s,CB
+28,vincent-kompany,Vincent Kompany,Vincent Kompany,MCI,Manchester City,2000s–2010s,CB
+29,tony-adams,Tony Adams,Tony Adams,ARS,Arsenal,1990s–2000s,CB
+30,erling-haaland,Erling Haaland,Erling Haaland,MCI,Manchester City,2020s,ST
+31,claude-makelele,Claude Makélélé,Claude Makélélé,CHE,Chelsea,2000s,DM
+32,n-golo-kante,N'Golo Kanté,N'Golo Kanté,CHE,Chelsea,2010s–2020s,DM|CM
+33,yaya-toure,Yaya Touré,Yaya Touré,MCI,Manchester City,2010s,CM|DM
+34,robin-van-persie,Robin van Persie,Robin van Persie,ARS,Arsenal,2000s–2010s,ST
+35,luis-suarez,Luis Suárez,Luis Suárez,LIV,Liverpool,2010s,ST
+36,ruud-van-nistelrooy,Ruud van Nistelrooy,Ruud van Nistelrooy,MUN,Manchester United,2000s,ST
+37,david-beckham,David Beckham,David Beckham,MUN,Manchester United,1990s–2000s,RW|CM
+38,sol-campbell,Sol Campbell,Sol Campbell,ARS,Arsenal,1990s–2010s,CB
+39,jamie-carragher,Jamie Carragher,Jamie Carragher,LIV,Liverpool,1990s–2010s,CB|RB
+40,edwin-van-der-sar,Edwin van der Sar,Edwin van der Sar,MUN,Manchester United,2000s–2010s,GK
+41,alisson-becker,Alisson Becker,Alisson Becker,LIV,Liverpool,2010s–2020s,GK
+42,david-de-gea,David de Gea,David de Gea,MUN,Manchester United,2010s–2020s,GK
+43,rodri,Rodri,Rodri,MCI,Manchester City,2010s–2020s,DM|CM
+44,robert-pires,Robert Pires,Robert Pires,ARS,Arsenal,2000s,LW|AM
+45,bernardo-silva,Bernardo Silva,Bernardo Silva,MCI,Manchester City,2010s–2020s,RW|CM|AM
+46,sadio-mane,Sadio Mané,Sadio Mané,LIV,Liverpool,2010s–2020s,LW|ST
+47,son-heung-min,Son Heung-min,Son Heung-min,TOT,Tottenham Hotspur,2010s–2020s,LW|ST
+48,raheem-sterling,Raheem Sterling,Raheem Sterling,MCI,Manchester City,2010s–2020s,LW|RW
+49,trent-alexander-arnold,Trent Alexander-Arnold,Trent Alexander-Arnold,LIV,Liverpool,2010s–2020s,RB|CM
+50,andy-robertson,Andy Robertson,Andy Robertson,LIV,Liverpool,2010s–2020s,LB
+51,kyle-walker,Kyle Walker,Kyle Walker,MCI,Manchester City,2010s–2020s,RB
+52,ederson,Ederson,Ederson,MCI,Manchester City,2010s–2020s,GK
+53,ruben-dias,Rúben Dias,Rúben Dias,MCI,Manchester City,2020s,CB
+54,fernando-torres,Fernando Torres,Fernando Torres,LIV,Liverpool,2000s–2010s,ST
+55,michael-owen,Michael Owen,Michael Owen,LIV,Liverpool,1990s–2000s,ST
+56,andy-cole,Andy Cole,Andy Cole,MUN,Manchester United,1990s–2000s,ST
+57,robbie-fowler,Robbie Fowler,Robbie Fowler,LIV,Liverpool,1990s–2000s,ST
+58,gianfranco-zola,Gianfranco Zola,Gianfranco Zola,CHE,Chelsea,1990s–2000s,AM|ST
+59,cesc-fabregas,Cesc Fàbregas,Cesc Fàbregas,ARS,Arsenal,2000s–2010s,CM|AM
+60,bukayo-saka,Bukayo Saka,Bukayo Saka,ARS,Arsenal,2010s–2020s,RW|LW
+61,martin-odegaard,Martin Ødegaard,Martin Ødegaard,ARS,Arsenal,2020s,AM|CM
+62,william-saliba,William Saliba,William Saliba,ARS,Arsenal,2020s,CB
+63,declan-rice,Declan Rice,Declan Rice,ARS,Arsenal,2010s–2020s,DM|CM
+64,bruno-fernandes,Bruno Fernandes,Bruno Fernandes,MUN,Manchester United,2020s,AM|CM
+65,mesut-ozil,Mesut Özil,Mesut Özil,ARS,Arsenal,2010s–2020s,AM
+66,les-ferdinand,Les Ferdinand,Les Ferdinand,NEW,Newcastle United,1990s–2000s,ST
+67,ian-wright,Ian Wright,Ian Wright,ARS,Arsenal,1990s,ST
+68,teddy-sheringham,Teddy Sheringham,Teddy Sheringham,TOT,Tottenham Hotspur,1990s–2000s,ST|AM
+69,dwight-yorke,Dwight Yorke,Dwight Yorke,MUN,Manchester United,1990s–2000s,ST
+70,jermain-defoe,Jermain Defoe,Jermain Defoe,TOT,Tottenham Hotspur,2000s–2010s,ST
+71,matt-le-tissier,Matt Le Tissier,Matt Le Tissier,SOU,Southampton,1990s–2000s,AM|ST
+72,phil-foden,Phil Foden,Phil Foden,MCI,Manchester City,2010s–2020s,AM|LW|RW
+73,john-stones,John Stones,John Stones,MCI,Manchester City,2010s–2020s,CB|DM
+74,jordan-henderson,Jordan Henderson,Jordan Henderson,LIV,Liverpool,2010s–2020s,CM|DM
+75,roberto-firmino,Roberto Firmino,Roberto Firmino,LIV,Liverpool,2010s–2020s,ST|AM
+76,fabinho,Fabinho,Fabinho,LIV,Liverpool,2010s–2020s,DM|CB
+77,jamie-vardy,Jamie Vardy,Jamie Vardy,LEI,Leicester City,2010s–2020s,ST
+78,riyad-mahrez,Riyad Mahrez,Riyad Mahrez,LEI,Leicester City,2010s–2020s,RW
+79,denis-irwin,Denis Irwin,Denis Irwin,MUN,Manchester United,1990s–2000s,LB|RB
+80,patrice-evra,Patrice Evra,Patrice Evra,MUN,Manchester United,2000s–2010s,LB
+81,jaap-stam,Jaap Stam,Jaap Stam,MUN,Manchester United,1990s–2000s,CB
+82,steve-bruce,Steve Bruce,Steve Bruce,MUN,Manchester United,1990s,CB
+83,gary-pallister,Gary Pallister,Gary Pallister,MUN,Manchester United,1990s,CB
+84,michael-carrick,Michael Carrick,Michael Carrick,MUN,Manchester United,2000s–2010s,CM|DM
+85,david-seaman,David Seaman,David Seaman,ARS,Arsenal,1990s–2000s,GK
+86,lee-dixon,Lee Dixon,Lee Dixon,ARS,Arsenal,1990s–2000s,RB
+87,nigel-winterburn,Nigel Winterburn,Nigel Winterburn,ARS,Arsenal,1990s–2000s,LB
+88,martin-keown,Martin Keown,Martin Keown,ARS,Arsenal,1990s–2000s,CB
+89,freddie-ljungberg,Freddie Ljungberg,Freddie Ljungberg,ARS,Arsenal,1990s–2000s,RW|LW|AM
+90,arjen-robben,Arjen Robben,Arjen Robben,CHE,Chelsea,2000s,RW|LW
+91,michael-essien,Michael Essien,Michael Essien,CHE,Chelsea,2000s–2010s,CM|DM
+92,ricardo-carvalho,Ricardo Carvalho,Ricardo Carvalho,CHE,Chelsea,2000s–2010s,CB
+93,branislav-ivanovic,Branislav Ivanović,Branislav Ivanović,CHE,Chelsea,2000s–2010s,RB|CB
+94,cesar-azpilicueta,César Azpilicueta,César Azpilicueta,CHE,Chelsea,2010s–2020s,RB|CB|LB
+95,carlos-tevez,Carlos Tevez,Carlos Tevez,MCI,Manchester City,2000s–2010s,ST
+96,nicolas-anelka,Nicolas Anelka,Nicolas Anelka,CHE,Chelsea,1990s–2010s,ST
+97,dimitar-berbatov,Dimitar Berbatov,Dimitar Berbatov,MUN,Manchester United,2000s–2010s,ST
+98,luka-modric,Luka Modrić,Luka Modrić,TOT,Tottenham Hotspur,2000s–2010s,CM
+99,gareth-bale,Gareth Bale,Gareth Bale,TOT,Tottenham Hotspur,2000s–2020s,RW|LW
+100,hugo-lloris,Hugo Lloris,Hugo Lloris,TOT,Tottenham Hotspur,2010s–2020s,GK
+101,christian-eriksen,Christian Eriksen,Christian Eriksen,TOT,Tottenham Hotspur,2010s–2020s,AM|CM
+102,ledley-king,Ledley King,Ledley King,TOT,Tottenham Hotspur,1990s–2010s,CB
+103,jan-vertonghen,Jan Vertonghen,Jan Vertonghen,TOT,Tottenham Hotspur,2010s–2020s,CB|LB
+104,david-ginola,David Ginola,David Ginola,NEW,Newcastle United,1990s–2000s,LW
+105,peter-beardsley,Peter Beardsley,Peter Beardsley,NEW,Newcastle United,1990s,AM|ST
+106,gary-speed,Gary Speed,Gary Speed,NEW,Newcastle United,1990s–2000s,CM|LW
+107,shay-given,Shay Given,Shay Given,NEW,Newcastle United,1990s–2010s,GK
+108,juan-mata,Juan Mata,Juan Mata,CHE,Chelsea,2010s–2020s,AM|RW
+109,diego-costa,Diego Costa,Diego Costa,CHE,Chelsea,2010s,ST
+110,thibaut-courtois,Thibaut Courtois,Thibaut Courtois,CHE,Chelsea,2010s,GK
+111,jimmy-floyd-hasselbaink,Jimmy Floyd Hasselbaink,Jimmy Floyd Hasselbaink,CHE,Chelsea,1990s–2000s,ST
+112,paolo-di-canio,Paolo Di Canio,Paolo Di Canio,WHU,West Ham United,1990s–2000s,ST|LW
+113,steve-mcmanaman,Steve McManaman,Steve McManaman,LIV,Liverpool,1990s,LW|RW|AM
+114,sami-hyypia,Sami Hyypiä,Sami Hyypiä,LIV,Liverpool,1990s–2000s,CB
+115,xabi-alonso,Xabi Alonso,Xabi Alonso,LIV,Liverpool,2000s,CM|DM
+116,javier-mascherano,Javier Mascherano,Javier Mascherano,LIV,Liverpool,2000s–2010s,DM
+117,pepe-reina,Pepe Reina,Pepe Reina,LIV,Liverpool,2000s–2010s,GK
+118,philippe-coutinho,Philippe Coutinho,Philippe Coutinho,LIV,Liverpool,2010s,AM|LW
+119,emmanuel-petit,Emmanuel Petit,Emmanuel Petit,ARS,Arsenal,1990s–2000s,DM|CM
+120,marc-overmars,Marc Overmars,Marc Overmars,ARS,Arsenal,1990s–2000s,LW
+121,gilberto-silva,Gilberto Silva,Gilberto Silva,ARS,Arsenal,2000s,DM
+122,kolo-toure,Kolo Touré,Kolo Touré,ARS,Arsenal,2000s–2010s,CB|RB
+123,lauren,Lauren,Lauren,ARS,Arsenal,2000s,RB
+124,santi-cazorla,Santi Cazorla,Santi Cazorla,ARS,Arsenal,2010s,CM|AM
+125,alexis-sanchez,Alexis Sánchez,Alexis Sánchez,ARS,Arsenal,2010s,LW|ST
+126,pierre-emerick-aubameyang,Pierre-Emerick Aubameyang,Pierre-Emerick Aubameyang,ARS,Arsenal,2010s–2020s,ST|LW
+127,jens-lehmann,Jens Lehmann,Jens Lehmann,ARS,Arsenal,2000s,GK
+128,park-ji-sung,Park Ji-sung,Park Ji-sung,MUN,Manchester United,2000s–2010s,RW|LW|CM
+129,ole-gunnar-solskjaer,Ole Gunnar Solskjær,Ole Gunnar Solskjær,MUN,Manchester United,1990s–2000s,ST
+130,andrei-kanchelskis,Andrei Kanchelskis,Andrei Kanchelskis,MUN,Manchester United,1990s,RW
+131,nicky-butt,Nicky Butt,Nicky Butt,MUN,Manchester United,1990s–2000s,CM|DM
+132,paul-ince,Paul Ince,Paul Ince,MUN,Manchester United,1990s–2000s,CM|DM
+133,antonio-valencia,Antonio Valencia,Antonio Valencia,MUN,Manchester United,2000s–2010s,RW|RB
+134,marcus-rashford,Marcus Rashford,Marcus Rashford,MUN,Manchester United,2010s–2020s,LW|ST
+135,ilkay-gundogan,İlkay Gündoğan,İlkay Gündoğan,MCI,Manchester City,2010s–2020s,CM|AM
+136,fernandinho,Fernandinho,Fernandinho,MCI,Manchester City,2010s–2020s,DM|CB
+137,pablo-zabaleta,Pablo Zabaleta,Pablo Zabaleta,MCI,Manchester City,2000s–2010s,RB
+138,joao-cancelo,João Cancelo,João Cancelo,MCI,Manchester City,2010s–2020s,RB|LB
+139,aymeric-laporte,Aymeric Laporte,Aymeric Laporte,MCI,Manchester City,2010s–2020s,CB|LB
+140,joe-hart,Joe Hart,Joe Hart,MCI,Manchester City,2000s–2010s,GK
+141,leroy-sane,Leroy Sané,Leroy Sané,MCI,Manchester City,2010s,LW
+142,jack-grealish,Jack Grealish,Jack Grealish,MCI,Manchester City,2010s–2020s,LW|AM
+143,gabriel-jesus,Gabriel Jesus,Gabriel Jesus,MCI,Manchester City,2010s–2020s,ST|RW
+144,edin-dzeko,Edin Džeko,Edin Džeko,MCI,Manchester City,2010s,ST
+145,samir-nasri,Samir Nasri,Samir Nasri,MCI,Manchester City,2000s–2010s,AM|LW
+146,kasper-schmeichel,Kasper Schmeichel,Kasper Schmeichel,LEI,Leicester City,2010s–2020s,GK
+147,wes-morgan,Wes Morgan,Wes Morgan,LEI,Leicester City,2010s,CB
+148,james-maddison,James Maddison,James Maddison,LEI,Leicester City,2010s–2020s,AM
+149,kieran-trippier,Kieran Trippier,Kieran Trippier,TOT,Tottenham Hotspur,2010s–2020s,RB
+150,danny-rose,Danny Rose,Danny Rose,TOT,Tottenham Hotspur,2010s,LB
+151,mousa-dembele,Mousa Dembélé,Mousa Dembélé,TOT,Tottenham Hotspur,2010s,CM
+152,toby-alderweireld,Toby Alderweireld,Toby Alderweireld,TOT,Tottenham Hotspur,2010s–2020s,CB
+153,robbie-keane,Robbie Keane,Robbie Keane,TOT,Tottenham Hotspur,1990s–2010s,ST|AM
+154,darren-anderton,Darren Anderton,Darren Anderton,TOT,Tottenham Hotspur,1990s–2000s,RW|CM
+155,jurgen-klinsmann,Jürgen Klinsmann,Jürgen Klinsmann,TOT,Tottenham Hotspur,1990s,ST
+156,david-james,David James,David James,LIV,Liverpool,1990s–2010s,GK
+157,tim-howard,Tim Howard,Tim Howard,EVE,Everton,2000s–2010s,GK
+158,neville-southall,Neville Southall,Neville Southall,EVE,Everton,1990s,GK
+159,leighton-baines,Leighton Baines,Leighton Baines,EVE,Everton,2000s–2010s,LB
+160,seamus-coleman,Seamus Coleman,Seamus Coleman,EVE,Everton,2010s–2020s,RB
+161,phil-jagielka,Phil Jagielka,Phil Jagielka,EVE,Everton,2000s–2010s,CB
+162,tim-cahill,Tim Cahill,Tim Cahill,EVE,Everton,2000s–2010s,AM|ST
+163,mikel-arteta,Mikel Arteta,Mikel Arteta,EVE,Everton,2000s–2010s,CM|AM
+164,duncan-ferguson,Duncan Ferguson,Duncan Ferguson,EVE,Everton,1990s–2000s,ST
+165,romelu-lukaku,Romelu Lukaku,Romelu Lukaku,EVE,Everton,2010s–2020s,ST
+166,jordan-pickford,Jordan Pickford,Jordan Pickford,EVE,Everton,2010s–2020s,GK
+167,steven-pienaar,Steven Pienaar,Steven Pienaar,EVE,Everton,2000s–2010s,LW|AM
+168,kevin-phillips,Kevin Phillips,Kevin Phillips,SUN,Sunderland,1990s–2010s,ST
+169,chris-sutton,Chris Sutton,Chris Sutton,BLB,Blackburn Rovers,1990s–2000s,ST
+170,colin-hendry,Colin Hendry,Colin Hendry,BLB,Blackburn Rovers,1990s,CB
+171,tim-flowers,Tim Flowers,Tim Flowers,BLB,Blackburn Rovers,1990s,GK
+172,tim-sherwood,Tim Sherwood,Tim Sherwood,BLB,Blackburn Rovers,1990s–2000s,CM
+173,graeme-le-saux,Graeme Le Saux,Graeme Le Saux,BLB,Blackburn Rovers,1990s–2000s,LB
+174,brad-friedel,Brad Friedel,Brad Friedel,BLB,Blackburn Rovers,2000s–2010s,GK
+175,damien-duff,Damien Duff,Damien Duff,CHE,Chelsea,1990s–2010s,LW|RW
+176,nolberto-solano,Nolberto Solano,Nolberto Solano,NEW,Newcastle United,1990s–2000s,RW
+177,rob-lee,Rob Lee,Rob Lee,NEW,Newcastle United,1990s–2000s,CM
+178,philippe-albert,Philippe Albert,Philippe Albert,NEW,Newcastle United,1990s,CB
+179,warren-barton,Warren Barton,Warren Barton,NEW,Newcastle United,1990s–2000s,RB
+180,john-beresford,John Beresford,John Beresford,NEW,Newcastle United,1990s,LB
+181,alexander-isak,Alexander Isak,Alexander Isak,NEW,Newcastle United,2020s,ST
+182,bruno-guimaraes,Bruno Guimarães,Bruno Guimarães,NEW,Newcastle United,2020s,CM|DM
+183,nick-pope,Nick Pope,Nick Pope,NEW,Newcastle United,2010s–2020s,GK
+184,fabian-schar,Fabian Schär,Fabian Schär,NEW,Newcastle United,2010s–2020s,CB
+185,harry-kewell,Harry Kewell,Harry Kewell,LEE,Leeds United,1990s–2000s,LW
+186,mark-viduka,Mark Viduka,Mark Viduka,LEE,Leeds United,2000s,ST
+187,lucas-radebe,Lucas Radebe,Lucas Radebe,LEE,Leeds United,1990s–2000s,CB
+188,nigel-martyn,Nigel Martyn,Nigel Martyn,LEE,Leeds United,1990s–2000s,GK
+189,gary-kelly,Gary Kelly,Gary Kelly,LEE,Leeds United,1990s–2000s,RB
+190,david-batty,David Batty,David Batty,LEE,Leeds United,1990s–2000s,CM|DM
+191,tony-yeboah,Tony Yeboah,Tony Yeboah,LEE,Leeds United,1990s,ST
+192,gary-mcallister,Gary McAllister,Gary McAllister,LEE,Leeds United,1990s–2000s,CM
+193,gareth-barry,Gareth Barry,Gareth Barry,AVL,Aston Villa,1990s–2010s,CM|DM|LB
+194,paul-mcgrath,Paul McGrath,Paul McGrath,AVL,Aston Villa,1990s,CB
+195,gareth-southgate,Gareth Southgate,Gareth Southgate,AVL,Aston Villa,1990s–2000s,CB
+196,ugo-ehiogu,Ugo Ehiogu,Ugo Ehiogu,AVL,Aston Villa,1990s–2000s,CB
+197,mark-bosnich,Mark Bosnich,Mark Bosnich,AVL,Aston Villa,1990s,GK
+198,steve-staunton,Steve Staunton,Steve Staunton,AVL,Aston Villa,1990s–2000s,LB
+199,ollie-watkins,Ollie Watkins,Ollie Watkins,AVL,Aston Villa,2020s,ST
+200,emiliano-martinez,Emiliano Martínez,Emiliano Martínez,AVL,Aston Villa,2020s,GK
+201,ashley-young,Ashley Young,Ashley Young,MUN,Manchester United,2000s–2020s,LW|RB|LB
+202,james-milner,James Milner,James Milner,LIV,Liverpool,2000s–2020s,CM|RB|LB|RW
+203,peter-crouch,Peter Crouch,Peter Crouch,LIV,Liverpool,2000s–2010s,ST
+204,dirk-kuyt,Dirk Kuyt,Dirk Kuyt,LIV,Liverpool,2000s–2010s,RW|ST
+205,john-barnes,John Barnes,John Barnes,LIV,Liverpool,1990s,CM|LW
+206,adam-lallana,Adam Lallana,Adam Lallana,LIV,Liverpool,2000s–2020s,AM|CM
+207,alexis-mac-allister,Alexis Mac Allister,Alexis Mac Allister,LIV,Liverpool,2020s,CM
+208,stuart-pearce,Stuart Pearce,Stuart Pearce,NFO,Nottingham Forest,1990s–2000s,LB
+209,dion-dublin,Dion Dublin,Dion Dublin,COV,Coventry City,1990s–2000s,ST|CB
+210,juninho-paulista,Juninho Paulista,Juninho Paulista,MID,Middlesbrough,1990s–2000s,AM
+211,mark-schwarzer,Mark Schwarzer,Mark Schwarzer,MID,Middlesbrough,1990s–2010s,GK
+212,stewart-downing,Stewart Downing,Stewart Downing,MID,Middlesbrough,2000s–2010s,LW|RW
+213,jay-jay-okocha,Jay-Jay Okocha,Jay-Jay Okocha,BOL,Bolton Wanderers,2000s,AM
+214,jussi-jaaskelainen,Jussi Jääskeläinen,Jussi Jääskeläinen,BOL,Bolton Wanderers,1990s–2010s,GK
+215,paul-merson,Paul Merson,Paul Merson,ARS,Arsenal,1990s–2000s,AM|LW
+216,ray-parlour,Ray Parlour,Ray Parlour,ARS,Arsenal,1990s–2000s,RW|CM
+217,nwankwo-kanu,Nwankwo Kanu,Nwankwo Kanu,ARS,Arsenal,1990s–2000s,ST
+218,olivier-giroud,Olivier Giroud,Olivier Giroud,ARS,Arsenal,2010s–2020s,ST
+219,theo-walcott,Theo Walcott,Theo Walcott,ARS,Arsenal,2000s–2010s,RW|ST
+220,aaron-ramsey,Aaron Ramsey,Aaron Ramsey,ARS,Arsenal,2000s–2010s,CM|AM
+221,laurent-koscielny,Laurent Koscielny,Laurent Koscielny,ARS,Arsenal,2010s,CB
+222,per-mertesacker,Per Mertesacker,Per Mertesacker,ARS,Arsenal,2010s,CB
+223,bacary-sagna,Bacary Sagna,Bacary Sagna,ARS,Arsenal,2000s–2010s,RB
+224,gael-clichy,Gaël Clichy,Gaël Clichy,ARS,Arsenal,2000s–2010s,LB
+225,gabriel-magalhaes,Gabriel Magalhães,Gabriel Magalhães,ARS,Arsenal,2020s,CB
+226,gabriel-martinelli,Gabriel Martinelli,Gabriel Martinelli,ARS,Arsenal,2020s,LW
+227,david-raya,David Raya,David Raya,ARS,Arsenal,2020s,GK
+228,cole-palmer,Cole Palmer,Cole Palmer,CHE,Chelsea,2020s,AM|RW
+229,reece-james,Reece James,Reece James,CHE,Chelsea,2010s–2020s,RB
+230,antonio-rudiger,Antonio Rüdiger,Antonio Rüdiger,CHE,Chelsea,2010s–2020s,CB
+231,jorginho,Jorginho,Jorginho,CHE,Chelsea,2010s–2020s,DM|CM
+232,marcos-alonso,Marcos Alonso,Marcos Alonso,CHE,Chelsea,2010s,LB
+233,john-obi-mikel,John Obi Mikel,John Obi Mikel,CHE,Chelsea,2000s–2010s,DM
+234,william-gallas,William Gallas,William Gallas,CHE,Chelsea,2000s–2010s,CB|RB
+235,marcel-desailly,Marcel Desailly,Marcel Desailly,CHE,Chelsea,1990s–2000s,CB|DM
+236,eidur-gudjohnsen,Eiður Guðjohnsen,Eiður Guðjohnsen,CHE,Chelsea,2000s,ST|AM
+237,joe-cole,Joe Cole,Joe Cole,CHE,Chelsea,1990s–2010s,LW|AM
+238,florent-malouda,Florent Malouda,Florent Malouda,CHE,Chelsea,2000s–2010s,LW
+239,paulo-ferreira,Paulo Ferreira,Paulo Ferreira,CHE,Chelsea,2000s–2010s,RB
+240,wayne-bridge,Wayne Bridge,Wayne Bridge,CHE,Chelsea,2000s–2010s,LB
+241,moises-caicedo,Moisés Caicedo,Moisés Caicedo,CHE,Chelsea,2020s,DM
+242,aleksandar-kolarov,Aleksandar Kolarov,Aleksandar Kolarov,MCI,Manchester City,2010s,LB
+243,josko-gvardiol,Joško Gvardiol,Joško Gvardiol,MCI,Manchester City,2020s,CB|LB
+244,shaun-wright-phillips,Shaun Wright-Phillips,Shaun Wright-Phillips,MCI,Manchester City,2000s–2010s,RW
+245,richard-dunne,Richard Dunne,Richard Dunne,MCI,Manchester City,2000s,CB
+246,luke-shaw,Luke Shaw,Luke Shaw,MUN,Manchester United,2010s–2020s,LB
+247,harry-maguire,Harry Maguire,Harry Maguire,MUN,Manchester United,2010s–2020s,CB
+248,wes-brown,Wes Brown,Wes Brown,MUN,Manchester United,1990s–2010s,CB|RB
+249,john-oshea,John O'Shea,John O'Shea,MUN,Manchester United,1990s–2010s,CB|RB|LB
+250,darren-fletcher,Darren Fletcher,Darren Fletcher,MUN,Manchester United,2000s–2010s,CM|DM
+251,nani,Nani,Nani,MUN,Manchester United,2000s–2010s,RW|LW
+252,javier-hernandez,Javier Hernández,Javier Hernández,MUN,Manchester United,2010s,ST
+253,mark-hughes,Mark Hughes,Mark Hughes,MUN,Manchester United,1990s,ST
+254,wilfried-zaha,Wilfried Zaha,Wilfried Zaha,CRY,Crystal Palace,2010s–2020s,LW|RW
+255,scott-parker,Scott Parker,Scott Parker,WHU,West Ham United,2000s–2010s,CM|DM
+256,mark-noble,Mark Noble,Mark Noble,WHU,West Ham United,2000s–2020s,CM
+257,jarrod-bowen,Jarrod Bowen,Jarrod Bowen,WHU,West Ham United,2020s,RW|ST
+258,michail-antonio,Michail Antonio,Michail Antonio,WHU,West Ham United,2010s–2020s,ST|RW
+259,aaron-cresswell,Aaron Cresswell,Aaron Cresswell,WHU,West Ham United,2010s–2020s,LB
+260,julian-dicks,Julian Dicks,Julian Dicks,WHU,West Ham United,1990s,LB
+261,james-ward-prowse,James Ward-Prowse,James Ward-Prowse,SOU,Southampton,2010s–2020s,CM
+262,ryan-bertrand,Ryan Bertrand,Ryan Bertrand,SOU,Southampton,2010s,LB
+263,nathaniel-clyne,Nathaniel Clyne,Nathaniel Clyne,SOU,Southampton,2010s,RB
+264,jose-fonte,José Fonte,José Fonte,SOU,Southampton,2010s,CB
+265,lewis-dunk,Lewis Dunk,Lewis Dunk,BHA,Brighton & Hove Albion,2010s–2020s,CB
+266,pascal-gross,Pascal Groß,Pascal Groß,BHA,Brighton & Hove Albion,2010s–2020s,CM|DM
+267,bryan-mbeumo,Bryan Mbeumo,Bryan Mbeumo,BRE,Brentford,2020s,RW
+268,ivan-toney,Ivan Toney,Ivan Toney,BRE,Brentford,2020s,ST
+269,james-tarkowski,James Tarkowski,James Tarkowski,BUR,Burnley,2010s–2020s,CB
+270,ryan-shawcross,Ryan Shawcross,Ryan Shawcross,STK,Stoke City,2000s–2010s,CB
+271,asmir-begovic,Asmir Begović,Asmir Begović,STK,Stoke City,2010s,GK
+272,clint-dempsey,Clint Dempsey,Clint Dempsey,FUL,Fulham,2000s–2010s,AM|ST
+273,brede-hangeland,Brede Hangeland,Brede Hangeland,FUL,Fulham,2000s–2010s,CB
+274,aleksandar-mitrovic,Aleksandar Mitrović,Aleksandar Mitrović,FUL,Fulham,2010s–2020s,ST
+275,craig-bellamy,Craig Bellamy,Craig Bellamy,NEW,Newcastle United,1990s–2010s,ST|LW
+276,jamie-redknapp,Jamie Redknapp,Jamie Redknapp,LIV,Liverpool,1990s–2000s,CM
+277,dele-alli,Dele Alli,Dele Alli,TOT,Tottenham Hotspur,2010s–2020s,AM
+278,dimitri-payet,Dimitri Payet,Dimitri Payet,WHU,West Ham United,2010s,AM|LW
+279,yohan-cabaye,Yohan Cabaye,Yohan Cabaye,NEW,Newcastle United,2010s,CM
+280,rickie-lambert,Rickie Lambert,Rickie Lambert,SOU,Southampton,2010s,ST
+281,dusan-tadic,Dušan Tadić,Dušan Tadić,SOU,Southampton,2010s,AM|LW
+282,christian-benteke,Christian Benteke,Christian Benteke,AVL,Aston Villa,2010s–2020s,ST
+283,yakubu,Yakubu,Yakubu,EVE,Everton,2000s–2010s,ST
+284,kevin-nolan,Kevin Nolan,Kevin Nolan,BOL,Bolton Wanderers,2000s–2010s,CM|AM
+285,emmanuel-adebayor,Emmanuel Adebayor,Emmanuel Adebayor,ARS,Arsenal,2000s–2010s,ST
+286,danny-murphy,Danny Murphy,Danny Murphy,LIV,Liverpool,1990s–2010s,CM
+287,louis-saha,Louis Saha,Louis Saha,MUN,Manchester United,2000s–2010s,ST
+288,morten-gamst-pedersen,Morten Gamst Pedersen,Morten Gamst Pedersen,BLB,Blackburn Rovers,2000s–2010s,LW
+289,darren-bent,Darren Bent,Darren Bent,SUN,Sunderland,2000s–2010s,ST
+290,gabriel-agbonlahor,Gabriel Agbonlahor,Gabriel Agbonlahor,AVL,Aston Villa,2000s–2010s,ST|RW
+291,jack-wilshere,Jack Wilshere,Jack Wilshere,ARS,Arsenal,2000s–2010s,CM
+292,kieron-dyer,Kieron Dyer,Kieron Dyer,NEW,Newcastle United,1990s–2010s,CM|RW
+293,lee-bowyer,Lee Bowyer,Lee Bowyer,LEE,Leeds United,1990s–2010s,CM
+294,robert-huth,Robert Huth,Robert Huth,LEI,Leicester City,2000s–2010s,CB
+295,youri-tielemans,Youri Tielemans,Youri Tielemans,LEI,Leicester City,2010s–2020s,CM
+296,ricardo-pereira,Ricardo Pereira,Ricardo Pereira,LEI,Leicester City,2010s–2020s,RB
+297,ben-chilwell,Ben Chilwell,Ben Chilwell,CHE,Chelsea,2010s–2020s,LB
+298,callum-wilson,Callum Wilson,Callum Wilson,NEW,Newcastle United,2010s–2020s,ST
+299,steve-finnan,Steve Finnan,Steve Finnan,LIV,Liverpool,1990s–2000s,RB
+300,dominic-solanke,Dominic Solanke,Dominic Solanke,BOU,Bournemouth,2010s–2020s,ST

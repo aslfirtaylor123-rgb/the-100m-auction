@@ -41,6 +41,8 @@ Open the service, go to the **Variables** tab, and add:
 | `ADMIN_PASSWORD` | a long password you'll remember (for `/admin`) |
 | `SESSION_SECRET` | any long random text (Claude can generate one) |
 | `HOST_PASSCODE` | *(optional)* a word people must enter to create a room, which stops strangers using your game |
+| `API_FOOTBALL_KEY` | *(optional)* turns on the La Liga, Serie A, Ligue 1 and Bundesliga modes. Free key from dashboard.api-football.com |
+| `FOOTBALL_DATA_API_KEY` | *(optional)* detailed positions for current-league players. Free key from football-data.org |
 
 Don't add `PORT`, because Railway sets it. `TRUST_PROXY` and `DATABASE_PATH` are already set in the Dockerfile.
 

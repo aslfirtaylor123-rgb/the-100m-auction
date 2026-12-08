@@ -1,12 +1,14 @@
 import { SLOTS, SLOT_BY_ID, SLOT_TYPES, canPlaySlot, playerTypes } from '/shared/formation.js';
 import { fmtM } from '/shared/money.js';
 import { clubColour } from '/clubs.js';
+import { MODES, MODE_BY_ID, DEFAULT_MODE } from '/shared/modes.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const initials = (name) => String(name || '?').split(/[\s.\-]+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const dayFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const timeFmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
 
 const S = {
@@ -62,10 +64,37 @@ function message(title, body) {
 
 function dataLine(meta, { usingCache = false } = {}) {
   if (!meta) return '';
-  if (meta.isDemo) return `<strong>${esc(meta.label)}</strong> · ${esc(meta.ranking || 'Demo pool')}`;
+  const mode = meta.modeName ? `<strong>${esc(meta.modeName)}</strong> · ` : '';
+  if (meta.isDemo) return `${mode}<strong>${esc(meta.label)}</strong> · ${esc(meta.ranking || 'Demo pool')}`;
   const when = meta.refreshedAt ? dateFmt.format(new Date(meta.refreshedAt)) : 'unknown';
-  const verb = meta.kind === 'csv' ? 'Imported' : 'Last successful refresh';
-  return `<strong>${esc(meta.label)}</strong> · Season ${esc(meta.season)} · Source: ${esc(meta.source)} · ${verb} ${esc(when)}${usingCache ? ' · <em>live refresh failing, using the saved copy</em>' : ''}`;
+  const verb = refreshVerb(meta.kind || meta.sourceKind);
+  const season = /edition/i.test(meta.season || '') ? esc(meta.season) : `${esc(seasonWord(meta))} ${esc(meta.season)}`;
+  return `${mode}${esc(meta.label)} · ${season} · Source: ${esc(meta.source)} · ${verb} ${esc(when)}${usingCache ? ' · <em>live refresh failing, using the saved copy</em>' : ''}`;
+}
+const refreshVerb = (kind) => (kind === 'csv' ? 'Imported' : kind === 'bundled' ? 'Last reviewed' : 'Refreshed');
+const seasonWord = (meta) => ((meta.modeKind || MODE_BY_ID[meta.mode || meta.id]?.kind) === 'legends' || meta.sourceKind === 'bundled' || meta.kind === 'bundled' ? 'Edition' : 'Season');
+const modeKind = () => S.room?.dataMeta?.modeKind || MODE_BY_ID[S.room?.mode]?.kind || 'current';
+
+/** One-line stats for a player, worded for the mode's ranking. */
+function statParts(p, { short = false } = {}) {
+  const n = S.ranking.length || 300;
+  const kind = modeKind();
+  const parts = [];
+  if (kind === 'legends') {
+    parts.push(`#${p.rank} of ${n}`);
+    if (p.era) parts.push(short ? p.era : `Era ${p.era}`);
+    return parts;
+  }
+  const mode = S.room?.dataMeta?.mode || S.room?.mode;
+  if (p.points !== null && p.points !== undefined) {
+    if (mode === DEFAULT_MODE) parts.push(`${p.points} FPL pts`);
+    else if (kind === 'demo') parts.push(`${p.points} pts`);
+    else parts.push(`Score ${p.points}`);
+  }
+  if (!short && p.rating) parts.push(`Rating ${Number(p.rating).toFixed(2)}`);
+  if (!short) parts.push(`#${p.rank} of ${n}`);
+  if (!short && p.minutes) parts.push(`${Number(p.minutes).toLocaleString('en-GB')} mins`);
+  return parts;
 }
 
 const serverNow = () => Date.now() + S.offset;
@@ -98,12 +127,20 @@ async function boot() {
   f.name.focus();
 }
 
+let homeModes = [];
 async function showHome() {
   show('home');
   const st = await api('GET', '/api/status');
-  $('home-data').innerHTML = st.available ? dataLine(st.meta, { usingCache: st.usingCache }) : 'Live player data is loading or unavailable.';
+  homeModes = st.modes || [];
+  const sel = $('create-mode');
+  const prev = sel.value || DEFAULT_MODE;
+  sel.innerHTML = MODES.map((m) => {
+    const ms = homeModes.find((x) => x.id === m.id);
+    return `<option value="${m.id}">${esc(m.name)}${ms && !ms.available ? ' (not available yet)' : ''}</option>`;
+  }).join('');
+  sel.value = prev;
+  renderCreateBrief();
   $('passcode-wrap').hidden = !st.hostPasscodeRequired;
-  $('demo-wrap').hidden = !!st.available;
   const last = localStorage.getItem('auction:last');
   if (last && store.get(last)) {
     const p = $('rejoin-last');
@@ -112,6 +149,18 @@ async function showHome() {
   }
 }
 
+function renderCreateBrief() {
+  const id = $('create-mode').value;
+  const m = MODE_BY_ID[id];
+  const ms = homeModes.find((x) => x.id === id);
+  if (!m) return;
+  let status = '';
+  if (ms?.available) status = `Ready: ${esc(ms.season)}, up to ${ms.maxManagers} managers.`;
+  else if (ms) status = `<span class="warn">Not playable yet.</span> ${esc(ms.reason)} You can still create the room and pick another mode in the lobby.`;
+  $('create-mode-brief').innerHTML = `${esc(m.description)}<br>${status}`;
+}
+$('create-mode').addEventListener('change', renderCreateBrief);
+
 $('form-create').addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.currentTarget;
@@ -119,11 +168,10 @@ $('form-create').addEventListener('submit', async (e) => {
   err.textContent = '';
   const btn = f.querySelector('button[type=submit]');
   btn.disabled = true;
-  const r = await api('POST', '/api/rooms', { name: f.name.value, team: f.team.value, passcode: f.passcode.value, demo: f.demo.checked });
+  const r = await api('POST', '/api/rooms', { name: f.name.value, team: f.team.value, passcode: f.passcode.value, mode: f.mode.value });
   btn.disabled = false;
   if (!r.ok) {
     err.textContent = r.error || 'Could not create the room.';
-    if (r.code === 'no_data') $('demo-wrap').hidden = false;
     return;
   }
   store.set(r.code, { token: r.token, managerId: r.managerId });
@@ -259,7 +307,11 @@ function send(ev, payload) {
 
 function onRoom(r) {
   const prevStatus = S.room?.status;
+  const prevMode = S.room?.mode;
   S.room = r;
+  if (r.status === 'lobby' && prevMode && prevMode !== r.mode && r.hostId !== S.me) {
+    toast(`The host switched to ${MODE_BY_ID[r.mode]?.name || 'another mode'}. Tap I'm ready again.`);
+  }
   const meta = r.dataMeta || r.dataPreview;
   $('demo-banner').hidden = !meta?.isDemo;
   if (r.status === 'lobby') {
@@ -310,7 +362,7 @@ function renderLobby() {
   $('host-controls').hidden = !isHost;
   $('guest-note').hidden = isHost;
   $('guest-note').innerHTML = me?.ready
-    ? "You're ready. Waiting for the host to start. Once it starts, the room locks to new managers."
+    ? "You're ready. Waiting for the host to open the transfer window. Once it opens, the room locks to new managers."
     : "<strong>Tap I'm ready</strong> or the auction will start without you.";
   $('guest-note').classList.toggle('nudge', !me?.ready);
   $('btn-leave').hidden = isHost;
@@ -321,15 +373,68 @@ function renderLobby() {
   $('start-note').textContent =
     ready < 2
       ? 'You need at least 2 ready managers.'
-      : `${ready} manager${ready === 1 ? '' : 's'} will play.${notReady ? ` ${notReady} not ready will be left out.` : ''} Each gets £100m. The room locks when you start.`;
-  $('lobby-data').innerHTML = r.dataPreview
-    ? dataLine(r.dataPreview) + (r.dataPreview.needsReview ? `<br>${r.dataPreview.needsReview} players have provisional positions the host can review on the Data admin page.` : '')
-    : 'Player data is still loading…';
-  const pcEl = $('lobby-poolcheck');
-  if (!pc) pcEl.textContent = '';
-  else if (pc.ok) pcEl.innerHTML = `<span class="badge badge-green">Pool checked</span> Enough players for ${pc.managers} legal XIs.`;
-  else pcEl.innerHTML = `<span class="badge badge-amber">Not enough players</span> For ${pc.managers} managers: ${pc.shortages.map((s) => `${esc(s.label)} short by ${s.missing} (need ${s.needed}, ${s.eligible} eligible)`).join('; ')}.`;
+      : pc && !pc.ok
+        ? `Pick a mode that's ready to play, or fix this one on the Data admin page.`
+        : `${ready} manager${ready === 1 ? '' : 's'} will play ${MODE_BY_ID[r.mode]?.short || ''}.${notReady ? ` ${notReady} not ready will be left out.` : ''} Each gets £100m. The room, the mode and the player pool lock when the window opens.`;
+  renderModeCard(isHost);
 }
+
+function renderModeCard(isHost) {
+  const r = S.room;
+  const def = MODE_BY_ID[r.mode] || MODE_BY_ID[DEFAULT_MODE];
+  const st = r.modeStatus || {};
+  const sel = $('mode-select');
+  $('mode-select-wrap').hidden = !isHost;
+  $('mode-owner').textContent = isHost ? 'Only you can change this' : 'Chosen by the host';
+  if (isHost) {
+    const opts = MODES.map((m) => {
+      const ms = (r.modes || []).find((x) => x.id === m.id);
+      return `<option value="${m.id}">${esc(m.name)}${ms && !ms.available ? ' (unavailable)' : ''}</option>`;
+    }).join('');
+    if (sel.dataset.opts !== opts) {
+      sel.innerHTML = opts;
+      sel.dataset.opts = opts;
+    }
+    if (document.activeElement !== sel) sel.value = r.mode;
+  }
+  $('mode-name').textContent = def.name;
+  $('mode-desc').textContent = def.description;
+  const facts = [];
+  if (st.season) facts.push([seasonWord({ ...st, mode: r.mode }), st.season]);
+  if (st.ranking) facts.push(['Ranking', st.ranking]);
+  if (st.source) facts.push(['Source', st.source]);
+  if (st.refreshedAt) facts.push([refreshVerb(st.sourceKind), (st.sourceKind === 'bundled' ? dayFmt : dateFmt).format(new Date(st.refreshedAt)) + (st.usingCache ? ' (latest refresh failed; using this saved copy)' : '')]);
+  if (st.count) facts.push(['Players', `${st.count}${st.needsReview ? ` · ${st.needsReview} with provisional positions` : ''}`]);
+  $('mode-facts').innerHTML = facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  const pc = r.poolCheck;
+  const el = $('mode-status');
+  if (!pc) {
+    el.className = 'mode-status';
+    el.textContent = 'Checking the player pool…';
+  } else if (pc.ok) {
+    el.className = 'mode-status ok';
+    el.innerHTML = `<span class="icon" aria-hidden="true">✓</span><strong>Pool ready.</strong> Enough players for ${pc.managers} legal XIs${st.maxManagers ? ` (up to ${st.maxManagers} managers)` : ''}.`;
+  } else {
+    el.className = 'mode-status bad';
+    const detail = pc.shortages?.length ? ` ${pc.shortages.map((s) => `${esc(s.label)}: need ${s.needed}, ${s.eligible} eligible`).join('; ')}.` : '';
+    el.innerHTML = `<span class="icon" aria-hidden="true">!</span><strong>Can't start in this mode.</strong> ${esc(pc.reason || '')}${detail}`;
+  }
+}
+
+$('mode-select').addEventListener('change', async (e) => {
+  const mode = e.target.value;
+  if (mode === S.room?.mode) return;
+  const readyGuests = S.room.managers.filter((m) => m.ready && m.id !== S.room.hostId).length;
+  if (readyGuests && !confirm(`Switch to ${MODE_BY_ID[mode].name}? Everyone who is ready will need to tap I'm ready again.`)) {
+    e.target.value = S.room.mode;
+    return;
+  }
+  const res = await send('mode', { mode });
+  if (!res.ok) {
+    toast(res.error, true);
+    e.target.value = S.room.mode;
+  }
+});
 
 $('lobby-managers').addEventListener('click', async (e) => {
   const id = e.target.closest('[data-kick]')?.dataset.kick;
@@ -345,9 +450,10 @@ $('btn-ready').addEventListener('click', async () => {
 $('btn-start').addEventListener('click', async () => {
   $('lobby-error').textContent = '';
   const waiting = S.room.managers.filter((m) => !m.ready).map((m) => m.name);
+  const modeLabel = MODE_BY_ID[S.room.mode]?.name || '';
   if (waiting.length) {
     const who = waiting.length === 1 ? `${waiting[0]} hasn't` : `${waiting.slice(0, -1).join(', ')} and ${waiting.at(-1)} haven't`;
-    if (!confirm(`${who} tapped I'm ready and won't be in the game. Seats lock once you start. Start anyway?`)) return;
+    if (!confirm(`${who} tapped I'm ready and won't be in the game. Seats and the mode (${modeLabel}) lock once you start. Open the transfer window anyway?`)) return;
   }
   $('btn-start').disabled = true;
   const res = await send('start', {});
@@ -388,7 +494,7 @@ function renderGame() {
   renderFeed();
   if (S.tab === 'pool') renderPool();
   $('game-data').innerHTML = dataLine(S.room.dataMeta);
-  $('pool-label').innerHTML = `${esc(S.room.dataMeta?.isDemo ? S.room.dataMeta.ranking : S.room.dataMeta?.label || '')}. The draw order is secret.`;
+  $('pool-label').innerHTML = `${esc(S.room.dataMeta?.modeName || '')} · ${esc(S.room.dataMeta?.ranking || S.room.dataMeta?.label || '')} The draw order is secret.`;
 }
 
 function renderTopbar() {
@@ -398,12 +504,13 @@ function renderTopbar() {
   const signed = r.managers.reduce((s, m) => s + m.count, 0);
   $('tb-lot').innerHTML = r.lot ? `Player ${r.lot.no}<span class="tb-extra"> · ${signed}/${r.managers.length * 11} signed</span>` : '';
   $('tb-paused').hidden = !r.paused;
+  $('tb-mode').textContent = MODE_BY_ID[r.mode]?.short || '';
   const isHost = r.hostId === S.me;
   const pb = $('btn-pause');
   pb.hidden = !isHost;
   pb.textContent = r.paused ? 'Resume' : 'Pause';
   pb.classList.toggle('btn-primary', r.paused);
-  if (S.you) $('tb-balance').textContent = `${fmtM(S.you.balance)} left`;
+  if (S.you) $('tb-balance').textContent = fmtM(S.you.balance);
 }
 
 function setAvatar(p) {
@@ -436,25 +543,20 @@ function renderAuction() {
     setAvatar(p);
     $('lot-name').textContent = p.name;
     $('lot-name').title = p.fullName || p.name;
-    $('lot-club').textContent = `${p.clubName || p.club || ''}`;
+    $('lot-club').textContent = modeKind() === 'legends' ? `${p.clubName || p.club || ''} · representative club` : `${p.clubName || p.club || ''}`;
     $('lot-positions').innerHTML = (p.positions || []).map((x) => `<span class="pos ${x}" title="${esc(x)}">${esc(x)}</span>`).join('');
-    $('lot-stats').textContent = `${p.points} FPL pts · #${p.rank} of ${S.ranking.length} · ${Number(p.minutes).toLocaleString('en-GB')} mins`;
+    $('lot-stats').textContent = statParts(p).join(' · ');
     $('jump-amount').value = '';
   }
   const hasBid = !!lot.leaderId;
-  $('price-label').textContent = hasBid ? 'Current bid' : 'Opening price';
-  $('price').textContent = hasBid ? fmtM(lot.price) : '£1m';
+  const priceEl = $('price');
+  priceEl.textContent = hasBid ? fmtM(lot.price) : '–';
+  priceEl.classList.toggle('none', !hasBid);
   const leader = r.managers.find((m) => m.id === lot.leaderId);
   const le = $('leader');
   le.textContent = leader ? (leader.id === S.me ? 'You' : leader.name) : 'No bids yet';
   le.classList.toggle('me', leader?.id === S.me);
-  $('leader-team').textContent = leader ? leader.team : '';
-  if (S.lastPrice !== null && lot.price !== S.lastPrice && !reducedMotion.matches) {
-    const b = document.querySelector('.bidstate');
-    b.classList.remove('flash');
-    void b.offsetWidth;
-    b.classList.add('flash');
-  }
+  $('leader-team').textContent = leader ? leader.team : 'Bidding opens at £1m';
   S.lastPrice = lot.price;
   const res = $('result');
   if (lot.phase === 'result' && lot.result) {
@@ -510,7 +612,8 @@ function jumpLocked(lot) {
   return !!(lot && lot.phase === 'bidding' && !S.room?.paused && lot.lockedUntil && lot.lockedUntil > serverNow());
 }
 
-function frame() {
+/** Clock, glow and state pill. Idempotent: safe to call as often as we like. */
+function tick() {
   const lot = S.room?.lot;
   if (S.view === 'game' && lot) {
     // Re-render controls as the jump-bid freeze counts down and ends.
@@ -530,13 +633,37 @@ function frame() {
     const secsEl = $('clock-secs');
     if (secsEl.textContent !== String(secs)) secsEl.textContent = String(secs);
     $('clock-fill').style.transform = `scaleX(${Math.min(1, remaining / total)})`;
+    const bidding = lot.phase === 'bidding' && !S.room.paused;
+    const finalSecs = bidding && secs <= 5;
+    // Colour is never the only cue: the state pill and the line under the clock say it in words.
+    let state = '';
+    let cue = '';
+    if (S.room.paused) [state, cue] = ['Paused', 'Paused by the host'];
+    else if (lot.phase === 'result') [state, cue] = [lot.result?.type === 'sold' ? 'Sold' : 'Unsold', 'Next player coming up'];
+    else if (finalSecs) [state, cue] = ['⏱ Final seconds', '⏱ Final seconds: a bid now resets the clock to 5'];
+    else if (bidding) [state, cue] = ['● Live', lot.leaderId ? 'Bids in the last 5 seconds reset the clock to 5' : 'Live: bidding opens at £1m'];
+    const lotEl = $('lot');
+    lotEl.classList.toggle('live', bidding && !finalSecs);
+    lotEl.classList.toggle('final', finalSecs);
+    const stateEl = $('lot-state');
+    if (stateEl.textContent !== state) {
+      stateEl.textContent = state;
+      stateEl.className = `lot-state ${finalSecs ? 'final' : bidding ? 'live' : lot.result?.type === 'sold' ? 'sold' : ''}`;
+    }
+    const cueEl = $('clock-cue');
+    if (cueEl.textContent !== cue) cueEl.textContent = cue;
     clock.classList.toggle('paused', !!S.room.paused);
-    clock.classList.toggle('low', !S.room.paused && lot.phase === 'bidding' && secs <= 5 && secs > 3);
-    clock.classList.toggle('crit', !S.room.paused && lot.phase === 'bidding' && secs <= 3);
+    clock.classList.toggle('final', finalSecs);
   }
-  if (reducedMotion.matches) setTimeout(frame, 250);
-  else requestAnimationFrame(frame);
 }
+
+// Smooth bar via animation frames when we can; a timer keeps the numbers right even where
+// frames are paused (background tabs, some in-app browsers) and under reduced motion.
+function frame() {
+  tick();
+  if (!reducedMotion.matches) requestAnimationFrame(frame);
+}
+setInterval(tick, 250);
 
 async function doBid(amount) {
   const lot = S.room?.lot;
@@ -741,7 +868,7 @@ function renderPool() {
       cls = 'onblock';
     } else if (aside.has(id)) st = 'Unsold · may return';
     rows.push(
-      `<li class="${cls}"><span class="rank">${p.rank}</span><span><span class="pname">${esc(p.name)}</span> <span class="pmeta">${esc(p.club)} · ${p.positions.join('/')} · ${p.points} pts</span></span><span class="pstatus">${st}</span></li>`,
+      `<li class="${cls}"><span class="rank">${p.rank}</span><span><span class="pname">${esc(p.name)}</span> <span class="pmeta">${esc(p.club)} · ${p.positions.join('/')}${statParts(p, { short: true }).filter((x) => !x.startsWith('#')).map((x) => ` · ${esc(x)}`).join('')}</span></span><span class="pstatus">${st}</span></li>`,
     );
   }
   $('pool-list').innerHTML = rows.length ? rows.join('') : '<li><span></span><span class="muted">No players match.</span><span></span></li>';
@@ -755,7 +882,8 @@ function renderFinal() {
   const m = ms[S.finalIdx];
   let record = null;
   for (const x of ms) for (const p of x.purchases) if (!record || p.price > record.price) record = { ...p, manager: x };
-  $('final-record').textContent = record ? `Most expensive signing: ${S.players[record.playerId]?.name} to ${record.manager.name} for ${fmtM(record.price)}` : '';
+  $('final-record').textContent = record ? `Record signing: ${S.players[record.playerId]?.name} to ${record.manager.name} for ${fmtM(record.price)}` : '';
+  $('final-kicker').textContent = `Full time · ${r.dataMeta?.modeName || MODE_BY_ID[r.mode]?.name || ''}`;
   $('team-chips').innerHTML = ms
     .map((x, i) => `<button type="button" role="tab" aria-selected="${i === S.finalIdx}" data-idx="${i}">${esc(x.team)}</button>`)
     .join('');
@@ -797,8 +925,10 @@ $('final-pitch').addEventListener('touchend', (e) => {
   if (Math.abs(dx) > 50) moveTeam(dx < 0 ? 1 : -1);
 });
 
-$('btn-download').addEventListener('click', () => {
+$('btn-download').addEventListener('click', async () => {
   const m = S.room.managers[S.finalIdx];
+  // Make sure the broadcast fonts are loaded before drawing them onto the canvas.
+  await Promise.all(['800 64px "Barlow Condensed"', '700 30px "Barlow Condensed"', '600 28px Inter', '400 22px Inter'].map((f) => document.fonts?.load(f).catch(() => {})));
   const canvas = drawTeamImage(m);
   canvas.toBlob((blob) => {
     const a = document.createElement('a');
@@ -821,9 +951,12 @@ function roundRect(g, x, y, w, h, r) {
   g.closePath();
 }
 
-function fitText(g, text, maxW, size, weight = 800) {
+const DISPLAY = '"Barlow Condensed", "Arial Narrow", Arial, sans-serif';
+const BODY = 'Inter, system-ui, Arial, sans-serif';
+
+function fitText(g, text, maxW, size, weight = 800, family = DISPLAY) {
   let s = size;
-  do g.font = `${weight} ${s}px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif`;
+  do g.font = `${weight} ${s}px ${family}`;
   while (g.measureText(text).width > maxW && --s > 14);
   return s;
 }
@@ -835,27 +968,32 @@ function drawTeamImage(m) {
   c.width = W;
   c.height = H;
   const g = c.getContext('2d');
-  g.fillStyle = '#0b1736';
+  const bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0f3a28');
+  bg.addColorStop(0.35, '#121514');
+  g.fillStyle = bg;
   g.fillRect(0, 0, W, H);
   g.textAlign = 'center';
   g.textBaseline = 'alphabetic';
-  g.fillStyle = '#22c55e';
-  g.font = '800 30px system-ui, Arial, sans-serif';
-  g.fillText('THE £100M AUCTION', W / 2, 64);
-  g.fillStyle = '#ffffff';
-  fitText(g, m.team, W - 120, 64, 900);
-  g.fillText(m.team, W / 2, 138);
+  const meta = S.room.dataMeta;
+  const modeLabel = meta?.isDemo ? 'DEMO MODE · FICTIONAL PLAYERS' : (meta?.modeName || MODE_BY_ID[S.room.mode]?.name || '').toUpperCase();
+  g.fillStyle = '#f5b335';
+  fitText(g, `THE £100M AUCTION · ${modeLabel}`, W - 120, 32, 700);
+  g.fillText(`THE £100M AUCTION · ${modeLabel}`, W / 2, 62);
+  g.fillStyle = '#f5f1e8';
+  fitText(g, m.team.toUpperCase(), W - 120, 88, 800);
+  g.fillText(m.team.toUpperCase(), W / 2, 146);
   const spent = m.purchases.reduce((s, p) => s + p.price, 0);
-  g.fillStyle = '#a8b5d4';
-  g.font = '600 30px system-ui, Arial, sans-serif';
-  g.fillText(`${m.name} · spent ${fmtM(spent)} · ${fmtM(m.balance)} left`, W / 2, 186);
+  g.fillStyle = '#aab2a8';
+  g.font = `600 28px ${BODY}`;
+  g.fillText(`${m.name} · spent ${fmtM(spent)} · ${fmtM(m.balance)} left`, W / 2, 192);
 
-  const px = 60, py = 220, pw = 960, ph = 1040;
+  const px = 60, py = 222, pw = 960, ph = 1040;
   for (let i = 0; i < 10; i++) {
-    g.fillStyle = i % 2 ? '#1a6134' : '#1d6b39';
+    g.fillStyle = i % 2 ? '#145233' : '#175a39';
     g.fillRect(px, py + (ph / 10) * i, pw, ph / 10);
   }
-  g.strokeStyle = 'rgba(255,255,255,0.45)';
+  g.strokeStyle = 'rgba(245,241,232,0.42)';
   g.lineWidth = 4;
   g.strokeRect(px, py, pw, ph);
   g.beginPath();
@@ -870,27 +1008,29 @@ function drawTeamImage(m) {
     const [x, y] = POS_XY[s.id];
     const cx = px + (pw * x) / 100;
     const cy = py + (ph * y) / 100;
-    const w = 210, h = 128;
-    g.fillStyle = 'rgba(5,12,32,0.88)';
+    const w = 214, h = 132;
+    g.fillStyle = 'rgba(13,15,14,0.9)';
     roundRect(g, cx - w / 2, cy - h / 2, w, h, 16);
     g.fill();
     g.fillStyle = clubColour(p?.club);
     roundRect(g, cx - w / 2, cy - h / 2, w, 8, 4);
     g.fill();
-    g.fillStyle = '#a8b5d4';
-    g.font = '800 20px system-ui, Arial, sans-serif';
-    g.fillText(SLOT_BY_ID[s.id].label, cx, cy - 30);
-    g.fillStyle = '#ffffff';
-    fitText(g, p?.name || '-', w - 18, 30, 900);
-    g.fillText(p?.name || '-', cx, cy + 6);
-    g.fillStyle = '#86efac';
-    g.font = '800 26px system-ui, Arial, sans-serif';
-    g.fillText(pid ? fmtM(fee[pid]) : '', cx, cy + 44);
+    g.fillStyle = '#aab2a8';
+    g.font = `700 20px ${BODY}`;
+    g.fillText(SLOT_BY_ID[s.id].label, cx, cy - 32);
+    g.fillStyle = '#f5f1e8';
+    const nm = (p?.name || '-').toUpperCase();
+    fitText(g, nm, w - 18, 38, 800);
+    g.fillText(nm, cx, cy + 8);
+    g.fillStyle = '#8fe8b3';
+    g.font = `800 32px ${DISPLAY}`;
+    g.fillText(pid ? fmtM(fee[pid]) : '', cx, cy + 48);
   }
-  g.fillStyle = '#a8b5d4';
-  g.font = '500 22px system-ui, Arial, sans-serif';
-  const meta = S.room.dataMeta;
-  g.fillText(meta?.isDemo ? 'Demo mode: fictional players' : `${meta?.label || ''} · ${meta?.season || ''} · ${meta?.source || ''}`, W / 2, H - 40);
+  g.fillStyle = '#aab2a8';
+  g.font = `400 22px ${BODY}`;
+  const foot = meta?.isDemo ? 'Demo mode: fictional players' : `${meta?.label || ''} · ${meta?.season || ''} · ${meta?.source || ''}`;
+  fitText(g, foot, W - 80, 22, 400, BODY);
+  g.fillText(foot, W / 2, H - 40);
   return c;
 }
 

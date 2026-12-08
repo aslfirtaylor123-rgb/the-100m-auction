@@ -6,7 +6,7 @@ import { Room } from './engine/room.js';
 import { transaction } from './db.js';
 import { checkPoolForRoomSize } from './engine/feasibility.js';
 import { playerTypes, TYPE_NAME_PLURAL } from './shared/formation.js';
-import { DEMO_META } from './data/demo.js';
+import { DEFAULT_MODE, MODE_BY_ID, isMode } from './shared/modes.js';
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const DAY = 24 * 3600 * 1000;
@@ -40,7 +40,9 @@ export class RoomManager {
     const rows = this.db.prepare('SELECT code, state FROM rooms').all();
     for (const r of rows) {
       try {
-        const room = new Room(JSON.parse(r.state), { now: this.now });
+        const state = JSON.parse(r.state);
+        if (!isMode(state.mode)) state.mode = state.useDemo ? 'demo' : DEFAULT_MODE; // rooms from before game modes
+        const room = new Room(state, { now: this.now });
         room.restoreAfterRestart();
         this.rooms.set(r.code, room);
         this.json.set(r.code, JSON.stringify(room.s));
@@ -68,14 +70,12 @@ export class RoomManager {
     return { bidSeconds: this.config.bidSeconds, extendSeconds: this.config.extendSeconds, resultMs: this.config.resultMs, jumpLockMs: this.config.jumpLockMs };
   }
 
-  create({ name, team, demo = false }) {
-    if (!demo && !this.data.status().available) {
-      return { ok: false, error: 'No current player data is available yet. Try again shortly, or start a clearly labelled demo room.', code: 'no_data' };
-    }
+  create({ name, team, mode = DEFAULT_MODE, demo = false }) {
+    if (demo) mode = 'demo';
+    if (!isMode(mode)) return { ok: false, error: 'Pick one of the game modes.', code: 'bad_mode' };
     const code = this.newCode();
-    const res = Room.create({ code, name, team, settings: this.settings(), now: this.now });
+    const res = Room.create({ code, name, team, mode, settings: this.settings(), now: this.now });
     if (!res.ok) return res;
-    res.room.s.useDemo = !!demo;
     const json = JSON.stringify(res.room.s);
     this.db
       .prepare('INSERT INTO rooms (code, status, state, created_at, updated_at) VALUES (?, ?, ?, ?, ?)')
@@ -178,25 +178,31 @@ export class RoomManager {
     this.io?.to(`room:${code}`).emit('presence', { online: this.online(code), t: this.now() });
   }
 
+  /** Lobby-only: every mode's status (for the selector) and a room-size check for the chosen one. */
   lobbyExtras(room) {
     if (room.s.status !== 'lobby') return {};
-    const pool = this.data.pool({ demo: !!room.s.useDemo });
-    if (!pool) return { dataPreview: null, poolCheck: null };
+    const modes = this.data.modesSummary();
+    const mode = room.s.mode || DEFAULT_MODE;
+    const st = modes.find((m) => m.id === mode);
     const ready = room.s.managers.filter((m) => m.ready).length;
-    const players = Object.fromEntries(pool.players.map((p) => [p.id, p]));
-    const ids = pool.players.filter((p) => playerTypes(p).length).map((p) => p.id);
-    const check = checkPoolForRoomSize(players, ids, Math.max(2, ready));
-    return {
-      dataPreview: {
-        ...(room.s.useDemo ? DEMO_META : pool.meta),
-        count: pool.players.length,
-      },
-      poolCheck: {
-        managers: Math.max(2, ready),
+    const size = Math.max(2, ready);
+    let poolCheck;
+    if (!st?.available) poolCheck = { managers: size, ok: false, reason: st?.reason || 'This mode is not available.', shortages: [] };
+    else if (st.maxManagers >= size) poolCheck = { managers: size, ok: true, shortages: [] };
+    else {
+      const pool = this.data.pool({ mode });
+      const players = Object.fromEntries(pool.players.map((p) => [p.id, p]));
+      const ids = pool.players.filter((p) => playerTypes(p).length).map((p) => p.id);
+      const check = checkPoolForRoomSize(players, ids, size);
+      poolCheck = {
+        managers: size,
         ok: check.ok,
+        maxManagers: st.maxManagers,
+        reason: check.ok ? '' : `${MODE_BY_ID[mode].short} can fill legal XIs for up to ${st.maxManagers} managers, not ${size}.`,
         shortages: check.shortages.map((s) => ({ ...s, label: TYPE_NAME_PLURAL[s.type] })),
-      },
-    };
+      };
+    }
+    return { modes, modeStatus: st || null, dataPreview: st?.available || st?.count ? st : null, poolCheck };
   }
 
   roomPayload(room) {
@@ -211,7 +217,10 @@ export class RoomManager {
       showPhotos: this.config.showPhotos && !room.s.dataMeta?.isDemo,
       players: room.s.ranking.map((id) => {
         const p = room.s.players[id];
-        return { id: p.id, name: p.name, fullName: p.fullName, club: p.club, clubName: p.clubName, points: p.points, minutes: p.minutes, rank: p.rank, positions: p.positions, photo: p.photo || null };
+        return {
+          id: p.id, name: p.name, fullName: p.fullName, club: p.club, clubName: p.clubName, points: p.points, minutes: p.minutes,
+          rank: p.rank, positions: p.positions, photo: p.photo || null, era: p.era || null, rating: p.rating ?? null,
+        };
       }),
     };
   }
