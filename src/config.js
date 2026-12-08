@@ -29,6 +29,8 @@ export function loadConfig(overrides = {}) {
     extendSeconds: 5,
     resultMs: num(env.RESULT_PAUSE_MS, 3000),
     jumpLockMs: num(env.JUMP_BID_LOCK_MS, 2000),
+    leagueKickoffMs: num(env.LEAGUE_KICKOFF_MS, 5000),
+    leagueMatchdayMs: num(env.LEAGUE_MATCHDAY_MS, 6000),
     trustProxy: env.TRUST_PROXY === '1',
     socketRatePerSec: num(env.SOCKET_RATE_PER_SEC, 10),
     showPhotos: env.SHOW_PLAYER_PHOTOS !== '0',

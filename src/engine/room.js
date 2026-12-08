@@ -10,6 +10,7 @@ import {
 import { fmtM } from '../shared/money.js';
 import { checkRoomFeasibility, checkPoolForRoomSize } from './feasibility.js';
 import { DEFAULT_MODE, MODE_BY_ID, isMode } from '../shared/modes.js';
+import { buildSeason, leagueTable, topScorers } from './league.js';
 
 export const MIN_MANAGERS = 2;
 export const MAX_MANAGERS = 10;
@@ -48,7 +49,7 @@ export class Room {
       updatedAt: now(),
       status: 'lobby', // lobby | auction | finished
       hostId: null,
-      settings: { budget: BUDGET, bidSeconds: 15, extendSeconds: 5, resultMs: 3000, jumpLockMs: 2000, ...settings },
+      settings: { budget: BUDGET, bidSeconds: 15, extendSeconds: 5, resultMs: 3000, jumpLockMs: 2000, leagueKickoffMs: 5000, leagueMatchdayMs: 6000, ...settings },
       managers: [],
       dataMeta: null,
       players: {},
@@ -68,6 +69,7 @@ export class Room {
       stuck: null,
       votes: {}, // voterId -> managerId whose XI they think is best
       votesRevealed: false,
+      league: null, // mini league, built when the votes are revealed
     };
     const room = new Room(state, { now, random });
     const res = room.join({ name, team });
@@ -566,6 +568,7 @@ export class Room {
 
   /** Called by the timer. Returns true if anything changed. */
   tick() {
+    if (this.s.status === 'finished') return this.leagueTick();
     if (this.s.status !== 'auction' || this.s.paused) return false;
     const lot = this.s.lot;
     if (!lot) return false;
@@ -597,6 +600,7 @@ export class Room {
   }
 
   nextWakeAt() {
+    if (this.s.status === 'finished') return this.s.league && !this.s.league.done ? this.s.league.nextAt : null;
     if (this.s.status !== 'auction' || this.s.paused || !this.s.lot) return null;
     return this.s.lot.phase === 'bidding' ? this.s.lot.deadline : this.s.lot.resultUntil;
   }
@@ -709,6 +713,77 @@ export class Room {
     const winners = this.s.managers.filter((m) => tally[m.id] === top && top > 0);
     const names = winners.map((m) => `${m.team} (${m.name})`).join(' and ');
     this.log('votes', `${why} ${winners.length > 1 ? `It's a tie: ${names}` : `Best XI: ${names}`} with ${top} vote${top === 1 ? '' : 's'}.`);
+    this.startLeague();
+  }
+
+  // ---------- mini league (after the vote) ----------
+  /** Everyone plays everyone home and away. The whole season is drawn now; matchdays are revealed one at a time. */
+  startLeague() {
+    if (this.s.league || this.s.managers.length < 2) return;
+    const season = buildSeason(this.s.managers, this.s.players, { random: this.random, poolSize: this.s.ranking.length || 300 });
+    const kickoff = this.s.settings.leagueKickoffMs ?? 5000;
+    this.s.league = { matchdays: season.matchdays, strength: season.strength, revealed: 0, nextAt: this.now() + kickoff, done: false };
+    const n = season.matchdays.length;
+    this.log('league', `The mini league kicks off! Everyone plays everyone home and away: ${n} matchday${n === 1 ? '' : 's'}.`);
+  }
+
+  leagueTick() {
+    const L = this.s.league;
+    if (!L || L.done || this.now() < L.nextAt) return false;
+    this.revealMatchday();
+    this.touch();
+    return true;
+  }
+
+  revealMatchday() {
+    const L = this.s.league;
+    const games = L.matchdays[L.revealed];
+    L.revealed++;
+    const team = (id) => this.manager(id)?.team || 'A team';
+    this.log('result', `Matchday ${L.revealed}: ${games.map((g) => `${team(g.home)} ${g.hg}–${g.ag} ${team(g.away)}`).join(' · ')}`, { md: L.revealed });
+    if (L.revealed >= L.matchdays.length) {
+      L.done = true;
+      L.nextAt = null;
+      const table = leagueTable(this.s.managers.map((m) => m.id), L.matchdays.flat());
+      const champs = table.filter((r) => r.pos === 1);
+      const names = champs.map((r) => team(r.id)).join(' and ');
+      this.log('champion', `Full time in the mini league! ${names} ${champs.length > 1 ? 'share the title' : 'are champions'} with ${champs[0].pts} points.`);
+    } else {
+      L.nextAt = this.now() + (this.s.settings.leagueMatchdayMs ?? 6000);
+    }
+  }
+
+  /** Host only: play the rest of the season at once. */
+  skipLeague(byId) {
+    if (!this.isHost(byId)) return fail('Only the host can skip to the final table.');
+    const L = this.s.league;
+    if (!L) return fail('The mini league starts once the votes are in.');
+    if (L.done) return { ok: true };
+    while (!L.done) this.revealMatchday();
+    this.touch();
+    return { ok: true };
+  }
+
+  leagueView() {
+    const n = this.s.managers.length;
+    const total = n < 2 ? 0 : 2 * (n % 2 ? n : n - 1);
+    const L = this.s.league;
+    if (!L) return { started: false, total };
+    const played = L.matchdays.slice(0, L.revealed).flat();
+    const table = leagueTable(this.s.managers.map((m) => m.id), played);
+    return {
+      started: true,
+      total: L.matchdays.length,
+      revealed: L.revealed,
+      nextAt: L.nextAt,
+      done: L.done,
+      results: played,
+      next: L.done ? [] : L.matchdays[L.revealed].map(({ md, home, away }) => ({ md, home, away })),
+      table,
+      scorers: topScorers(played),
+      strength: L.strength,
+      champions: L.done ? table.filter((r) => r.pos === 1).map((r) => r.id) : [],
+    };
   }
 
   votingView() {
@@ -780,6 +855,7 @@ export class Room {
       finishedAt: s.finishedAt,
       stuck: s.stuck,
       voting: s.status === 'finished' ? this.votingView() : null,
+      league: s.status === 'finished' ? this.leagueView() : null,
     };
   }
 

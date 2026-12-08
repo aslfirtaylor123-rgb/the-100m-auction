@@ -55,6 +55,7 @@ Refreshing or reconnecting from the same browser restores your seat automaticall
 - **Your max bid** keeps £1m back for every slot that would still be empty after the purchase (£20m with four empty slots gives a £17m max).
 - Before accepting a bid, the server checks that the player fits your XI, rearranging your signings between their eligible positions if needed. It also checks, with a max-flow over the whole room, that every team can still be completed, counting multi-position players once. Failures give a reason, e.g. "Another team needs the last eligible right-back."
 - Bids carry the exact amount and lot number, so a stale tap is rejected ("Ben has already bid £8m. Next bid is £9m."). It never silently becomes a higher bid. Every action has an id, so retries and double taps are de-duplicated. Each sale is written in one SQLite transaction, with unique constraints on (room, lot) and (room, player).
+- **After full time** everyone votes for the best XI (not their own). Once the votes are in, a **mini league** kicks off: every team plays every other team home and away, one matchday every 6 seconds, with live results, scorers, a table and top scorers. Results come from each XI's attack and defence ratings (where its players rank in the mode's top 300, not what they cost) plus a seeded random draw, with a small home advantage. The host can skip to the final table.
 - Shortcuts: **B** bid the next amount, **P** pass, **J** jump-bid box, **1–4** switch Auction / My XI / Pool / Activity, **←/→** flick teams on the final screen.
 
 ## 4. Player data

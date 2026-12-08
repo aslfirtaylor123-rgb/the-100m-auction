@@ -614,6 +614,7 @@ function jumpLocked(lot) {
 
 /** Clock, glow and state pill. Idempotent: safe to call as often as we like. */
 function tick() {
+  renderLeagueClock();
   const lot = S.room?.lot;
   if (S.view === 'game' && lot) {
     // Re-render controls as the jump-bid freeze counts down and ends.
@@ -900,6 +901,7 @@ function renderFinal() {
     .join('');
   $('final-data').innerHTML = dataLine(r.dataMeta);
   renderVoting();
+  renderLeague();
   document.querySelector('#team-chips [aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
@@ -1112,6 +1114,106 @@ function renderVoting() {
     })
     .join('');
 }
+
+// ---------------------------------------------------------------- mini league
+let leagueSeen = null; // matchdays already shown; null until the first render
+function renderLeague() {
+  const r = S.room;
+  const L = r.league;
+  if (!L) return;
+  const team = (id) => r.managers.find((m) => m.id === id);
+  const tname = (id) => esc(team(id)?.team || 'Team');
+  const isHost = r.hostId === S.me;
+  $('btn-skip-league').hidden = !isHost || !L.started || L.done;
+  $('league-body').hidden = !L.started;
+  $('league-all').hidden = !L.started || !L.revealed;
+  if (!L.started) {
+    $('league-status').innerHTML = `Kicks off as soon as the votes are in. Everyone plays everyone home and away: <strong>${L.total} matchdays</strong>.`;
+    $('league-champ').hidden = true;
+    return;
+  }
+  renderLeagueClock();
+  const champs = L.champions || [];
+  $('league-champ').hidden = !champs.length;
+  if (champs.length) {
+    const top = L.table[0];
+    $('league-champ').innerHTML = `<span class="trophy" aria-hidden="true">🏆</span><strong>${champs.map(tname).join(' & ')}</strong> ${champs.length > 1 ? 'share the title' : 'win the mini league'} with ${top.pts} points (${top.w} won, ${top.d} drawn, ${top.l} lost).`;
+  }
+
+  const scorer = (pid) => esc(S.players[pid]?.name || 'Unknown');
+  const goalsText = (goals, side) => {
+    const by = new Map();
+    for (const g of goals.filter((x) => x.side === side)) by.set(g.playerId, [...(by.get(g.playerId) || []), `${g.min}'`]);
+    return [...by].map(([pid, mins]) => `${scorer(pid)} ${mins.join(', ')}`).join(' · ');
+  };
+  const fixture = (g, played) => {
+    const mine = g.home === S.me || g.away === S.me;
+    const hw = played && g.hg > g.ag;
+    const aw = played && g.ag > g.hg;
+    const cls = (w, l) => (played ? (w ? 'won' : l ? 'lost' : '') : '');
+    return `<li class="${mine ? 'me' : ''}"><div class="fx-line"><span class="fx-team fx-home ${cls(hw, aw)}">${tname(g.home)}</span><span class="fx-score">${played ? `${g.hg}–${g.ag}` : 'v'}</span><span class="fx-team ${cls(aw, hw)}">${tname(g.away)}</span></div>${
+      played && g.goals.length ? `<div class="fx-goals"><span class="h">${goalsText(g.goals, 'h')}</span><span>${goalsText(g.goals, 'a')}</span></div>` : ''
+    }</li>`;
+  };
+  const latest = L.results.filter((g) => g.md === L.revealed);
+  $('league-latest-title').textContent = L.revealed ? `Matchday ${L.revealed} results` : 'Latest results';
+  $('league-latest').innerHTML = latest.length ? latest.map((g) => fixture(g, true)).join('') : '<li class="muted">No games played yet.</li>';
+  $('league-next-title').hidden = $('league-next').hidden = !L.next.length;
+  if (L.next.length) {
+    $('league-next-title').textContent = `Up next: matchday ${L.next[0].md}`;
+    $('league-next').innerHTML = L.next.map((g) => fixture(g, false)).join('');
+  }
+
+  $('league-table').querySelector('tbody').innerHTML = L.table
+    .map((t) => {
+      const m = team(t.id);
+      const gd = t.gd > 0 ? `+${t.gd}` : String(t.gd);
+      const form = t.form.length ? `<span class="form" aria-label="Last ${t.form.length}: ${t.form.join(' ')}">${t.form.map((f) => `<span class="${f}">${f}</span>`).join('')}</span>` : '';
+      return `<tr class="${t.id === S.me ? 'me' : ''} ${champs.includes(t.id) ? 'champ' : ''}"><td>${t.pos}</td><td class="tm"><strong>${esc(m?.team || '')}</strong><small>${esc(m?.name || '')}</small></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${gd}</td><td class="pts">${t.pts}</td><td class="form-cell">${form}</td></tr>`;
+    })
+    .join('');
+  $('league-scorers').innerHTML = L.scorers.length
+    ? L.scorers
+        .map((x) => {
+          const owner = r.managers.find((m) => Object.values(m.squad).includes(x.playerId));
+          return `<li><strong>${scorer(x.playerId)}</strong> <span>${owner ? esc(owner.team) : ''} · ${x.goals} goal${x.goals === 1 ? '' : 's'}</span></li>`;
+        })
+        .join('')
+    : '<li class="muted">No goals yet.</li>';
+
+  if (!$('league-all').open || leagueSeen !== L.revealed) {
+    const byMd = new Map();
+    for (const g of L.results) byMd.set(g.md, [...(byMd.get(g.md) || []), g]);
+    $('league-results').innerHTML = [...byMd]
+      .reverse()
+      .map(([md, games]) => `<h4>Matchday ${md}</h4><ul class="fixtures">${games.map((g) => fixture(g, true)).join('')}</ul>`)
+      .join('');
+  }
+  if (leagueSeen !== null && L.revealed > leagueSeen && L.done && champs.includes(S.me)) toast("You've won the mini league! 🏆");
+  leagueSeen = L.revealed;
+}
+
+/** "Next matchday in 4s": updated by the clock tick so it counts down between broadcasts. */
+function renderLeagueClock() {
+  const L = S.room?.league;
+  if (!L?.started || S.view !== 'final') return;
+  let text;
+  if (L.done) text = `<strong>Final table</strong> · all ${L.total} matchdays played.`;
+  else {
+    const secs = Math.max(0, Math.ceil(((L.nextAt || 0) - serverNow()) / 1000));
+    text = L.revealed
+      ? `<strong>Matchday ${L.revealed} of ${L.total}</strong> · next matchday in ${secs}s`
+      : `<strong>Kick-off in ${secs}s</strong> · ${L.total} matchdays, everyone plays everyone home and away.`;
+  }
+  const el = $('league-status');
+  if (el.innerHTML !== text) el.innerHTML = text;
+}
+
+$('btn-skip-league').addEventListener('click', async () => {
+  if (!confirm('Play every remaining matchday now and show the final table?')) return;
+  const res = await send('skipLeague', {});
+  if (!res.ok) toast(res.error, true);
+});
 
 $('vote-options').addEventListener('click', async (e) => {
   const id = e.target.closest('[data-vote]')?.dataset.vote;

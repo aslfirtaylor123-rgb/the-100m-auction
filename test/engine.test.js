@@ -440,7 +440,7 @@ test('voting: no voting for your own team, changeable, results hidden until ever
   assert.equal(view.tally[c], 2);
   assert.deepEqual(view.winners, [c]);
   assert.equal(room.vote(a, b).ok, false, 'voting closes after the reveal');
-  assert.match(room.s.activity.at(-1).text, /Best XI: Team 2 \(M2\) with 2 votes/);
+  assert.match(room.s.activity.findLast((a) => a.kind === 'votes').text, /Best XI: Team 2 \(M2\) with 2 votes/);
 });
 
 test('voting: host can reveal early; ties are shown as ties; not before full time', () => {
@@ -455,5 +455,5 @@ test('voting: host can reveal early; ties are shown as ties; not before full tim
   assert.equal(room.revealVotes(host).ok, true);
   const view = room.publicView().voting;
   assert.deepEqual(new Set(view.winners), new Set([b, c]));
-  assert.match(room.s.activity.at(-1).text, /It's a tie/);
+  assert.match(room.s.activity.findLast((a) => a.kind === 'votes').text, /It's a tie/);
 });

@@ -67,7 +67,7 @@ export class RoomManager {
   }
 
   settings() {
-    return { bidSeconds: this.config.bidSeconds, extendSeconds: this.config.extendSeconds, resultMs: this.config.resultMs, jumpLockMs: this.config.jumpLockMs };
+    return { bidSeconds: this.config.bidSeconds, extendSeconds: this.config.extendSeconds, resultMs: this.config.resultMs, jumpLockMs: this.config.jumpLockMs, leagueKickoffMs: this.config.leagueKickoffMs, leagueMatchdayMs: this.config.leagueMatchdayMs };
   }
 
   create({ name, team, mode = DEFAULT_MODE, demo = false }) {

@@ -13,7 +13,7 @@ const fetchImpl = async () => ({ ok: true, status: 200, json: async () => boot }
 const quiet = { info() {}, warn() {}, error: console.error };
 
 async function startServer(extra = {}) {
-  const srv = createAppServer({ skipEnvFile: true, dbPath: ':memory:', fetchImpl, bidSeconds: 2, resultMs: 20, log: quiet, adminPassword: 'pw', hostPasscode: '', socketRatePerSec: 1000, jumpLockMs: 0, ...extra });
+  const srv = createAppServer({ skipEnvFile: true, dbPath: ':memory:', fetchImpl, bidSeconds: 2, resultMs: 20, log: quiet, adminPassword: 'pw', hostPasscode: '', socketRatePerSec: 1000, jumpLockMs: 0, leagueKickoffMs: 50, leagueMatchdayMs: 100, ...extra });
   await srv.data.refresh();
   await new Promise((r) => srv.server.listen(0, '127.0.0.1', r));
   srv.url = `http://127.0.0.1:${srv.server.address().port}`;
@@ -126,6 +126,24 @@ test('10 managers in separate sessions play a full game to the final teams', { t
     const sales = srv.db.prepare('SELECT COUNT(*) AS n, COUNT(DISTINCT player_id) AS d FROM sales WHERE room_code = ?').get(code);
     assert.equal(sales.n, 110);
     assert.equal(sales.d, 110);
+
+    // Vote, then the mini league plays out live: 18 matchdays, 90 games, same for everyone.
+    assert.equal(final.league.started, false);
+    assert.equal(final.league.total, 18);
+    for (let i = 0; i < clients.length; i++) {
+      const res = await clients[i].emit('vote', { managerId: clients[(i + 1) % clients.length].seat.managerId });
+      assert.equal(res.ok, true, res.error);
+    }
+    await waitFor(() => clients.every((c) => c.room.league?.started), 2000, 'league kick-off');
+    assert.equal((await clients[4].emit('skipLeague')).ok, false, 'only the host can skip');
+    await waitFor(() => clients.every((c) => c.room.league.revealed >= 2), 3000, 'matchdays revealed on the timer');
+    assert.equal((await clients[0].emit('skipLeague')).ok, true);
+    await waitFor(() => clients.every((c) => c.room.league.done), 2000, 'league finished');
+    const L = clients[7].room.league;
+    assert.equal(L.results.length, 90);
+    assert.equal(L.table.length, 10);
+    assert.ok(L.table.every((t) => t.p === 18));
+    assert.equal(JSON.stringify(clients[2].room.league.table), JSON.stringify(L.table));
     for (const c of clients) c.s.close();
   } finally {
     await srv.close();

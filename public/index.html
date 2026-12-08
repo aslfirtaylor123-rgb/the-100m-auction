@@ -240,6 +240,38 @@
       <div class="vote-options" id="vote-options" role="group" aria-label="Teams you can vote for"></div>
       <ol class="vote-results" id="vote-results" hidden></ol>
     </section>
+    <section class="card league-card" id="league-card" aria-labelledby="league-title">
+      <div class="row-between">
+        <div><p class="kicker">After the vote</p><h2 id="league-title">Mini league</h2></div>
+        <button class="btn btn-small" id="btn-skip-league" type="button" hidden>Skip to the final table</button>
+      </div>
+      <p class="league-status" id="league-status" aria-live="polite"></p>
+      <div class="league-champ" id="league-champ" role="status" hidden></div>
+      <div class="league-grid" id="league-body" hidden>
+        <div class="league-col">
+          <h3 id="league-latest-title">Latest results</h3>
+          <ul class="fixtures" id="league-latest"></ul>
+          <h3 id="league-next-title">Up next</h3>
+          <ul class="fixtures upcoming" id="league-next"></ul>
+        </div>
+        <div class="league-col">
+          <h3>Table</h3>
+          <div class="table-scroll">
+            <table class="league-table" id="league-table">
+              <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col" title="Played">P</th><th scope="col" title="Won">W</th><th scope="col" title="Drawn">D</th><th scope="col" title="Lost">L</th><th scope="col" title="Goal difference">GD</th><th scope="col" title="Points">Pts</th><th scope="col" class="form-col">Form</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <h3>Top scorers</h3>
+          <ol class="scorers" id="league-scorers"></ol>
+        </div>
+      </div>
+      <details class="league-all" id="league-all" hidden>
+        <summary>All results so far</summary>
+        <div id="league-results"></div>
+      </details>
+      <p class="muted small league-how">How results are decided: each team gets an attack and a defence rating from where its players sit in this mode's top 300 (the fee paid doesn't count), with a small home advantage. Goals are then drawn at random from those ratings, so upsets happen.</p>
+    </section>
     <section class="card">
       <h2>Compare</h2>
       <div class="table-scroll">
