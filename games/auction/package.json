@@ -1,0 +1,9 @@
+{
+  "name": "the-100m-auction",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  }
+}

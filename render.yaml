@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: football-game-hub
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATA_DIR
+        value: /tmp/football-game-hub/football-chain
+      - key: DATABASE_PATH
+        value: /tmp/football-game-hub/auction.db
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DISCORD_URL
+        sync: false
+      - key: SUPPORT_URL
+        sync: false
+      - key: FOOTBALL_DATA_TOKEN
+        sync: false
+      - key: API_FOOTBALL_KEY
+        sync: false

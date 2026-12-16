@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-site="chain">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Football Chain</title>
+<meta name="description" content="Name a player, name a club, keep the chain alive. Real-time multiplayer football trivia.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Football Game Hub">
+<meta property="og:title" content="Football Chain · Football Game Hub">
+<meta property="og:description" content="Name a player, name a club, keep the chain alive. Free multiplayer football trivia.">
+<meta property="og:url" content="__ORIGIN__/chain/">
+<meta property="og:image" content="__ORIGIN__/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060a08">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<script src="/site/theme.js"></script>
+<script src="/site/i18n.js"></script>
+<link rel="stylesheet" href="/site/site.css">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<div class="pitch-bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="./" data-nav="home" aria-label="Football Chain home">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+    <span class="brand-word">Football<b>Chain</b></span>
+    <span class="ver" id="ver"></span>
+  </a>
+  <div class="topbar-right">
+    <button type="button" class="fgh-gear chain-gear" data-site-settings-btn data-label="Settings"></button>
+    <a class="all-games" href="/"><img src="favicon.svg" alt="" width="22" height="22">All games</a>
+    <span id="conn" class="conn" title="Connection"><i></i><span>Connecting</span></span>
+    <button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Sound">🔊</button>
+    <button id="meBtn" class="me-chip" aria-label="Edit profile"></button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- HOME -->
+  <section id="screen-home" class="screen">
+    <div class="hero">
+      <p class="eyebrow">Real-time multiplayer · verified answers</p>
+      <h1 class="hero-title">Keep the<br><span>chain</span> alive.</h1>
+      <p class="hero-sub">A club. A player who played there. Another club he played for. Take turns, beat the clock, and never repeat a link.</p>
+      <div class="demo-chain" aria-hidden="true">
+        <span class="chip club">Man United</span><span class="link"></span>
+        <span class="chip player">Cristiano Ronaldo</span><span class="link"></span>
+        <span class="chip club">Real Madrid</span><span class="link"></span>
+        <span class="chip player">Luka Modrić</span><span class="link"></span>
+        <span class="chip club">Tottenham</span><span class="link"></span>
+        <span class="chip player hot">?</span>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <div class="card play-card">
+        <h2>Play with friends</h2>
+        <button class="btn btn-primary btn-xl" id="createBtn">Create a room</button>
+        <form id="joinForm" class="join-row" autocomplete="off">
+          <input id="joinCode" class="code-input" maxlength="5" placeholder="ROOM CODE" aria-label="Room code" spellcheck="false">
+          <button class="btn" type="submit">Join</button>
+        </form>
+        <p class="hint">2–8 players. Share the link, pick a mode, kick off.</p>
+      </div>
+
+      <div class="card daily-card">
+        <div class="daily-head">
+          <div>
+            <p class="eyebrow">Daily challenge</p>
+            <h2 id="dailyClub">—</h2>
+            <p class="hint">Same starting club for everyone today. Solo, 3 lives. How long can you go?</p>
+          </div>
+          <button class="btn btn-gold" id="dailyBtn">Play today's</button>
+        </div>
+        <ol id="dailyBoard" class="mini-board"></ol>
+        <div class="solo-row">
+          <div>
+            <p class="eyebrow">Solo run</p>
+            <p class="hint">Famous clubs, 3 lives, no time limit on the run. How high can you score?</p>
+          </div>
+          <button class="btn btn-primary" id="soloBtn">Play solo</button>
+        </div>
+        <ol id="soloBoard" class="mini-board"></ol>
+      </div>
+
+      <div class="card tabs-card">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab on" data-tab="lb">Leaderboard</button>
+          <button role="tab" class="tab" data-tab="me">My stats</button>
+          <button role="tab" class="tab" data-tab="live">Watch live</button>
+        </div>
+        <div class="tab-body" id="tab-lb">
+          <div class="seg" id="lbBy">
+            <button data-by="points" class="on">Points</button><button data-by="wins">Wins</button><button data-by="winrate">Win %</button><button data-by="chain">Best streak</button>
+          </div>
+          <ol id="lbList" class="board"></ol>
+        </div>
+        <div class="tab-body hidden" id="tab-me"></div>
+        <div class="tab-body hidden" id="tab-live"></div>
+      </div>
+    </div>
+
+    <div class="social-row">
+    <a class="discord-card" data-discord href="#" target="_blank" rel="noopener" hidden>
+      <span class="discord-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
+      <span class="discord-text"><b>Join our Discord</b><span>Find people to play, daily challenge scores, and new games first</span></span>
+      <span class="discord-go">Join</span>
+    </a>
+    <a class="discord-card tiktok-card" data-tiktok href="https://www.tiktok.com/@footballgamehub" target="_blank" rel="noopener">
+      <span class="discord-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span>
+      <span class="discord-text"><b>Follow on TikTok</b><span>Quizzes, clips and challenges from @footballgamehub</span></span>
+      <span class="discord-go">Follow</span>
+    </a>
+    </div>
+
+    <section class="rules card">
+      <h2>How it works</h2>
+      <div class="rules-grid">
+        <div><b>1</b><p>The game opens with a random real club.</p></div>
+        <div><b>2</b><p>The next player names a footballer who played for it.</p></div>
+        <div><b>3</b><p>The next names a <em>different</em> club that footballer played for.</p></div>
+        <div><b>4</b><p>Club, player, club, player… No repeats. Beat the timer.</p></div>
+      </div>
+      <p class="hint">Every answer is checked on the server against verified career data (a curated database plus Wikidata's records of every professional spell). Typos and nicknames are forgiven; made-up links are not.</p>
+    </section>
+    <footer data-site-footer></footer>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="screen-lobby" class="screen hidden">
+    <div class="lobby-top">
+      <div>
+        <p class="eyebrow">Room code</p>
+        <div class="room-code" id="lobbyCode">-----</div>
+      </div>
+      <div class="lobby-actions">
+        <button class="btn" id="copyLink">Copy invite link</button>
+        <button class="btn btn-ghost" id="leaveLobby">Leave</button>
+      </div>
+    </div>
+    <div class="lobby-grid">
+      <div class="card">
+        <h2>Players <span id="lobbyCount" class="muted"></span></h2>
+        <ul id="lobbyPlayers" class="slots"></ul>
+        <p id="lobbySpecs" class="hint"></p>
+        <p><a class="btn btn-sm btn-discord" data-discord href="#" target="_blank" rel="noopener" hidden>Need more players? Find them in our Discord</a></p>
+        <div class="invite" id="invite">
+          <div class="qr" id="inviteQr" aria-label="QR code to join this room"></div>
+          <div class="invite-body">
+            <h3>Join on your phone</h3>
+            <p class="hint" id="inviteHelp">Scan with your phone camera, or send the link.</p>
+            <div class="invite-url" id="inviteUrl"></div>
+            <div class="invite-actions">
+              <button class="btn btn-sm" id="copyLink2">Copy link</button>
+              <a class="btn btn-sm btn-wa" id="waLink" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+            <p class="warn hidden" id="inviteWarn"></p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Match settings <span id="hostNote" class="muted"></span></h2>
+        <div class="setting">
+          <label>Mode</label>
+          <div class="modes" id="setMode"></div>
+        </div>
+        <div class="setting">
+          <label>Difficulty</label>
+          <div class="seg" id="setDiff"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div>
+          <p class="hint" id="diffHint"></p>
+        </div>
+        <div class="setting">
+          <label>Football</label>
+          <div class="seg" id="setGender"><button data-v="m">Men's</button><button data-v="w">Women's</button><button data-v="both">Both</button></div>
+        </div>
+        <div class="setting">
+          <label>Spelling mistakes</label>
+          <div class="seg" id="setTypos"><button data-v="ask">Ask "Did you mean…?"</button><button data-v="auto">Accept automatically</button></div>
+        </div>
+        <div class="setting">
+          <label>Max players</label>
+          <div class="seg" id="setMax"></div>
+        </div>
+        <button class="btn btn-primary btn-xl" id="startBtn">Kick off</button>
+        <p class="hint center" id="startHint"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen hidden">
+    <div class="game-bar">
+      <div class="game-bar-left">
+        <span class="pill" id="gMode">Classic</span>
+        <span class="pill ghost" id="gCode"></span>
+        <span class="pill ghost" id="gSpecs"></span>
+      </div>
+      <div class="game-bar-right">
+        <button class="btn btn-ghost btn-sm" id="gCopy">Invite</button>
+        <button class="btn btn-ghost btn-sm" id="gLeave">Leave</button>
+      </div>
+    </div>
+
+    <div class="game-layout">
+      <aside class="players-col">
+        <ul id="gPlayers" class="gplayers"></ul>
+      </aside>
+
+      <div class="stage">
+        <div id="kickoff" class="kickoff hidden"><span id="kickoffNum">3</span><small>Kick-off</small></div>
+
+        <div class="turn-banner" id="turnBanner"></div>
+
+        <div class="current">
+          <div class="timer" id="timer">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" class="t-track"/>
+              <circle cx="60" cy="60" r="52" class="t-fill" id="timerFill"/>
+            </svg>
+            <div class="t-num" id="timerNum">--</div>
+          </div>
+          <div class="current-card" id="currentCard">
+            <span class="type-tag" id="curType">CLUB</span>
+            <div class="cur-name" id="curName">—</div>
+            <div class="cur-by" id="curBy"></div>
+          </div>
+        </div>
+
+        <p class="prompt" id="prompt"></p>
+
+        <form id="answerForm" class="answer" autocomplete="off">
+          <input id="answerInput" placeholder="Type your answer…" maxlength="80" spellcheck="false" autocapitalize="words" aria-label="Your answer">
+          <button class="btn btn-primary" id="answerBtn" type="submit">Submit</button>
+        </form>
+        <div class="answer-sub">
+          <button class="link-btn" id="passBtn" type="button">Give up turn</button>
+          <span id="validating" class="validating hidden"><i></i> Checking the records…</span>
+        </div>
+
+        <div id="suggest" class="suggest hidden" role="alertdialog" aria-live="assertive">
+          <span class="sug-q">Did you mean <b id="suggestName"></b>?<small id="suggestTyped"></small></span>
+          <span class="sug-btns">
+            <button class="btn btn-primary btn-sm" id="sugYes" type="button">Yes</button>
+            <button class="btn btn-sm" id="sugNo" type="button">No, retype</button>
+          </span>
+        </div>
+
+        <div id="verdict" class="verdict hidden"></div>
+        <div id="swapBanner" class="swap-banner hidden" role="status"></div>
+
+        <div class="reacts" id="reacts">
+          <button data-e="⚽">⚽</button><button data-e="🔥">🔥</button><button data-e="😂">😂</button><button data-e="😱">😱</button><button data-e="👏">👏</button><button data-e="🧤">🧤</button>
+        </div>
+      </div>
+
+      <aside class="chain-col">
+        <h3>The chain <span id="chainLen" class="muted"></span></h3>
+        <ol id="chainList" class="chain"></ol>
+      </aside>
+    </div>
+    <div id="floaters" class="floaters" aria-hidden="true"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-results" class="screen hidden">
+    <div class="results-head">
+      <p class="eyebrow" id="resEyebrow">Full time</p>
+      <h1 id="resTitle">—</h1>
+      <p id="resSub" class="hero-sub"></p>
+    </div>
+    <div class="results-grid">
+      <div class="card"><h2>Final table</h2><ol id="resTable" class="board"></ol></div>
+      <div class="card"><h2>The chain <span id="resLen" class="muted"></span></h2><div id="resChain" class="res-chain"></div></div>
+    </div>
+    <div class="results-actions">
+      <button class="btn btn-primary btn-xl hidden" id="keepBtn">Keep playing</button>
+      <button class="btn btn-primary btn-xl" id="rematchBtn">Rematch</button>
+      <a class="btn btn-discord" data-discord href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>Post your score in our Discord</a>
+      <a class="btn btn-support" data-support href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.5 2.9 5 6.3 5c2 0 3.2 1.1 3.9 2.2l1.8 2 1.8-2C14.5 6.1 15.7 5 17.7 5c3.4 0 5 3.5 3.5 6.4C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Enjoyed it? Help keep the games free</a>
+      <button class="btn" id="resHome">Back to home</button>
+    </div>
+  </section>
+</main>
+
+<!-- Profile dialog -->
+<dialog id="profileDlg" class="dlg">
+  <form method="dialog" id="profileForm">
+    <h2>Your player card</h2>
+    <div class="profile-preview"><span id="pvAvatar" class="avatar xl"></span></div>
+    <label class="field">Name<input id="pName" maxlength="16" required></label>
+    <label class="field">Shirt number<input id="pKit" type="number" min="1" max="99"></label>
+    <div class="field">Kit colour<div id="pColors" class="colors"></div></div>
+    <div class="dlg-actions"><button class="btn btn-primary" value="save">Save</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="/site/config.js"></script>
+<script src="/site/site.js"></script>
+<script src="qr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

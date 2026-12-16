@@ -1,0 +1,112 @@
+0¦En línea¦En ligne¦Online¦Online¦Online
+1¦Algo salió mal¦Un problème est survenu¦Etwas ist schiefgelaufen¦Qualcosa è andato storto¦Algo deu errado
+2¦Guardar nombre¦Valider le nom¦Name speichern¦Imposta nome¦Definir nome
+3¦Jugador¦Joueur¦Spieler¦Giocatore¦Jogador
+4¦Los códigos de sala tienen 5 caracteres.¦Les codes de salle font 5 caractères.¦Raumcodes haben 5 Zeichen.¦I codici stanza hanno 5 caratteri.¦Os códigos de sala têm 5 caracteres.
+5¦¿Salir del partido? Quedarás eliminado.¦Quitter le match ? Tu seras éliminé.¦Das Spiel verlassen? Du scheidest aus.¦Lasciare la partita? Verrai eliminato.¦Sair da partida? Você será eliminado.
+6¦Supera tu marca¦Bats ton score¦Schlag deinen Rekord¦Batti il tuo punteggio¦Supere sua pontuação
+7¦Jugar el de hoy¦Jouer celui du jour¦Heute spielen¦Gioca quella di oggi¦Jogar o de hoje
+8¦· {1} eslabones¦· {1} maillons¦· {1} Glieder¦· {1} anelli¦· {1} elos
+9¦{1} jugados¦{1} joués¦{1} gespielt¦{1} giocate¦{1} jogadas
+10¦seguidas¦d'affilée¦in Folge¦di fila¦seguidas
+11¦pts¦pts¦Pkt.¦pt¦pts
+12¦Juega 5 partidas para tener % de victorias.¦Joue 5 parties pour avoir un % de victoires.¦Spiele 5 Partien, um eine Siegquote zu bekommen.¦Gioca 5 partite per avere la % di vittorie.¦Jogue 5 partidas para ter % de vitórias.
+13¦Aún no hay partidos. ¡Empieza uno!¦Aucun match pour l'instant. Lances-en un !¦Noch keine Spiele. Starte eins!¦Nessuna partita ancora. Iniziane una!¦Nenhuma partida ainda. Comece uma!
+14¦Clásico¦Classique¦Klassisch¦Classica¦Clássico
+15¦Relámpago¦Éclair¦Blitz¦Lampo¦Relâmpago
+16¦Supervivencia¦Survie¦Überleben¦Sopravvivenza¦Sobrevivência
+17¦Sin fin¦Sans fin¦Endlos¦Infinita¦Sem fim
+18¦Modo difícil¦Mode difficile¦Schwerer Modus¦Modalità difficile¦Modo difícil
+19¦Diario¦Quotidien¦Täglich¦Giornaliera¦Diário
+20¦Partida en solitario¦Partie solo¦Solo-Runde¦Partita in solitaria¦Partida solo
+21¦{1} pts¦{1} pts¦{1} Pkt.¦{1} pt¦{1} pts
+22¦{1} · {2} jugadores · {4} eslabones¦{1} · {2} joueurs · {4} maillons¦{1} · {2} Spieler · {4} Glieder¦{1} · {2} giocatori · {4} anelli¦{1} · {2} jogadores · {4} elos
+23¦{1} · {2} pts¦{1} · {2} pts¦{1} · {2} Pkt.¦{1} · {2} pt¦{1} · {2} pts
+24¦Partidos¦Matchs¦Spiele¦Partite¦Partidas
+25¦Victorias¦Victoires¦Siege¦Vittorie¦Vitórias
+26¦% de victorias¦% de victoires¦Siegquote¦% di vittorie¦% de vitórias
+27¦Precisión¦Précision¦Trefferquote¦Precisione¦Precisão
+28¦Mejor racha¦Meilleure série¦Beste Serie¦Miglior serie¦Melhor sequência
+29¦Puntos totales¦Points au total¦Punkte gesamt¦Punti totali¦Pontos totais
+30¦Historial de partidos¦Historique des matchs¦Spielverlauf¦Storico partite¦Histórico de partidas
+31¦· {1} mirando¦· {1} spectateurs¦· {1} schauen zu¦· {1} spettatori¦· {1} assistindo
+32¦· {1} · {2} jugadores · cadena {3}{4}¦· {1} · {2} joueurs · chaîne {3}{4}¦· {1} · {2} Spieler · Kette {3}{4}¦· {1} · {2} giocatori · catena {3}{4}¦· {1} · {2} jogadores · corrente {3}{4}
+33¦Mirar¦Regarder¦Zuschauen¦Guarda¦Assistir
+34¦Alterna club y jugador. 3 vidas.¦Alterne club et joueur. 3 vies.¦Abwechselnd Verein und Spieler. 3 Leben.¦Alterna squadra e giocatore. 3 vite.¦Alterne clube e jogador. 3 vidas.
+35¦Misma cadena, relojes mínimos. Piensa rápido.¦Même chaîne, chronos minuscules. Réfléchis vite.¦Gleiche Kette, winzige Zeit. Denk schnell.¦Stessa catena, tempi minimi. Pensa in fretta.¦Mesma corrente, tempos mínimos. Pense rápido.
+36¦Un fallo y estás fuera.¦Une mauvaise réponse et tu es éliminé.¦Eine falsche Antwort und du bist raus.¦Una risposta sbagliata e sei fuori.¦Uma resposta errada e você está fora.
+37¦Sin vidas. Termina cuando nadie puede seguir.¦Pas de vies. Fin quand plus personne ne peut continuer.¦Keine Leben. Endet, wenn keiner mehr weiterkommt.¦Niente vite. Finisce quando nessuno può continuare.¦Sem vidas. Termina quando ninguém consegue continuar.
+38¦Se rechazan superestrellas y enlaces icónicos.¦Superstars et liens célèbres refusés.¦Superstars und berühmte Verbindungen zählen nicht.¦Niente superstar né collegamenti iconici.¦Superestrelas e ligações icônicas são recusadas.
+39¦Mirando: {1}¦Tu regardes : {1}¦Du schaust zu: {1}¦Stai guardando: {1}¦Assistindo: {1}
+40¦· decide el anfitrión¦· l'hôte décide¦· der Host entscheidet¦· decide l'host¦· o anfitrião decide
+41¦Empieza en un club gigante.¦Commence par un très grand club.¦Startet bei einem Riesenklub.¦Si parte da un club enorme.¦Começa por um clube gigante.
+42¦Empieza en un club conocido.¦Commence par un club connu.¦Startet bei einem bekannten Verein.¦Si parte da un club noto.¦Começa por um clube conhecido.
+43¦{1} s por respuesta. {2}¦{1} s par réponse. {2}¦{1} s pro Antwort. {2}¦{1} s per risposta. {2}¦{1} s por resposta. {2}
+44¦Comparte el código: necesitas al menos 2 jugadores.¦Partage le code : il faut au moins 2 joueurs.¦Teile den Code – du brauchst mindestens 2 Spieler.¦Condividi il codice: servono almeno 2 giocatori.¦Compartilhe o código: são precisos pelo menos 2 jogadores.
+45¦¿Todos listos? ¡Saque inicial!¦Tout le monde est prêt ? Coup d'envoi !¦Alle bereit? Anstoß!¦Tutti pronti? Calcio d'inizio!¦Todos prontos? Pontapé inicial!
+46¦Esperando a que el anfitrión empiece…¦En attente du coup d'envoi de l'hôte…¦Warten auf den Anstoß des Hosts…¦In attesa che l'host dia il via…¦Aguardando o anfitrião começar…
+47¦Estás mirando esta sala.¦Tu regardes cette salle.¦Du schaust in diesem Raum zu.¦Stai guardando questa stanza.¦Você está assistindo a esta sala.
+48¦Enlace copiado: ¡envíaselo a tus amigos!¦Lien copié : envoie-le à tes potes !¦Einladungslink kopiert – schick ihn deinen Freunden!¦Link copiato: mandalo ai tuoi amici!¦Link copiado: mande para os seus amigos!
+49¦Únete a mi sala de Football Chain {1}¦Rejoins ma salle Football Chain {1}¦Komm in meinen Football-Chain-Raum {1}¦Entra nella mia stanza di Football Chain {1}¦Entre na minha sala do Football Chain {1}
+50¦Copia este enlace¦Copie ce lien¦Kopiere diesen Link¦Copia questo link¦Copie este link
+51¦Únete a mi partida de Football Chain ⚽ {1}¦Rejoins ma partie de Football Chain ⚽ {1}¦Spiel mit bei Football Chain ⚽ {1}¦Entra nella mia partita di Football Chain ⚽ {1}¦Entre no meu jogo de Football Chain ⚽ {1}
+52¦Este enlace solo funciona en este ordenador. Abre el juego con el lanzador para tener un enlace que tus amigos puedan abrir desde cualquier sitio.¦Ce lien ne marche que sur cet ordinateur. Lance le jeu avec le lanceur pour avoir un lien que tes potes peuvent ouvrir de partout.¦Dieser Link funktioniert nur auf diesem Computer. Starte das Spiel über den Launcher, um einen Link für überall zu bekommen.¦Questo link funziona solo su questo computer. Avvia il gioco con il launcher per avere un link apribile ovunque.¦Este link só funciona neste computador. Abra o jogo pelo inicializador para ter um link que funcione em qualquer lugar.
+53¦Este enlace funciona en móviles conectados al mismo wifi que este ordenador.¦Ce lien marche pour les téléphones sur le même Wi-Fi que cet ordinateur.¦Dieser Link funktioniert für Handys im selben WLAN wie dieser Computer.¦Questo link funziona per i telefoni sulla stessa Wi-Fi di questo computer.¦Este link funciona em celulares na mesma rede Wi-Fi deste computador.
+54¦Escanea con la cámara del móvil: funciona con cualquier wifi o datos móviles.¦Scanne avec l'appareil photo : marche avec n'importe quel Wi-Fi ou en 4G/5G.¦Mit der Handykamera scannen – klappt mit jedem WLAN oder mobilen Daten.¦Scansiona con la fotocamera: funziona con qualsiasi Wi-Fi o rete dati.¦Escaneie com a câmera do celular: funciona em qualquer Wi-Fi ou dados móveis.
+55¦Escanéalo con la cámara del móvil o envía el enlace.¦Scanne avec ton téléphone ou envoie le lien.¦Mit der Handykamera scannen oder den Link schicken.¦Scansiona con il telefono o invia il link.¦Escaneie com a câmera do celular ou envie o link.
+56¦Partida en solitario · desde el reto diario¦Partie solo · depuis le défi du jour¦Solo-Runde · aus der Tageschallenge¦Partita in solitaria · dalla sfida del giorno¦Partida solo · a partir do desafio diário
+57¦Diario · {1}¦Quotidien · {1}¦Täglich · {1}¦Giornaliera · {1}¦Diário · {1}
+58¦Sala {1}¦Salle {1}¦Raum {1}¦Stanza {1}¦Sala {1}
+59¦¡Sin salida! La cadena cambia a¦Impasse ! La chaîne repart de¦Sackgasse! Die Kette wechselt zu¦Vicolo cieco! La catena passa a¦Beco sem saída! A corrente muda para
+60¦· {1} eslabones¦· {1} maillons¦· {1} Glieder¦· {1} anelli¦· {1} elos
+61¦Nueva cadena · sin salida¦Nouvelle chaîne · impasse¦Neue Kette · Sackgasse¦Nuova catena · vicolo cieco¦Nova corrente · beco sem saída
+62¦Club inicial¦Club de départ¦Startverein¦Club di partenza¦Clube inicial
+63¦NUEVA CADENA¦NOUVELLE CHAÎNE¦NEUE KETTE¦NUOVA CATENA¦NOVA CORRENTE
+64¦CLUB INICIAL¦CLUB DE DÉPART¦STARTVEREIN¦CLUB DI PARTENZA¦CLUBE INICIAL
+65¦dicho por {1}¦proposé par {1}¦genannt von {1}¦detto da {1}¦dito por {1}
+66¦PREPÁRATE¦PRÉPARE-TOI¦MACH DICH BEREIT¦PREPARATI¦PREPARE-SE
+67¦Prepárate…¦Prépare-toi…¦Mach dich bereit…¦Preparati…¦Prepare-se…
+68¦¡Te toca!¦À toi !¦Du bist dran!¦Tocca a te!¦Sua vez!
+69¦Turno de {1}{2}¦Au tour de {1}{2}¦{1} ist dran{2}¦Tocca a {1}{2}¦Vez de {1}{2}
+70¦Di un¦Nomme un¦Nenne einen¦Nomina un¦Diga um
+71¦jugador¦joueur¦Spieler¦giocatore¦jogador
+72¦que jugó en¦qui a joué pour¦der gespielt hat für¦che ha giocato nel¦que jogou no
+73¦Di otro¦Nomme un autre¦Nenne einen anderen¦Nomina un altro¦Diga outro
+74¦club¦club¦Verein¦club¦clube
+75¦en el que¦dans lequel¦bei dem¦in cui¦em que
+76¦jugó¦a joué¦gespielt hat¦ha giocato¦jogou
+77¦Escribe un jugador…¦Tape un joueur…¦Spieler eingeben…¦Scrivi un giocatore…¦Digite um jogador…
+78¦Escribe un club…¦Tape un club…¦Verein eingeben…¦Scrivi un club…¦Digite um clube…
+79¦Espera tu turno…¦Attends ton tour…¦Warte, bis du dran bist…¦Aspetta il tuo turno…¦Aguarde sua vez…
+80¦Escribiste «{1}»¦Tu as tapé « {1} »¦Du hast „{1}“ eingegeben¦Hai scritto «{1}»¦Você digitou “{1}”
+81¦{1} está revisando la ortografía…¦{1} vérifie l'orthographe…¦{1} prüft die Schreibweise…¦{1} sta controllando l'ortografia…¦{1} está conferindo a grafia…
+82¦Comprobando «{1}»…¦Vérification de « {1} »…¦„{1}“ wird geprüft…¦Controllo di «{1}»…¦Verificando “{1}”…
+83¦Verificado en Wikidata¦Vérifié sur Wikidata¦Bei Wikidata bestätigt¦Verificato su Wikidata¦Verificado no Wikidata
+84¦Verificado con API-Football¦Vérifié avec API-Football¦Mit API-Football bestätigt¦Verificato con API-Football¦Verificado com API-Football
+85¦Verificado con football-data.org¦Vérifié avec football-data.org¦Mit football-data.org bestätigt¦Verificato con football-data.org¦Verificado com football-data.org
+86¦Verificado en la base de datos de fútbol¦Vérifié dans la base de données foot¦In der Fußball-Datenbank bestätigt¦Verificato nel database calcistico¦Verificado no banco de dados de futebol
+87¦· escribiste «{1}»¦· tu as tapé « {1} »¦· du hast „{1}“ eingegeben¦· hai scritto «{1}»¦· você digitou “{1}”
+88¦Se acabó el tiempo¦Temps écoulé¦Zeit abgelaufen¦Tempo scaduto¦Acabou o tempo
+89¦Pasó¦A passé¦Gepasst¦Ha passato¦Passou
+90¦Ya usado¦Déjà utilisé¦Schon benutzt¦Già usato¦Já usado
+91¦Demasiado obvio¦Trop évident¦Zu offensichtlich¦Troppo ovvio¦Óbvio demais
+92¦Incorrecto¦Faux¦Falsch¦Sbagliato¦Errado
+93¦eliminado¦éliminé¦ausgeschieden¦eliminato¦eliminado
+94¦Partida en solitario · continuación del reto diario¦Partie solo · suite du défi du jour¦Solo-Runde · Fortsetzung der Tageschallenge¦Partita in solitaria · continuazione della sfida del giorno¦Partida solo · continuação do desafio diário
+95¦Tu puntuación diaria ({1}) está guardada en la tabla de hoy.¦Ton score du jour ({1}) est enregistré au classement du jour.¦Dein Tagesergebnis ({1}) steht in der heutigen Tabelle.¦Il tuo punteggio del giorno ({1}) è salvato nella classifica di oggi.¦Sua pontuação diária ({1}) está salva no ranking de hoje.
+96¦¡Nuevo récord personal!¦Nouveau record perso !¦Neue persönliche Bestleistung!¦Nuovo record personale!¦Novo recorde pessoal!
+97¦Tu mejor marca: {1}¦Ton record : {1}¦Deine Bestleistung: {1}¦Il tuo record: {1}¦Seu recorde: {1}
+98¦{1} eslabones en total.{2}¦{1} maillons au total.{2}¦{1} Glieder insgesamt.{2}¦{1} anelli in totale.{2}¦{1} elos no total.{2}
+99¦Reto diario · {1}¦Défi du jour · {1}¦Tageschallenge · {1}¦Sfida del giorno · {1}¦Desafio diário · {1}
+100¦Final del partido¦Fin du match¦Abpfiff¦Fischio finale¦Fim de jogo
+101¦Tu puntuación está en la tabla diaria. Sigue jugando para buscar un récord en solitario.¦Ton score est au classement du jour. Continue pour viser un record en solo.¦Dein Ergebnis steht in der Tagestabelle. Spiel weiter für einen Solo-Rekord.¦Il tuo punteggio è nella classifica del giorno. Continua a giocare per un record in solitaria.¦Sua pontuação está no ranking diário. Continue jogando para buscar um recorde solo.
+102¦{1} eslabones antes de quedarte sin vidas.{2}¦{1} maillons avant de perdre toutes tes vies.{2}¦{1} Glieder, bevor deine Leben weg waren.{2}¦{1} anelli prima di finire le vite.{2}¦{1} elos antes de acabarem suas vidas.{2}
+103¦¡Has ganado!¦Tu as gagné !¦Du hast gewonnen!¦Hai vinto!¦Você venceu!
+104¦Gana {1}¦{1} gagne¦{1} gewinnt¦Vince {1}¦{1} vence
+105¦La cadena murió tras {1} eslabones. Gana la puntuación más alta.¦La chaîne s'est arrêtée après {1} maillons. Le meilleur score l'emporte.¦Die Kette riss nach {1} Gliedern. Die höchste Punktzahl gewinnt.¦La catena si è spezzata dopo {1} anelli. Vince il punteggio più alto.¦A corrente acabou depois de {1} elos. Vence a maior pontuação.
+106¦Último en pie tras {1} eslabones.¦Dernier survivant après {1} maillons.¦Als Letzter übrig nach {1} Gliedern.¦Ultimo rimasto dopo {1} anelli.¦Último de pé depois de {1} elos.
+107¦· {1} aciertos¦· {1} bonnes réponses¦· {1} richtig¦· {1} corrette¦· {1} acertos
+108¦· {1} cambios¦· {1} changements¦· {1} Wechsel¦· {1} cambi¦· {1} trocas
+109¦· {1} eslabones{2}¦· {1} maillons{2}¦· {1} Glieder{2}¦· {1} anelli{2}¦· {1} elos{2}
+110¦Nueva cadena¦Nouvelle chaîne¦Neue Kette¦Nuova catena¦Nova corrente
+111¦Empezar¦Commencer¦Start¦Inizia¦Começar

@@ -1,22 +1,21 @@
 {
-  "name": "the-100m-auction",
+  "name": "football-game-hub",
   "version": "1.0.0",
-  "description": "The £100m Auction — a private multiplayer Premier League auction game for 2–10 managers.",
-  "type": "module",
+  "description": "Football Chain and The £100m Auction on one server.",
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=22.13"
   },
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
-    "test": "node --test --test-concurrency=1 test/",
-    "refresh-data": "node src/cli/refresh.js",
-    "bots": "node scripts/bots.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "npm run test:chain && npm run test:auction",
+    "test:chain": "cd games/football-chain && node test/run.js && node test/solo.js && node test/world.js",
+    "test:auction": "cd games/auction && node --test --test-concurrency=1 test/*.test.js",
+    "build-db": "node games/football-chain/tools/build-db.js"
   },
   "dependencies": {
-    "@fontsource/barlow-condensed": "^5.3.1",
-    "@fontsource/inter": "^5.3.1",
     "express": "^5.1.0",
     "socket.io": "^4.8.1"
   },

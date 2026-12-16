@@ -1,0 +1,113 @@
+112¦Revancha¦Revanche¦Revanche¦Rivincita¦Revanche
+113¦Esperando a que el anfitrión pida la revancha…¦En attente de la revanche lancée par l'hôte…¦Warten, bis der Host die Revanche startet…¦In attesa che l'host avvii la rivincita…¦Aguardando o anfitrião iniciar a revanche…
+114¦Nueva partida en solitario¦Nouvelle partie solo¦Neue Solo-Runde¦Nuova partita in solitaria¦Nova partida solo
+115¦Inténtalo de nuevo¦Réessayer¦Nochmal versuchen¦Riprova¦Tentar de novo
+116¦Estándar¦Standard¦Standard¦Standard¦Padrão
+117¦Inglaterra¦Angleterre¦England¦Inghilterra¦Inglaterra
+118¦Premier League¦Premier League¦Premier League¦Premier League¦Premier League
+119¦Europa y Escocia¦Europe et Écosse¦Europa und Schottland¦Europa e Scozia¦Europa e Escócia
+120¦Juegos de fútbol gratis para ti y tus amigos.¦Des jeux de foot gratuits pour toi et tes potes.¦Kostenlose Fußballspiele für dich und deine Freunde.¦Giochi di calcio gratis per te e i tuoi amici.¦Jogos de futebol grátis para você e seus amigos.
+121¦Football Game Hub. Un proyecto hecho por fans, sin relación con la Premier League, ningún club ni ningún jugador.¦Football Game Hub. Un projet de fans, sans lien avec la Premier League, un club ou un joueur.¦Football Game Hub. Ein Fanprojekt, ohne Verbindung zur Premier League, zu Vereinen oder Spielern.¦Football Game Hub. Un progetto fatto da tifosi, non affiliato alla Premier League, a nessun club né giocatore.¦Football Game Hub. Um projeto feito por fãs, sem ligação com a Premier League, nenhum clube ou jogador.
+122¦Ajustes¦Réglages¦Einstellungen¦Impostazioni¦Configurações
+123¦¦¦¦¦
+124¦1 partida en juego¦1 partie en cours¦1 Spiel läuft¦1 partita in corso¦1 jogo rolando
+125¦{1} partidas en juego¦{1} parties en cours¦{1} Spiele laufen¦{1} partite in corso¦{1} jogos rolando
+126¦No se pudo conectar con el servidor. Revisa tu conexión.¦Impossible de joindre le serveur. Vérifie ta connexion.¦Server nicht erreichbar. Prüfe deine Verbindung.¦Impossibile raggiungere il server. Controlla la connessione.¦Não foi possível conectar ao servidor. Verifique sua conexão.
+127¦Grupo de prueba¦Groupe de démo¦Demo-Pool¦Rosa demo¦Grupo de demonstração
+128¦Importado¦Importé¦Importiert¦Importato¦Importado
+129¦Última actualización correcta¦Dernière mise à jour réussie¦Letzte erfolgreiche Aktualisierung¦Ultimo aggiornamento riuscito¦Última atualização bem-sucedida
+130¦la actualización en directo falla, usando la copia guardada¦la mise à jour en direct échoue, copie enregistrée utilisée¦Live-Aktualisierung fehlgeschlagen, gespeicherte Kopie wird genutzt¦l'aggiornamento in diretta non funziona, uso la copia salvata¦a atualização ao vivo está falhando, usando a cópia salva
+131¦· Temporada {1} · Fuente: {2} · {3} {4}{5}¦· Saison {1} · Source : {2} · {3} {4}{5}¦· Saison {1} · Quelle: {2} · {3} {4}{5}¦· Stagione {1} · Fonte: {2} · {3} {4}{5}¦· Temporada {1} · Fonte: {2} · {3} {4}{5}
+132¦Ese enlace para volver ha caducado.¦Ce lien pour revenir a expiré.¦Dieser Rückkehr-Link ist abgelaufen.¦Quel link per rientrare è scaduto.¦Esse link de retorno expirou.
+133¦Sala no encontrada¦Salle introuvable¦Raum nicht gefunden¦Stanza non trovata¦Sala não encontrada
+134¦No encontramos esa sala.¦Nous n'avons pas trouvé cette salle.¦Wir haben diesen Raum nicht gefunden.¦Non abbiamo trovato quella stanza.¦Não encontramos essa sala.
+135¦Esta sala está llena¦Cette salle est pleine¦Dieser Raum ist voll¦Questa stanza è piena¦Esta sala está cheia
+136¦Esta subasta ya ha empezado¦Cette enchère a déjà commencé¦Diese Auktion hat schon begonnen¦Questa asta è già iniziata¦Este leilão já começou
+137¦Las salas admiten hasta 10 mánagers.¦Les salles accueillent jusqu'à 10 managers.¦In einen Raum passen bis zu 10 Manager.¦Le stanze ospitano fino a 10 allenatori.¦As salas aceitam até 10 treinadores.
+138¦La sala está cerrada a nuevos mánagers. Si ya jugabas en otro dispositivo, pide al anfitrión un enlace para volver.¦La salle est fermée aux nouveaux managers. Si tu jouais déjà sur un autre appareil, demande à l'hôte un lien pour revenir.¦Der Raum ist für neue Manager gesperrt. Hast du schon auf einem anderen Gerät gespielt, bitte den Host um einen Rückkehr-Link.¦La stanza è chiusa a nuovi allenatori. Se giocavi già su un altro dispositivo, chiedi all'host un link per rientrare.¦A sala está fechada para novos treinadores. Se você já jogava em outro aparelho, peça ao anfitrião um link de retorno.
+139¦Los datos de jugadores en directo se están cargando o no están disponibles.¦Les données joueurs en direct chargent ou sont indisponibles.¦Live-Spielerdaten laden noch oder sind nicht verfügbar.¦I dati dei giocatori in diretta sono in caricamento o non disponibili.¦Os dados de jogadores ao vivo estão carregando ou indisponíveis.
+140¦Volver a la sala¦Retour à la salle¦Zurück zum Raum¦Torna alla stanza¦Voltar à sala
+141¦No se pudo crear la sala.¦Impossible de créer la salle.¦Raum konnte nicht erstellt werden.¦Impossibile creare la stanza.¦Não foi possível criar a sala.
+142¦No se pudo preparar la partida.¦Impossible de préparer la partie.¦Spiel konnte nicht eingerichtet werden.¦Impossibile preparare la partita.¦Não foi possível preparar o jogo.
+143¦No se pudo entrar en esa sala.¦Impossible de rejoindre cette salle.¦Beitritt zu diesem Raum nicht möglich.¦Impossibile entrare in quella stanza.¦Não foi possível entrar nessa sala.
+144¦Esta sala ya no existe.¦Cette salle n'existe plus.¦Dieser Raum existiert nicht mehr.¦Questa stanza non esiste più.¦Esta sala não existe mais.
+145¦Ya no estás en esta sala¦Tu n'es plus dans cette salle¦Du bist nicht mehr in diesem Raum¦Non sei più in questa stanza¦Você não está mais nesta sala
+146¦Problema de conexión. Revisa el precio: puede que tu acción no llegara al servidor.¦Problème de connexion. Vérifie le prix : ton action n'est peut-être pas arrivée au serveur.¦Verbindungsproblem. Prüfe den Preis: Deine Aktion kam vielleicht nicht beim Server an.¦Problema di connessione. Controlla il prezzo: la tua azione potrebbe non essere arrivata al server.¦Problema de conexão. Confira o preço: sua ação pode não ter chegado ao servidor.
+147¦{1}/10 · {2} listos¦{1}/10 · {2} prêts¦{1}/10 · {2} bereit¦{1}/10 · {2} pronti¦{1}/10 · {2} prontos
+148¦Desconectado¦Hors ligne¦Offline¦Offline¦Offline
+149¦Listo¦Prêt¦Bereit¦Pronto¦Pronto
+150¦No listo¦Pas prêt¦Nicht bereit¦Non pronto¦Não pronto
+151¦Quitar¦Retirer¦Entfernen¦Rimuovi¦Remover
+152¦Listo ✓¦Prêt ✓¦Bereit ✓¦Pronto ✓¦Pronto ✓
+153¦Estoy listo¦Je suis prêt¦Ich bin bereit¦Sono pronto¦Estou pronto
+154¦Estás listo. Esperando a que el anfitrión empiece. Cuando empiece, la sala se cierra a nuevos mánagers.¦Tu es prêt. En attente de l'hôte. Une fois lancée, la salle est fermée aux nouveaux managers.¦Du bist bereit. Warten auf den Start durch den Host. Danach ist der Raum für neue Manager gesperrt.¦Sei pronto. In attesa che l'host inizi. Una volta iniziata, la stanza si chiude ai nuovi allenatori.¦Você está pronto. Aguardando o anfitrião começar. Depois que começar, a sala fecha para novos treinadores.
+155¦Pulsa Estoy listo¦Appuie sur Je suis prêt¦Tippe auf Ich bin bereit¦Tocca Sono pronto¦Toque em Estou pronto
+156¦o la subasta empezará sin ti.¦sinon l'enchère commencera sans toi.¦sonst beginnt die Auktion ohne dich.¦o l'asta inizierà senza di te.¦ou o leilão começará sem você.
+157¦Necesitas al menos 2 mánagers listos.¦Il faut au moins 2 managers prêts.¦Du brauchst mindestens 2 bereite Manager.¦Servono almeno 2 allenatori pronti.¦São precisos pelo menos 2 treinadores prontos.
+158¦{1} no listos se quedarán fuera.¦{1} pas prêts seront laissés de côté.¦{1} nicht bereite bleiben außen vor.¦{1} non pronti resteranno fuori.¦{1} não prontos ficarão de fora.
+159¦Jugarán {1} mánagers.{3} Cada uno recibe £100m. La sala se cierra al empezar.¦{1} managers vont jouer.{3} Chacun reçoit 100 M£. La salle se ferme au lancement.¦{1} Manager spielen mit.{3} Jeder bekommt £100 Mio. Beim Start wird der Raum gesperrt.¦Giocheranno {1} allenatori.{3} Ognuno riceve £100m. La stanza si chiude all'inizio.¦{1} treinadores vão jogar.{3} Cada um recebe £100m. A sala fecha quando começar.
+160¦{1} jugadores tienen posiciones provisionales que el anfitrión puede revisar en la página Data admin.¦{1} joueurs ont des postes provisoires que l'hôte peut vérifier sur la page Data admin.¦{1} Spieler haben vorläufige Positionen, die der Host auf der Seite Data admin prüfen kann.¦{1} giocatori hanno ruoli provvisori che l'host può controllare nella pagina Data admin.¦{1} jogadores têm posições provisórias que o anfitrião pode revisar na página Data admin.
+161¦Los datos de jugadores aún se están cargando…¦Les données joueurs chargent encore…¦Spielerdaten werden noch geladen…¦I dati dei giocatori si stanno ancora caricando…¦Os dados de jogadores ainda estão carregando…
+162¦Grupo comprobado¦Groupe vérifié¦Pool geprüft¦Rosa verificata¦Grupo verificado
+163¦Hay jugadores suficientes para {1} onces válidos.¦Assez de joueurs pour {1} onze valides.¦Genug Spieler für {1} gültige Teams.¦Giocatori sufficienti per {1} formazioni valide.¦Jogadores suficientes para {1} times válidos.
+164¦{1}: faltan {2} (se necesitan {3}, {4} disponibles)¦{1} : il en manque {2} ({3} nécessaires, {4} disponibles)¦{1}: {2} fehlen ({3} nötig, {4} verfügbar)¦{1}: ne mancano {2} (servono {3}, {4} disponibili)¦{1}: faltam {2} (precisa de {3}, {4} disponíveis)
+165¦No hay jugadores suficientes¦Pas assez de joueurs¦Nicht genug Spieler¦Giocatori insufficienti¦Jogadores insuficientes
+166¦Para {1} mánagers: {2}.¦Pour {1} managers : {2}.¦Für {1} Manager: {2}.¦Per {1} allenatori: {2}.¦Para {1} treinadores: {2}.
+167¦Leyendas de siempre: 300 grandes de la Premier League desde 1992 hasta hoy, ordenados por su mejor nivel.¦Légendes de tous les temps : 300 grands de la Premier League de 1992 à aujourd'hui, classés par niveau maximal.¦Legenden aller Zeiten: 300 Premier-League-Größen von 1992 bis heute, nach Bestform sortiert.¦Leggende di sempre: 300 grandi della Premier League dal 1992 a oggi, in ordine di valutazione massima.¦Lendas de todos os tempos: 300 craques da Premier League de 1992 até hoje, ordenados pelo auge.
+168¦Fútbol 7: un portero y seis jugadores cada uno, pujas de {1} segundos y resultados más rápidos.¦À 7 : un gardien et six joueurs chacun, enchères de {1} secondes et résultats plus rapides.¦7er-Fußball: ein Torwart und sechs Spieler pro Team, {1}-Sekunden-Gebote und schnellere Ergebnisse.¦Calcio a 7: un portiere e sei giocatori a testa, offerte da {1} secondi e risultati più rapidi.¦Futebol 7: um goleiro e seis jogadores cada, lances de {1} segundos e resultados mais rápidos.
+169¦Nadie puede pagar más de {1} por un jugador.¦Personne ne peut payer plus de {1} pour un joueur.¦Niemand darf mehr als {1} für einen Spieler zahlen.¦Nessuno può pagare più di {1} per un giocatore.¦Ninguém pode pagar mais de {1} por um jogador.
+170¦Sin límite de precio por jugador.¦Pas de limite de prix par joueur.¦Kein Preislimit pro Spieler.¦Nessun limite di prezzo per giocatore.¦Sem limite de preço por jogador.
+171¦Todos los jugadores salen a £1m.¦Chaque joueur démarre à 1 M£.¦Jeder Spieler startet bei £1 Mio.¦Ogni giocatore parte da £1m.¦Todo jogador começa em £1m.
+172¦Solo el anfitrión puede cambiar esto.¦Seul l'hôte peut modifier ces réglages.¦Nur der Host kann das ändern.¦Solo l'host può modificarle.¦Só o anfitrião pode mudar isso.
+173¦{1} no lo ha hecho¦{1} ne l'a pas fait¦{1} hat das nicht¦{1} non l'ha fatto¦{1} não fez isso
+174¦{1} y {2} no lo han hecho¦{1} et {2} ne l'ont pas fait¦{1} und {2} haben das nicht¦{1} e {2} non l'hanno fatto¦{1} e {2} não fizeram isso
+175¦{1} pulsado Estoy listo y no jugará. Los puestos se cierran al empezar. ¿Empezar igualmente?¦{1} appuyé sur Je suis prêt et ne jouera pas. Les places sont verrouillées au lancement. Lancer quand même ?¦{1} auf Ich bin bereit getippt und spielt nicht mit. Plätze werden beim Start gesperrt. Trotzdem starten?¦{1} premuto Sono pronto e non giocherà. I posti si bloccano all'inizio. Iniziare comunque?¦{1} tocado em Estou pronto e não vai jogar. As vagas fecham ao começar. Começar mesmo assim?
+176¦¿Salir de esta sala?¦Quitter cette salle ?¦Diesen Raum verlassen?¦Lasciare questa stanza?¦Sair desta sala?
+177¦Enlace de invitación copiado¦Lien d'invitation copié¦Einladungslink kopiert¦Link d'invito copiato¦Link de convite copiado
+178¦Únete a mi sala de subasta {1}¦Rejoins ma salle d'enchères {1}¦Komm in meinen Auktionsraum {1}¦Entra nella mia stanza dell'asta {1}¦Entre na minha sala de leilão {1}
+179¦Copia esto:¦Copie ceci :¦Kopiere das:¦Copia questo:¦Copie isto:
+180¦{1}. El orden del sorteo es secreto.¦{1}. L'ordre du tirage est secret.¦{1}. Die Ziehungsreihenfolge ist geheim.¦{1}. L'ordine del sorteggio è segreto.¦{1}. A ordem do sorteio é secreta.
+181¦Jugador {1}¦Joueur {1}¦Spieler {1}¦Giocatore {1}¦Jogador {1}
+182¦· {1}/{2} fichados¦· {1}/{2} recrutés¦· {1}/{2} verpflichtet¦· {1}/{2} acquistati¦· {1}/{2} contratados
+183¦Reanudar¦Reprendre¦Fortsetzen¦Riprendi¦Retomar
+184¦Pausa¦Pause¦Pause¦Pausa¦Pausar
+185¦quedan {1}¦{1} restants¦{1} übrig¦{1} rimasti¦restam {1}
+186¦Atascado¦Bloqué¦Festgefahren¦Bloccata¦Travado
+187¦Valoración de leyenda {1} · #{2} de {3}¦Note de légende {1} · n°{2} sur {3}¦Legenden-Wertung {1} · #{2} von {3}¦Valutazione leggenda {1} · #{2} di {3}¦Nota de lenda {1} · #{2} de {3}
+188¦{1} pts FPL · #{2} de {3} · {4} min¦{1} pts FPL · n°{2} sur {3} · {4} min¦{1} FPL-Pkt. · #{2} von {3} · {4} Min.¦{1} pt FPL · #{2} di {3} · {4} min¦{1} pts FPL · #{2} de {3} · {4} min
+189¦Puja actual¦Enchère actuelle¦Aktuelles Gebot¦Offerta attuale¦Lance atual
+190¦Precio de salida¦Prix de départ¦Startpreis¦Prezzo di partenza¦Preço inicial
+191¦Tú¦Toi¦Du¦Tu¦Você
+192¦Aún no hay pujas¦Pas encore d'enchère¦Noch keine Gebote¦Nessuna offerta ancora¦Nenhum lance ainda
+193¦🎲 Sorteo: {1}…¦🎲 Tirage : {1}…¦🎲 Losentscheid: {1}…¦🎲 Sorteggio: {1}…¦🎲 Sorteio: {1}…
+194¦Tope alcanzado¦Plafond atteint¦Obergrenze erreicht¦Tetto raggiunto¦Teto atingido
+195¦{1} en el sorteo¦{1} au tirage¦{1} im Losentscheid¦{1} nel sorteggio¦{1} no sorteio
+196¦Estás dentro¦Tu es dedans¦Du bist dabei¦Sei dentro¦Você está dentro
+197¦Iguala para entrar¦Égale pour participer¦Mitziehen zum Mitmachen¦Pareggia per entrare¦Iguale para entrar
+198¦Estás en el sorteo¦Tu es dans le tirage¦Du bist im Losentscheid¦Sei nel sorteggio¦Você está no sorteio
+199¦Igualar {1}¦Égaler {1}¦{1} mitgehen¦Pareggia {1}¦Igualar {1}
+200¦Pujar {1}¦Enchérir {1}¦{1} bieten¦Offri {1}¦Dar lance {1}
+201¦Puja {1} para liderar, o pasa. Pasar es definitivo para este jugador.¦Enchéris {1} pour mener, ou passe. Passer est définitif pour ce joueur.¦Biete {1}, um zu führen, oder passe. Passen gilt für diesen Spieler endgültig.¦Offri {1} per passare in testa, o passa. Passare è definitivo per questo giocatore.¦Dê lance de {1} para liderar, ou passe. Passar é definitivo para este jogador.
+202¦La puja empieza en {1}. Pasar es definitivo para este jugador.¦Les enchères démarrent à {1}. Passer est définitif pour ce joueur.¦Gebote starten bei {1}. Passen gilt für diesen Spieler endgültig.¦Le offerte partono da {1}. Passare è definitivo per questo giocatore.¦Os lances começam em {1}. Passar é definitivo para este jogador.
+203¦Siguiente jugador en camino…¦Joueur suivant dans un instant…¦Nächster Spieler kommt gleich…¦Prossimo giocatore in arrivo…¦Próximo jogador chegando…
+204¦Alguien¦Quelqu'un¦Jemand¦Qualcuno¦Alguém
+205¦¡Puja de salto! {1} subió a {2}. La puja se reabre en {3} s…¦Enchère sautée ! {1} est passé à {2}. Les enchères reprennent dans {3} s…¦Sprunggebot! {1} ging auf {2}. Bieten geht in {3} s weiter…¦Rilancio! {1} è salito a {2}. Le offerte riaprono tra {3} s…¦Lance em salto! {1} foi para {2}. Os lances reabrem em {3} s…
+206¦Iguala para entrar en el sorteo, o pasa.¦Égale pour entrer dans le tirage, ou passe.¦Zieh mit für den Losentscheid oder passe.¦Pareggia per entrare nel sorteggio, o passa.¦Iguale para entrar no sorteio, ou passe.
+207¦¡Tope de {1} alcanzado! {2}En el sorteo: {3}. Sorteo en {4} s.¦Plafond de {1} atteint ! {2}Au tirage : {3}. Tirage dans {4} s.¦Obergrenze von {1} erreicht! {2}Im Losentscheid: {3}. Ziehung in {4} s.¦Tetto di {1} raggiunto! {2}Nel sorteggio: {3}. Sorteggio tra {4} s.¦Teto de {1} atingido! {2}No sorteio: {3}. Sorteio em {4} s.
+208¦No eres uno de los mánagers de esta partida.¦Tu ne fais pas partie des managers de cette partie.¦Du bist keiner der Manager in diesem Spiel.¦Non sei uno degli allenatori di questa partita.¦Você não é um dos treinadores deste jogo.
+209¦Huecos por cubrir: {1}¦Places à pourvoir : {1}¦Offene Plätze: {1}¦Posti da riempire: {1}¦Vagas a preencher: {1}
+210¦Igualada no aceptada.¦Égalisation refusée.¦Mitgehen nicht angenommen.¦Pareggio non accettato.¦Igualada não aceita.
+211¦Acaba de entrar una puja de salto. La puja se reabre en un momento.¦Une enchère sautée vient d'arriver. Les enchères reprennent dans un instant.¦Gerade kam ein Sprunggebot. Bieten geht gleich weiter.¦È appena arrivato un rilancio. Le offerte riaprono tra un attimo.¦Acabou de entrar um lance em salto. Os lances reabrem em instantes.
+212¦La siguiente puja es de al menos {1}.¦La prochaine enchère est d'au moins {1}.¦Das nächste Gebot ist mindestens {1}.¦La prossima offerta è di almeno {1}.¦O próximo lance é de pelo menos {1}.
+213¦Tu puja máxima es {1}.¦Ton enchère max est {1}.¦Dein Höchstgebot ist {1}.¦La tua offerta massima è {1}.¦Seu lance máximo é {1}.
+214¦Puja no aceptada.¦Enchère refusée.¦Gebot nicht angenommen.¦Offerta non accettata.¦Lance não aceito.
+215¦Inactivo¦Inactif¦Inaktiv¦Inattivo¦Inativo
+216¦enlace para volver¦lien pour revenir¦Rückkehr-Link¦link per rientrare¦link de retorno
+217¦expulsar¦exclure¦rauswerfen¦espelli¦expulsar
+218¦Sus {1} fichajes vuelven al sorteo.¦Ses {1} recrues retournent dans le tirage.¦Seine {1} Verpflichtungen gehen zurück in die Ziehung.¦I suoi {1} acquisti tornano nel sorteggio.¦Suas {1} contratações voltam ao sorteio.
+219¦¿Expulsar a {1} ({2}) de la subasta?{3} No podrá volver.¦Exclure {1} ({2}) de l'enchère ?{3} Il ne pourra pas revenir.¦{1} ({2}) aus der Auktion werfen?{3} Kein Wiedereinstieg möglich.¦Espellere {1} ({2}) dall'asta?{3} Non potrà rientrare.¦Expulsar {1} ({2}) do leilão?{3} Não poderá voltar.
+220¦{1} ha sido expulsado.¦{1} a été exclu.¦{1} wurde rausgeworfen.¦{1} è stato espulso.¦{1} foi expulso.
+221¦Enlace para volver copiado. Funciona una vez, durante 30 minutos.¦Lien pour revenir copié. Valable une fois, pendant 30 minutes.¦Rückkehr-Link kopiert. Gilt einmal, 30 Minuten lang.¦Link per rientrare copiato. Vale una volta, per 30 minuti.¦Link de retorno copiado. Funciona uma vez, por 30 minutos.
+222¦Disponible¦Disponible¦Verfügbar¦Disponibile¦Disponível
+223¦Vendido¦Vendu¦Verkauft¦Venduto¦Vendido
+224¦Todos¦Tous¦Alle¦Tutti¦Todos

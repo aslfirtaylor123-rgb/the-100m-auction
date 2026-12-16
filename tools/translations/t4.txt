@@ -1,0 +1,112 @@
+337¦Las pujas deben ser cantidades enteras de £1m.¦Les enchères doivent être des montants entiers de 1 M£.¦Gebote müssen ganze £1-Mio.-Beträge sein.¦Le offerte devono essere multipli interi di £1m.¦Os lances devem ser valores inteiros de £1m.
+338¦{1} acaba de saltar a {2}. La puja se reabre en un momento.¦{1} vient de sauter à {2}. Les enchères reprennent dans un instant.¦{1} ist gerade auf {2} gesprungen. Bieten geht gleich weiter.¦{1} è appena salito a {2}. Le offerte riaprono tra un attimo.¦{1} acabou de saltar para {2}. Os lances reabrem em instantes.
+339¦La puja por {1} empieza en {2}.¦Les enchères pour {1} démarrent à {2}.¦Gebote für {1} starten bei {2}.¦Le offerte per {1} partono da {2}.¦Os lances por {1} começam em {2}.
+340¦{1} ya ha pujado {2}. La siguiente puja es {3}.¦{1} a déjà enchéri {2}. Prochaine enchère : {3}.¦{1} hat schon {2} geboten. Nächstes Gebot: {3}.¦{1} ha già offerto {2}. Prossima offerta: {3}.¦{1} já deu lance de {2}. Próximo lance: {3}.
+341¦No puedes pujar por este jugador.¦Tu ne peux pas enchérir sur ce joueur.¦Du kannst auf diesen Spieler nicht bieten.¦Non puoi fare offerte per questo giocatore.¦Você não pode dar lance neste jogador.
+342¦{1} alcanzó el tope de {2} por {3}. ¡Iguala para entrar en el sorteo!¦{1} a atteint le plafond de {2} pour {3}. Égale pour entrer dans le tirage !¦{1} hat die Grenze von {2} für {3} erreicht. Zieh mit für den Losentscheid!¦{1} ha raggiunto il tetto di {2} per {3}. Pareggia per entrare nel sorteggio!¦{1} atingiu o teto de {2} por {3}. Iguale para entrar no sorteio!
+343¦{1} es lo máximo que alguien puede pagar por un jugador en esta sala.¦{1} est le maximum payable pour un joueur dans cette salle.¦{1} ist das Höchste, was man hier für einen Spieler zahlen darf.¦{1} è il massimo pagabile per un giocatore in questa stanza.¦{1} é o máximo que alguém pode pagar por um jogador nesta sala.
+344¦Tu puja máxima es {1}: es todo lo que te queda.¦Ton enchère max est {1} : c'est tout ce qu'il te reste.¦Dein Höchstgebot ist {1}: mehr hast du nicht mehr.¦La tua offerta massima è {1}: è tutto ciò che ti resta.¦Seu lance máximo é {1}: é tudo o que você tem.
+345¦Tu puja máxima es {1}: debes guardar £1m para cada uno de tus otros {2} huecos libres.¦Ton enchère max est {1} : tu dois garder 1 M£ pour chacune de tes {2} autres places libres.¦Dein Höchstgebot ist {1}: Du musst £1 Mio. für jeden deiner {2} anderen freien Plätze behalten.¦La tua offerta massima è {1}: devi tenere £1m per ciascuno degli altri {2} posti liberi.¦Seu lance máximo é {1}: você precisa guardar £1m para cada uma das suas outras {2} vagas livres.
+346¦Tienes la puja más alta, así que no puedes retirarte.¦Tu as la meilleure enchère, tu ne peux pas te retirer.¦Du bist Höchstbietender und kannst nicht zurückziehen.¦Hai l'offerta più alta, quindi non puoi ritirarti.¦Você tem o maior lance, então não pode desistir.
+347¦{1} pasó¦{1} a passé¦{1} hat gepasst¦{1} ha passato¦{1} passou
+348¦Aún no hay nada que igualar.¦Rien à égaler pour l'instant.¦Es gibt noch nichts zum Mitgehen.¦Non c'è ancora niente da pareggiare.¦Ainda não há nada para igualar.
+349¦{1} igualó {2} por {3}¦{1} a égalé {2} pour {3}¦{1} geht mit {2} für {3} mit¦{1} ha pareggiato {2} per {3}¦{1} igualou {2} por {3}
+350¦¡Sorteo! {1} gana a {2} por {3} (entre {4})¦Tirage ! {1} remporte {2} pour {3} (parmi {4})¦Losentscheid! {1} gewinnt {2} für {3} (aus {4})¦Sorteggio! {1} vince {2} per {3} (tra {4})¦Sorteio! {1} leva {2} por {3} (entre {4})
+351¦{1} vendido a {2} por {3}¦{1} vendu à {2} pour {3}¦{1} an {2} für {3} verkauft¦{1} venduto a {2} per {3}¦{1} vendido para {2} por {3}
+352¦Sin pujas por {1}¦Aucune enchère pour {1}¦Keine Gebote für {1}¦Nessuna offerta per {1}¦Sem lances por {1}
+353¦¡Final! Todos los mánagers tienen un equipo válido.¦Fin du match ! Chaque manager a une équipe valide.¦Abpfiff! Jeder Manager hat ein gültiges Team.¦Fischio finale! Ogni allenatore ha una squadra valida.¦Fim de jogo! Todo treinador tem um time válido.
+354¦Solo el anfitrión puede pausar.¦Seul l'hôte peut mettre en pause.¦Nur der Host kann pausieren.¦Solo l'host può mettere in pausa.¦Só o anfitrião pode pausar.
+355¦El anfitrión pausó la subasta¦L'hôte a mis l'enchère en pause¦Der Host hat die Auktion pausiert¦L'host ha messo in pausa l'asta¦O anfitrião pausou o leilão
+356¦Solo el anfitrión puede reanudar.¦Seul l'hôte peut reprendre.¦Nur der Host kann fortsetzen.¦Solo l'host può riprendere.¦Só o anfitrião pode retomar.
+357¦El anfitrión reanudó la subasta¦L'hôte a repris l'enchère¦Der Host hat die Auktion fortgesetzt¦L'host ha ripreso l'asta¦O anfitrião retomou o leilão
+358¦Aún no hay nada que colocar.¦Rien à organiser pour l'instant.¦Noch nichts aufzustellen.¦Niente da sistemare per ora.¦Ainda não há nada para organizar.
+359¦Elige una formación de la lista.¦Choisis un schéma dans la liste.¦Wähle eine Formation aus der Liste.¦Scegli un modulo dall'elenco.¦Escolha uma formação da lista.
+360¦Esa formación no es para {1}.¦Ce schéma n'est pas pour le {1}.¦Diese Formation ist nicht für {1}.¦Quel modulo non è per il {1}.¦Essa formação não é para {1}.
+361¦Ya ha terminado, así que las formaciones están bloqueadas.¦C'est terminé, les schémas sont donc verrouillés.¦Das Spiel ist vorbei, die Formationen sind gesperrt.¦È finita, quindi i moduli sono bloccati.¦Já acabou, então as formações estão travadas.
+362¦Tus fichajes no encajan en un {1}: no hay sitio para {2} ({3}).¦Tes recrues ne rentrent pas dans un {1} : pas de place pour {2} ({3}).¦Deine Verpflichtungen passen nicht in ein {1}: kein Platz für {2} ({3}).¦I tuoi acquisti non entrano in un {1}: non c'è posto per {2} ({3}).¦Suas contratações não cabem num {1}: não há lugar para {2} ({3}).
+363¦Tienes la puja más alta por {1}, que no encajaría en un {2}. Inténtalo después de este jugador.¦Tu mènes les enchères pour {1}, qui ne rentrerait pas dans un {2}. Réessaie après ce joueur.¦Du bist Höchstbietender für {1}, der nicht in ein {2} passt. Versuch es nach diesem Spieler.¦Hai l'offerta più alta per {1}, che non entrerebbe in un {2}. Riprova dopo questo giocatore.¦Você tem o maior lance por {1}, que não caberia num {2}. Tente de novo depois deste jogador.
+364¦No quedan suficientes {1} para completar un {2}.¦Il ne reste pas assez de {1} pour compléter un {2}.¦Es sind nicht genug {1} übrig für ein {2}.¦Non restano abbastanza {1} per completare un {2}.¦Não restam {1} suficientes para completar um {2}.
+365¦Ahora no: otros equipos necesitan los {1} que quedan.¦Pas maintenant : d'autres équipes ont besoin des {1} restants.¦Jetzt nicht: Andere Teams brauchen die übrigen {1}.¦Non ora: altre squadre hanno bisogno dei {1} rimasti.¦Agora não: outros times precisam dos {1} restantes.
+366¦{1} cambió a un {2}¦{1} est passé en {2}¦{1} hat auf {2} umgestellt¦{1} è passato al {2}¦{1} mudou para {2}
+367¦La votación se abre cuando todos los equipos estén completos.¦Le vote s'ouvre quand toutes les équipes sont complètes.¦Die Abstimmung startet, wenn alle Teams komplett sind.¦La votazione si apre quando tutte le squadre sono complete.¦A votação abre quando todos os times estiverem completos.
+368¦La votación se ha cerrado. Ya hay resultados.¦Le vote est clos. Les résultats sont là.¦Die Abstimmung ist beendet. Die Ergebnisse sind da.¦La votazione è chiusa. Ecco i risultati.¦A votação encerrou. Os resultados saíram.
+369¦No puedes votar por tu propio equipo.¦Tu ne peux pas voter pour ta propre équipe.¦Für dein eigenes Team kannst du nicht stimmen.¦Non puoi votare la tua squadra.¦Você não pode votar no seu próprio time.
+370¦Elige uno de los equipos de esta sala.¦Choisis une des équipes de cette salle.¦Wähle eines der Teams in diesem Raum.¦Scegli una delle squadre di questa stanza.¦Escolha um dos times desta sala.
+371¦Todos han votado.¦Tout le monde a voté.¦Alle haben abgestimmt.¦Hanno votato tutti.¦Todos votaram.
+372¦Solo el anfitrión puede revelar los resultados antes.¦Seul l'hôte peut révéler les résultats plus tôt.¦Nur der Host kann die Ergebnisse vorzeitig aufdecken.¦Solo l'host può rivelare i risultati in anticipo.¦Só o anfitrião pode revelar os resultados antes.
+373¦Aún no ha votado nadie.¦Personne n'a encore voté.¦Noch hat niemand abgestimmt.¦Non ha ancora votato nessuno.¦Ninguém votou ainda.
+374¦El anfitrión reveló los resultados.¦L'hôte a révélé les résultats.¦Der Host hat die Ergebnisse aufgedeckt.¦L'host ha rivelato i risultati.¦O anfitrião revelou os resultados.
+375¦¡Empate: {1}¦Égalité : {1}¦Unentschieden: {1}¦Pareggio: {1}¦Empate: {1}
+376¦Mejor once: {1}¦Meilleure équipe : {1}¦Bestes Team: {1}¦Squadra migliore: {1}¦Melhor time: {1}
+377¦{1} {2} con {3} votos.¦{1} {2} avec {3} votes.¦{1} {2} mit {3} Stimmen.¦{1} {2} con {3} voti.¦{1} {2} com {3} votos.
+378¦Solo el anfitrión puede empezar la liga.¦Seul l'hôte peut lancer la ligue.¦Nur der Host kann die Liga starten.¦Solo l'host può avviare il campionato.¦Só o anfitrião pode começar a liga.
+379¦La liga empieza cuando todos los equipos estén completos.¦La ligue démarre quand toutes les équipes sont complètes.¦Die Liga startet, wenn alle Teams komplett sind.¦Il campionato inizia quando tutte le squadre sono complete.¦A liga começa quando todos os times estiverem completos.
+380¦Arranca la liga: {1} jornadas, {2} partidos¦La ligue démarre : {1} journées, {2} matchs¦Die Liga beginnt: {1} Spieltage, {2} Spiele¦Parte il campionato: {1} giornate, {2} partite¦A liga começa: {1} rodadas, {2} jogos
+381¦Solo el anfitrión puede saltar a la clasificación final.¦Seul l'hôte peut passer au classement final.¦Nur der Host kann zur Abschlusstabelle springen.¦Solo l'host può saltare alla classifica finale.¦Só o anfitrião pode pular para a tabela final.
+382¦La liga no ha empezado.¦La ligue n'a pas commencé.¦Die Liga hat noch nicht begonnen.¦Il campionato non è iniziato.¦A liga não começou.
+383¦🏆 ¡{1} ({2}) gana la liga con {3} puntos!¦🏆 {1} ({2}) remporte la ligue avec {3} points !¦🏆 {1} ({2}) gewinnt die Liga mit {3} Punkten!¦🏆 {1} ({2}) vince il campionato con {3} punti!¦🏆 {1} ({2}) vence a liga com {3} pontos!
+384¦Tienes la puja más alta.¦Tu as la meilleure enchère.¦Du bist Höchstbietender.¦Hai l'offerta più alta.¦Você tem o maior lance.
+385¦Has pasado con este jugador.¦Tu as passé pour ce joueur.¦Du hast bei diesem Spieler gepasst.¦Hai passato su questo giocatore.¦Você passou neste jogador.
+386¦Llegaste al tope. Estás en el sorteo.¦Tu as atteint le plafond. Tu es dans le tirage.¦Du hast die Grenze erreicht. Du bist im Losentscheid.¦Hai raggiunto il tetto. Sei nel sorteggio.¦Você atingiu o teto. Está no sorteio.
+387¦Igualaste. Estás en el sorteo.¦Tu as égalé. Tu es dans le tirage.¦Du bist mitgegangen. Du bist im Losentscheid.¦Hai pareggiato. Sei nel sorteggio.¦Você igualou. Está no sorteio.
+388¦{1} es el tope. Iguala para entrar en el sorteo, o pasa.¦{1} est le plafond. Égale pour entrer dans le tirage, ou passe.¦{1} ist die Grenze. Zieh mit für den Losentscheid oder passe.¦{1} è il tetto. Pareggia per entrare nel sorteggio, o passa.¦{1} é o teto. Iguale para entrar no sorteio, ou passe.
+389¦Aún no hay datos de jugadores actuales. Inténtalo en un rato o crea una sala demo claramente identificada.¦Pas encore de données joueurs actuelles. Réessaie bientôt ou crée une salle démo clairement signalée.¦Noch keine aktuellen Spielerdaten. Versuch es gleich nochmal oder starte einen klar gekennzeichneten Demo-Raum.¦Non ci sono ancora dati attuali dei giocatori. Riprova tra poco o crea una stanza demo chiaramente indicata.¦Ainda não há dados atuais de jogadores. Tente daqui a pouco ou crie uma sala demo bem identificada.
+390¦Sala no encontrada.¦Salle introuvable.¦Raum nicht gefunden.¦Stanza non trovata.¦Sala não encontrada.
+391¦Algo falló en el servidor. No se ha cobrado nada.¦Un problème est survenu sur le serveur. Rien n'a été débité.¦Auf dem Server ist etwas schiefgelaufen. Es wurde nichts abgebucht.¦Qualcosa è andato storto sul server. Non è stato addebitato nulla.¦Algo deu errado no servidor. Nada foi cobrado.
+392¦No estás en esta partida¦Tu n'es pas dans cette partie¦Du bist nicht in diesem Spiel¦Non sei in questa partita¦Você não está neste jogo
+393¦El anfitrión empezó la subasta antes de que pulsaras Estoy listo, así que la partida empezó sin ti. Pide al anfitrión una sala nueva y pulsa Estoy listo antes de que empiece.¦L'hôte a lancé l'enchère avant que tu appuies sur Je suis prêt, la partie a donc commencé sans toi. Demande à l'hôte une nouvelle salle et appuie sur Je suis prêt avant le lancement.¦Der Host hat die Auktion gestartet, bevor du auf Ich bin bereit getippt hast – das Spiel lief ohne dich los. Bitte den Host um einen neuen Raum und tippe vor dem Start auf Ich bin bereit.¦L'host ha avviato l'asta prima che toccassi Sono pronto, quindi la partita è iniziata senza di te. Chiedi all'host una nuova stanza e tocca Sono pronto prima che inizi.¦O anfitrião começou o leilão antes de você tocar em Estou pronto, então o jogo começou sem você. Peça ao anfitrião uma sala nova e toque em Estou pronto antes de começar.
+394¦Demasiadas salas creadas. Inténtalo en unos minutos.¦Trop de salles créées. Réessaie dans quelques minutes.¦Zu viele Räume erstellt. Versuch es in ein paar Minuten.¦Troppe stanze create. Riprova tra qualche minuto.¦Salas demais criadas. Tente em alguns minutos.
+395¦La clave de anfitrión es incorrecta.¦Ce code d'hôte est faux.¦Dieses Host-Passwort ist falsch.¦Il codice host è sbagliato.¦A senha de anfitrião está errada.
+396¦No encontramos esa sala. Revisa el código.¦Salle introuvable. Vérifie le code.¦Raum nicht gefunden. Prüfe den Code.¦Non abbiamo trovato quella stanza. Controlla il codice.¦Não encontramos essa sala. Confira o código.
+397¦Demasiados intentos. Espera un minuto.¦Trop de tentatives. Attends une minute.¦Zu viele Versuche. Warte eine Minute.¦Troppi tentativi. Aspetta un minuto.¦Tentativas demais. Espere um minuto.
+398¦Este puesto se pasó a otro dispositivo.¦Cette place est passée sur un autre appareil.¦Dieser Platz wurde auf ein anderes Gerät übertragen.¦Questo posto è passato a un altro dispositivo.¦Esta vaga foi movida para outro aparelho.
+399¦Más despacio un momento.¦Doucement un instant.¦Kurz langsamer, bitte.¦Rallenta un attimo.¦Calma um instante.
+400¦Error del servidor.¦Erreur du serveur.¦Serverfehler.¦Errore del server.¦Erro no servidor.
+401¦El anfitrión te ha quitado de esta sala.¦L'hôte t'a retiré de cette salle.¦Der Host hat dich aus diesem Raum entfernt.¦L'host ti ha rimosso da questa stanza.¦O anfitrião removeu você desta sala.
+402¦Aún no hay datos de jugadores. Inténtalo en un momento.¦Pas encore de données joueurs. Réessaie dans un instant.¦Noch keine Spielerdaten. Versuch es gleich nochmal.¦Dati dei giocatori non ancora disponibili. Riprova tra un attimo.¦Ainda não há dados de jogadores. Tente em instantes.
+403¦Mediocentro defensivo¦Milieu défensif¦Defensives Mittelfeld¦Mediano¦Volante
+404¦Mediocentro¦Milieu central¦Zentrales Mittelfeld¦Centrocampista¦Meio-campista
+405¦Mediapunta¦Milieu offensif¦Offensives Mittelfeld¦Trequartista¦Meia-atacante
+406¦Extremo derecho¦Ailier droit¦Rechtsaußen¦Ala destra¦Ponta direita
+407¦Extremo izquierdo¦Ailier gauche¦Linksaußen¦Ala sinistra¦Ponta esquerda
+408¦Ese jugador no está en tu once.¦Ce joueur n'est pas dans ton équipe.¦Dieser Spieler ist nicht in deinem Team.¦Quel giocatore non è nella tua squadra.¦Esse jogador não está no seu time.
+409¦Posición desconocida.¦Poste inconnu.¦Unbekannte Position.¦Ruolo sconosciuto.¦Posição desconhecida.
+410¦{1} no puede jugar de {2}.¦{1} ne peut pas jouer {2}.¦{1} kann nicht {2} spielen.¦{1} non può giocare {2}.¦{1} não pode jogar de {2}.
+411¦{1} no puede cambiar a {2}.¦{1} ne peut pas passer en {2}.¦{1} kann nicht auf {2} wechseln.¦{1} non può spostarsi in {2}.¦{1} não pode trocar para {2}.
+412¦Inicio de Football Chain¦Accueil Football Chain¦Football Chain Startseite¦Home di Football Chain¦Início do Football Chain
+413¦Conexión¦Connexion¦Verbindung¦Connessione¦Conexão
+414¦Activar o quitar sonido¦Activer ou couper le son¦Ton an/aus¦Attiva o disattiva l'audio¦Ligar ou desligar o som
+415¦Sonido¦Son¦Ton¦Audio¦Som
+416¦Editar perfil¦Modifier le profil¦Profil bearbeiten¦Modifica profilo¦Editar perfil
+417¦CÓDIGO DE SALA¦CODE DE SALLE¦RAUMCODE¦CODICE STANZA¦CÓDIGO DA SALA
+418¦Código de sala¦Code de salle¦Raumcode¦Codice stanza¦Código da sala
+419¦Código QR para entrar en esta sala¦QR code pour rejoindre cette salle¦QR-Code zum Beitreten¦Codice QR per entrare in questa stanza¦QR code para entrar nesta sala
+420¦Escribe tu respuesta…¦Tape ta réponse…¦Antwort eingeben…¦Scrivi la tua risposta…¦Digite sua resposta…
+421¦Tu respuesta¦Ta réponse¦Deine Antwort¦La tua risposta¦Sua resposta
+422¦Todos los juegos¦Tous les jeux¦Alle Spiele¦Tutti i giochi¦Todos os jogos
+423¦Conectando¦Connexion…¦Verbinde¦Connessione¦Conectando
+424¦Multijugador en tiempo real · respuestas verificadas¦Multijoueur en temps réel · réponses vérifiées¦Echtzeit-Multiplayer · geprüfte Antworten¦Multigiocatore in tempo reale · risposte verificate¦Multijogador em tempo real · respostas verificadas
+425¦Mantén viva¦Garde la¦Halt die¦Tieni viva¦Mantenha a
+426¦la cadena¦chaîne¦Kette¦la catena¦corrente
+427¦.¦en vie.¦am Leben.¦.¦viva.
+428¦Un club. Un jugador que jugó allí. Otro club en el que jugó. Turnaos, ganad al reloj y no repitáis nunca un enlace.¦Un club. Un joueur qui y a joué. Un autre club où il a joué. Joue à tour de rôle, bats le chrono et ne répète jamais un lien.¦Ein Verein. Ein Spieler, der dort spielte. Ein anderer Verein, für den er spielte. Abwechselnd, gegen die Uhr, keine Wiederholungen.¦Un club. Un giocatore che ci ha giocato. Un altro club in cui ha giocato. A turno, batti il tempo e non ripetere mai un collegamento.¦Um clube. Um jogador que jogou lá. Outro clube em que ele jogou. Revezem, vençam o relógio e nunca repitam uma ligação.
+429¦Juega con amigos¦Joue avec tes potes¦Mit Freunden spielen¦Gioca con gli amici¦Jogue com amigos
+430¦Crear una sala¦Créer une salle¦Raum erstellen¦Crea una stanza¦Criar uma sala
+431¦Unirse¦Rejoindre¦Beitreten¦Entra¦Entrar
+432¦2–8 jugadores. Comparte el enlace, elige un modo y a jugar.¦2–8 joueurs. Partage le lien, choisis un mode, coup d'envoi.¦2–8 Spieler. Link teilen, Modus wählen, Anstoß.¦2–8 giocatori. Condividi il link, scegli una modalità e via.¦2–8 jogadores. Compartilhe o link, escolha um modo e bola rolando.
+433¦Reto diario¦Défi du jour¦Tageschallenge¦Sfida del giorno¦Desafio diário
+434¦El mismo club inicial para todos hoy. En solitario, 3 vidas. ¿Hasta dónde llegarás?¦Le même club de départ pour tous aujourd'hui. En solo, 3 vies. Jusqu'où iras-tu ?¦Heute für alle derselbe Startverein. Solo, 3 Leben. Wie weit kommst du?¦Oggi stesso club di partenza per tutti. In solitaria, 3 vite. Fin dove arriverai?¦O mesmo clube inicial para todos hoje. Solo, 3 vidas. Até onde você vai?
+435¦Clubes famosos, 3 vidas, sin límite de tiempo en la partida. ¿Cuánto puedes sumar?¦Clubs célèbres, 3 vies, pas de limite de durée. Jusqu'où monte ton score ?¦Berühmte Vereine, 3 Leben, kein Zeitlimit für die Runde. Wie hoch kommst du?¦Club famosi, 3 vite, nessun limite di tempo sulla partita. Quanto riesci a fare?¦Clubes famosos, 3 vidas, sem limite de tempo na partida. Quanto você consegue fazer?
+436¦Jugar en solitario¦Jouer en solo¦Solo spielen¦Gioca da solo¦Jogar solo
+437¦Clasificación¦Classement¦Bestenliste¦Classifica¦Ranking
+438¦Mis estadísticas¦Mes stats¦Meine Statistik¦Le mie statistiche¦Minhas estatísticas
+439¦Ver en directo¦Regarder en direct¦Live zuschauen¦Guarda in diretta¦Assistir ao vivo
+440¦Puntos¦Points¦Punkte¦Punti¦Pontos
+441¦% victorias¦% victoires¦Sieg %¦% vittorie¦% vitórias
+442¦Únete a nuestro Discord¦Rejoins notre Discord¦Komm auf unseren Discord¦Unisciti al nostro Discord¦Entre no nosso Discord
+443¦Encuentra gente para jugar, puntuaciones del reto diario y juegos nuevos antes que nadie¦Trouve des joueurs, les scores du défi du jour et les nouveaux jeux en avant-première¦Finde Mitspieler, Tageschallenge-Ergebnisse und neue Spiele zuerst¦Trova persone con cui giocare, i punteggi della sfida del giorno e i nuovi giochi in anteprima¦Encontre gente para jogar, pontuações do desafio diário e jogos novos em primeira mão
+444¦Síguenos en TikTok¦Suis-nous sur TikTok¦Folge uns auf TikTok¦Seguici su TikTok¦Siga no TikTok
+445¦Quizzes, clips y retos de @footballgamehub¦Quiz, clips et défis de @footballgamehub¦Quizze, Clips und Challenges von @footballgamehub¦Quiz, clip e sfide di @footballgamehub¦Quizzes, clipes e desafios do @footballgamehub
+446¦Seguir¦Suivre¦Folgen¦Segui¦Seguir
+447¦Cómo funciona¦Comment ça marche¦So funktioniert's¦Come funziona¦Como funciona
+448¦La partida empieza con un club real al azar.¦La partie commence par un vrai club au hasard.¦Das Spiel beginnt mit einem zufälligen echten Verein.¦La partita inizia con un club reale a caso.¦O jogo começa com um clube real aleatório.

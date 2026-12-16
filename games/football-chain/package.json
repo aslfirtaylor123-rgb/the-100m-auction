@@ -1,0 +1,11 @@
+{
+  "name": "football-chain",
+  "version": "1.3.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "server/index.js",
+  "scripts": {
+    "test": "node test/run.js && node test/solo.js && node test/world.js",
+    "build-db": "node tools/build-db.js"
+  }
+}

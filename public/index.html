@@ -1,302 +1,159 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en" data-site="home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#121514">
-  <title>The £100m Auction</title>
+  <title>Football Game Hub · Free football games with your mates</title>
+  <meta name="description" content="Free multiplayer football games: Football Chain and The £100m Auction. No sign-up. Pick a game, share the code and play with your mates.">
+  <meta name="theme-color" content="#050c20">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/barlow-condensed/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/inter/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Football Game Hub">
+  <meta property="og:title" content="Football Game Hub · Free football games with your mates">
+  <meta property="og:description" content="Football Chain and The £100m Auction. No sign-up: pick a game, share the code, kick off.">
+  <meta property="og:url" content="__ORIGIN__/">
+  <meta property="og:image" content="__ORIGIN__/og-image.png">
+  <link rel="canonical" href="__ORIGIN__/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/anton.woff" as="font" type="font/woff" crossorigin>
+  <script src="/site/theme.js"></script>
+  <script src="/site/i18n.js"></script>
+  <link rel="stylesheet" href="/site/site.css">
+  <link rel="stylesheet" href="/home.css">
 </head>
 <body>
-  <div id="demo-banner" class="demo-banner" hidden>DEMO MODE: fictional players and clubs. These are not real players or real rankings.</div>
-
-  <!-- HOME -->
-  <main id="view-home" class="view home" hidden>
-    <header class="home-head">
-      <p class="kicker"><span class="crest" aria-hidden="true">£100m</span> The £100m Auction</p>
-      <h1>Build your XI. Own the window.</h1>
-      <p class="lede">£100m. Eleven signings. One player up for auction at a time.</p>
-    </header>
-
-    <div class="home-cards">
-      <section class="card" aria-labelledby="create-title">
-        <h2 id="create-title">Host an auction</h2>
-        <form id="form-create" class="stack" autocomplete="off">
-          <label>Your name<input name="name" maxlength="20" required placeholder="e.g. Ben"></label>
-          <label>Team name<input name="team" maxlength="28" required placeholder="e.g. Ben's Bandits"></label>
-          <label>Game mode
-            <select name="mode" id="create-mode"></select>
-          </label>
-          <div class="mode-brief" id="create-mode-brief" aria-live="polite"></div>
-          <label id="passcode-wrap" hidden>Host passcode<input name="passcode" type="password" autocomplete="off"></label>
-          <button class="btn btn-primary" type="submit">Host an auction</button>
-          <p class="form-error" role="alert"></p>
-        </form>
-      </section>
-
-      <section class="card" aria-labelledby="join-title">
-        <h2 id="join-title">Join your mates</h2>
-        <form id="form-join" class="stack" autocomplete="off">
-          <label>Room code<input name="code" maxlength="8" required placeholder="ABCDE" autocapitalize="characters" spellcheck="false" class="code-input"></label>
-          <label>Your name<input name="name" maxlength="20" required></label>
-          <label>Team name<input name="team" maxlength="28" required></label>
-          <button class="btn btn-primary" type="submit">Join your mates</button>
-          <p class="form-error" role="alert"></p>
-        </form>
-        <p id="rejoin-last" class="muted small" hidden></p>
-      </section>
+  <a class="skip" href="#games">Skip to the games</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/" aria-label="Football Game Hub home">
+        <img src="/logo.svg" alt="" width="38" height="38">
+        <span>Football Game Hub</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#games">Games</a>
+        <a href="#how">How to play</a>
+        <a href="#community">Community</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="fgh-gear" data-site-settings-btn data-label="Settings"></button>
+      </div>
     </div>
-    <footer class="home-foot muted small">No accounts needed. Your seat is saved in this browser. <a href="/admin">Data admin</a></footer>
-  </main>
+  </header>
 
-  <!-- LOBBY -->
-  <main id="view-lobby" class="view lobby" hidden>
-    <header class="lobby-head">
-      <p class="kicker">Room code</p>
-      <div class="room-code" id="lobby-code">-----</div>
-      <div class="invite">
-        <input id="invite-link" readonly aria-label="Invite link">
-        <button class="btn" id="btn-copy-invite" type="button">Copy link</button>
-        <button class="btn" id="btn-share-invite" type="button" hidden>Share</button>
-      </div>
-    </header>
-
-    <section class="card mode-card" aria-labelledby="mode-title">
-      <div class="row-between">
-        <h2 id="mode-title" class="kicker">Game mode</h2>
-        <span class="muted small" id="mode-owner"></span>
-      </div>
-      <label class="mode-select-wrap" id="mode-select-wrap" hidden>
-        <span class="sr-only">Choose the game mode</span>
-        <select id="mode-select"></select>
-      </label>
-      <h3 class="mode-name" id="mode-name"></h3>
-      <p class="mode-desc" id="mode-desc"></p>
-      <dl class="mode-facts" id="mode-facts"></dl>
-      <p class="mode-status" id="mode-status" aria-live="polite"></p>
+  <main class="wrap">
+    <section class="hero">
+      <img class="logo" src="/logo.svg" alt="" width="104" height="104">
+      <h1>Football <span class="nowrap">Game Hub</span></h1>
+      <p class="tagline">Free football games for you and your mates. No sign-up. Pick a game, share the code.</p>
     </section>
 
-    <section class="card">
-      <div class="row-between">
-        <h2>Managers <span id="lobby-count" class="muted"></span></h2>
-        <button class="btn" id="btn-ready" type="button" aria-pressed="false">I'm ready</button>
-      </div>
-      <ul id="lobby-managers" class="manager-list"></ul>
-      <div id="host-controls" class="stack" hidden>
-        <button class="btn btn-primary btn-big" id="btn-start" type="button">Open the transfer window</button>
-        <p id="start-note" class="muted small"></p>
-      </div>
-      <p id="guest-note" class="muted small" hidden>Waiting for the host to open the transfer window. Once it opens, the room locks to new managers.</p>
-      <p class="form-error" id="lobby-error" role="alert"></p>
-    </section>
-    <p class="center"><button class="btn btn-ghost small" id="btn-leave" type="button">Leave room</button></p>
-  </main>
-
-  <!-- GAME -->
-  <main id="view-game" class="view game" data-tab="auction" hidden>
-    <header class="topbar">
-      <div class="tb-left">
-        <span class="chip" id="tb-code" title="Room code"></span>
-        <span class="tb-mode" id="tb-mode"></span>
-        <span class="muted small" id="tb-lot"></span>
-        <span class="badge badge-amber" id="tb-paused" hidden>Paused</span>
-      </div>
-      <div class="tb-right">
-        <button class="btn btn-small" id="btn-pool-desktop" type="button">Player pool</button>
-        <button class="btn btn-small" id="btn-pause" type="button" hidden>Pause</button>
-        <span class="balance" title="Your money left"><span class="balance-label">Your budget</span> <strong id="tb-balance"></strong></span>
-      </div>
-    </header>
-
-    <div class="game-main">
-      <!-- Auction -->
-      <section class="panel panel-auction" id="panel-auction" aria-label="Auction">
-        <article class="lot" id="lot" aria-live="off">
-          <div class="lot-stripe" id="lot-stripe"></div>
-          <div class="lot-top">
-            <span class="lot-kicker">Up for auction</span>
-            <span class="lot-state" id="lot-state" role="status"></span>
+    <section id="games" aria-labelledby="games-title">
+      <h2 class="sr-only" id="games-title">Choose a game</h2>
+      <div class="games">
+        <a class="game game-chain" href="/chain/">
+          <div class="art" aria-hidden="true" translate="no">
+            <span class="pill club">Arsenal</span>
+            <span class="link"></span>
+            <span class="pill player">Thierry Henry</span>
+            <span class="link"></span>
+            <span class="pill club">Barcelona</span>
+            <span class="link"></span>
+            <span class="pill next">?</span>
           </div>
-          <div class="lot-body">
-            <div class="avatar" id="lot-avatar"><span id="lot-initials"></span><img id="lot-photo" alt="" hidden></div>
-            <div class="lot-info">
-              <p class="lot-meta" id="lot-club"></p>
-              <h2 class="lot-name" id="lot-name">Waiting…</h2>
-              <div class="pos-chips" id="lot-positions"></div>
+          <div class="body">
+            <div class="title-row">
+              <h3>Football Chain</h3>
+              <span class="live" data-live="chain" hidden></span>
+            </div>
+            <p>Club, player, club. Name a link before the clock runs out and keep the chain alive.</p>
+            <ul class="tags">
+              <li>2–8 players</li>
+              <li>Daily challenge</li>
+              <li>Solo runs</li>
+            </ul>
+            <span class="play">Play Football Chain <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+
+        <a class="game game-auction" href="/auction/">
+          <div class="art" aria-hidden="true">
+            <div class="budget">
+              <span class="label">Budget</span>
+              <span class="money" translate="no">£100m</span>
+            </div>
+            <div class="bid">
+              <span class="lot">Lot 1</span>
+              <span class="bar"><span></span></span>
+              <span class="price" translate="no">£38m</span>
             </div>
           </div>
-          <p class="lot-stats" id="lot-stats"></p>
-
-          <div class="bidstate" aria-live="polite">
-            <div class="price-wrap">
-              <div class="price-label">Leading bid</div>
-              <div class="price" id="price">–</div>
+          <div class="body">
+            <div class="title-row">
+              <h3>The £100m Auction</h3>
+              <span class="live" data-live="auction" hidden></span>
             </div>
-            <div class="leader-wrap">
-              <div class="leader" id="leader">No bids yet</div>
-              <div class="leader-team" id="leader-team"></div>
-            </div>
-            <div class="result" id="result" hidden></div>
+            <p>Bid against your mates for Premier League players, build your team, then see who wins the league.</p>
+            <ul class="tags">
+              <li>2–10 managers</li>
+              <li>This season or all-time legends</li>
+              <li>Play vs AI</li>
+            </ul>
+            <span class="play">Play the Auction <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-
-          <div class="clock" id="clock" role="timer" aria-label="Time left">
-            <div class="clock-secs"><span id="clock-secs">15</span><small>s</small></div>
-            <div class="clock-track">
-              <div class="clock-bar"><div class="clock-fill" id="clock-fill"></div></div>
-              <div class="clock-cue" id="clock-cue" aria-live="polite"></div>
-            </div>
-          </div>
-        </article>
-
-        <div class="controls" id="controls">
-          <p class="reason" id="reason" aria-live="polite"></p>
-          <p class="maxbid"><span class="maxbid-label">Your max bid</span> <strong id="maxbid">£0m</strong><span class="muted" id="slots-left"></span></p>
-          <div class="btn-row">
-            <button class="btn btn-pass" id="btn-pass" type="button" aria-keyshortcuts="P">Pass</button>
-            <button class="btn btn-bid" id="btn-bid" type="button" aria-keyshortcuts="B">Bid £1m</button>
-          </div>
-          <form class="jump" id="form-jump" autocomplete="off">
-            <label for="jump-amount" class="muted small">Jump bid</label>
-            <span class="jump-input"><span aria-hidden="true">£</span><input id="jump-amount" type="number" inputmode="numeric" min="1" step="1" aria-label="Custom bid in millions"><span aria-hidden="true">m</span></span>
-            <button class="btn btn-small" type="submit">Bid</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- My XI -->
-      <section class="panel panel-xi" id="panel-xi" aria-label="My XI">
-        <div class="row-between panel-head">
-          <h2 id="xi-title">My XI</h2>
-          <span class="muted small" id="xi-summary"></span>
-        </div>
-        <div class="pitch-wrap"><div class="pitch" id="my-pitch"></div></div>
-        <p class="muted small" id="xi-hint">Tap a signing, then tap another slot they can play to move or swap them.</p>
-      </section>
-
-      <!-- Activity -->
-      <section class="panel panel-activity" id="panel-activity" aria-label="Transfer activity">
-        <h2 class="panel-head">Managers</h2>
-        <table class="standings" id="standings">
-          <thead><tr><th scope="col">Manager</th><th scope="col">XI</th><th scope="col">Left</th></tr></thead>
-          <tbody></tbody>
-        </table>
-        <h2 class="panel-head">Transfer activity</h2>
-        <ol class="feed" id="feed"></ol>
-        <p class="data-line small" id="game-data"></p>
-      </section>
-
-      <!-- Pool -->
-      <section class="panel panel-pool" id="panel-pool" aria-label="Player pool">
-        <div class="row-between panel-head">
-          <h2>Player pool</h2>
-          <button class="btn btn-small btn-ghost" id="btn-close-pool" type="button" aria-label="Close player pool">Close</button>
-        </div>
-        <p class="muted small" id="pool-label"></p>
-        <div class="pool-filters">
-          <input id="pool-search" type="search" placeholder="Search players or clubs" aria-label="Search players">
-          <div class="seg" id="pool-pos" role="group" aria-label="Position filter"></div>
-          <div class="seg" id="pool-status" role="group" aria-label="Status filter"></div>
-        </div>
-        <ol class="pool-list" id="pool-list"></ol>
-      </section>
-    </div>
-
-    <nav class="tabbar" aria-label="Sections">
-      <button type="button" data-tab="auction" aria-keyshortcuts="1">Auction</button>
-      <button type="button" data-tab="xi" aria-keyshortcuts="2">My XI</button>
-      <button type="button" data-tab="pool" aria-keyshortcuts="3">Pool</button>
-      <button type="button" data-tab="activity" aria-keyshortcuts="4">Activity</button>
-    </nav>
-  </main>
-
-  <!-- FINAL -->
-  <main id="view-final" class="view final" hidden>
-    <header class="final-head">
-      <p class="kicker" id="final-kicker">Full time</p>
-      <h1>Deadline Day Round-up</h1>
-      <p id="final-record" class="record"></p>
-    </header>
-    <section class="card">
-      <div class="team-switch">
-        <button class="btn btn-small" id="btn-prev-team" type="button" aria-label="Previous team">‹</button>
-        <div class="team-chips" id="team-chips" role="tablist" aria-label="Teams"></div>
-        <button class="btn btn-small" id="btn-next-team" type="button" aria-label="Next team">›</button>
+        </a>
       </div>
-      <div class="final-team-head">
-        <div><h2 id="final-team-name"></h2><p class="muted" id="final-team-sub"></p></div>
-        <button class="btn btn-primary" id="btn-download" type="button">Download image</button>
-      </div>
-      <div class="pitch-wrap"><div class="pitch" id="final-pitch"></div></div>
     </section>
-    <section class="card" id="vote-card" aria-labelledby="vote-title">
-      <div class="row-between">
-        <h2 id="vote-title">Vote for the best XI</h2>
-        <button class="btn btn-small" id="btn-reveal" type="button" hidden>Reveal results now</button>
+
+    <section id="community" class="community" aria-labelledby="community-title">
+      <h2 id="community-title" class="section-title">Join the community</h2>
+      <div class="community-grid">
+        <a class="social-card social-discord" href="https://discord.gg/jbHptvEWmZ" target="_blank" rel="noopener" data-discord-card>
+          <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+          <span class="social-text"><strong>Discord</strong><span>Find people to play, post your scores and try new games first.</span></span>
+          <span class="social-cta">Join</span>
+        </a>
+        <a class="social-card social-tiktok" href="https://www.tiktok.com/@footballgamehub" target="_blank" rel="noopener">
+          <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><rect x="3" y="5" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span>
+          <span class="social-text"><strong>TikTok</strong><span translate="no">@footballgamehub</span><span>Quizzes, clips and challenges.</span></span>
+          <span class="social-cta">Follow</span>
+        </a>
+        <a class="social-card social-support" data-support href="#" target="_blank" rel="noopener" hidden>
+          <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.5 2.9 5 6.3 5c2 0 3.2 1.1 3.9 2.2l1.8 2 1.8-2C14.5 6.1 15.7 5 17.7 5c3.4 0 5 3.5 3.5 6.4C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+          <span class="social-text"><strong>Support the site</strong><span>Keep the games free and the server running. Every coffee helps.</span></span>
+          <span class="social-cta">Chip in</span>
+        </a>
       </div>
-      <p class="small" id="vote-status" aria-live="polite"></p>
-      <div class="vote-options" id="vote-options" role="group" aria-label="Teams you can vote for"></div>
-      <ol class="vote-results" id="vote-results" hidden></ol>
     </section>
-    <section class="card league-card" id="league-card" aria-labelledby="league-title">
-      <div class="row-between">
-        <div><p class="kicker">After the vote</p><h2 id="league-title">Mini league</h2></div>
-        <button class="btn btn-small" id="btn-skip-league" type="button" hidden>Skip to the final table</button>
-      </div>
-      <p class="league-status" id="league-status" aria-live="polite"></p>
-      <div class="league-champ" id="league-champ" role="status" hidden></div>
-      <div class="league-grid" id="league-body" hidden>
-        <div class="league-col">
-          <h3 id="league-latest-title">Latest results</h3>
-          <ul class="fixtures" id="league-latest"></ul>
-          <h3 id="league-next-title">Up next</h3>
-          <ul class="fixtures upcoming" id="league-next"></ul>
-        </div>
-        <div class="league-col">
-          <h3>Table</h3>
-          <div class="table-scroll">
-            <table class="league-table" id="league-table">
-              <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col" title="Played">P</th><th scope="col" title="Won">W</th><th scope="col" title="Drawn">D</th><th scope="col" title="Lost">L</th><th scope="col" title="Goal difference">GD</th><th scope="col" title="Points">Pts</th><th scope="col" class="form-col">Form</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <h3>Top scorers</h3>
-          <ol class="scorers" id="league-scorers"></ol>
-        </div>
-      </div>
-      <details class="league-all" id="league-all" hidden>
-        <summary>All results so far</summary>
-        <div id="league-results"></div>
-      </details>
-      <p class="muted small league-how">How results are decided: each team gets an attack and a defence rating from where its players sit in this mode's top 300 (the fee paid doesn't count), with a small home advantage. Goals are then drawn at random from those ratings, so upsets happen.</p>
-    </section>
-    <section class="card">
-      <h2>Compare</h2>
-      <div class="table-scroll">
-        <table class="compare" id="compare">
-          <thead><tr><th scope="col">Team</th><th scope="col">Spent</th><th scope="col">Left</th><th scope="col">Priciest</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="data-line small" id="final-data"></p>
+
+    <section id="how" class="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="section-title">How to play</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-no" aria-hidden="true">1</span>
+          <h3>Pick a game</h3>
+          <p>Football Chain tests what you know. The £100m Auction tests how you spend.</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">2</span>
+          <h3>Share the code</h3>
+          <p>Create a room and send the link or the 5-letter code to your mates. Nobody needs an account.</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">3</span>
+          <h3>Kick off</h3>
+          <p>Play on any phone or computer. No mates online? Try the daily challenge or play against the AI.</p>
+        </li>
+      </ol>
     </section>
   </main>
 
-  <!-- Messages -->
-  <div id="view-message" class="view message" hidden>
-    <div class="card center">
-      <h2 id="message-title"></h2>
-      <p id="message-body"></p>
-      <p><a class="btn" href="/">Back to start</a></p>
-    </div>
-  </div>
-
-  <div id="conn" class="conn" hidden role="status">Reconnecting…</div>
-  <div id="toast" class="toast" role="status" aria-live="assertive"></div>
-
-  <script src="/socket.io/socket.io.min.js"></script>
-  <script type="module" src="/app.js"></script>
+  <footer data-site-footer></footer>
+  <script src="/site/config.js"></script>
+  <script src="/site/site.js"></script>
+  <script src="/home.js"></script>
 </body>
 </html>

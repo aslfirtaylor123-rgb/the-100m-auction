@@ -3,14 +3,13 @@ WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
-COPY src ./src
+COPY server.js ./
 COPY public ./public
-COPY data/positions-seed.csv data/sample-players.csv ./data/
-COPY data/modes ./data/modes
-# The SQLite file lives on a mounted volume at /data (a Railway volume, or the
-# docker-compose named volume). No VOLUME line: Railway rejects it.
-ENV DATABASE_PATH=/data/auction.db
+COPY games ./games
+RUN rm -rf games/auction/test games/football-chain/test games/football-chain/tools/.wd-cache
 ENV TRUST_PROXY=1
+# Save games, scores and rooms on Railway's storage volume. Mount the volume at /data.
+ENV DATA_DIR=/data/football-chain
+ENV DATABASE_PATH=/data/auction.db
 EXPOSE 3000
-# Runs as root because hosted volumes (e.g. Railway) are mounted root-owned.
-CMD ["node", "src/server.js"]
+CMD ["node", "server.js"]

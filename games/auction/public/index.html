@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en-GB" data-site="auction">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Football Game Hub">
+  <meta property="og:title" content="The £100m Auction · Football Game Hub">
+  <meta property="og:description" content="Bid against your mates for Premier League players and all-time legends, build your XI and win the league.">
+  <meta property="og:url" content="__ORIGIN__/auction/">
+  <meta property="og:image" content="__ORIGIN__/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1736">
+  <title>The £100m Auction</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
+  <meta name="description" content="Build a Premier League team with £100m, one real player at a time. Play with your mates or against the AI.">
+  <script src="/site/theme.js"></script>
+  <script src="/site/i18n.js"></script>
+  <link rel="stylesheet" href="/site/site.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" hidden>DEMO MODE: fictional players and clubs. This is not the current top 300.</div>
+
+  <!-- HOME -->
+  <main id="view-home" class="view home" hidden>
+    <header class="home-head">
+      <a class="all-games" href="/"><img src="favicon.svg" alt="" width="22" height="22">All games</a>
+      <img class="crest" src="crest.svg" alt="" width="132" height="132">
+      <h1 translate="no">The <span class="accent">£100m</span> Auction</h1>
+      <p class="lede">Pick your formation and build a Premier League XI (or a quick 7-a-side) with £100m, from this season's players or all-time legends. One real player at a time. You never know who's next.</p>
+      <p id="home-data" class="data-line"></p>
+    </header>
+
+    <div class="home-cards">
+      <section class="card" aria-labelledby="create-title">
+        <div class="card-head"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg></span><div><p class="eyebrow">With your mates</p><h2 id="create-title">Host a room</h2></div></div>
+        <form id="form-create" class="stack" autocomplete="off">
+          <label>Your name<input name="name" maxlength="20" required placeholder="e.g. Ben"></label>
+          <label>Team name<input name="team" maxlength="28" required placeholder="e.g. Ben's Bandits"></label>
+          <label>Players
+            <select name="pool">
+              <option value="current">This season</option>
+              <option value="legends">All-time legends</option>
+            </select>
+          </label>
+          <label id="passcode-wrap" hidden>Host passcode<input name="passcode" type="password" autocomplete="off"></label>
+          <div id="demo-wrap" class="demo-offer" hidden>
+            <p><strong>Live player data isn't available right now</strong> and there's no saved copy yet.</p>
+            <label class="check"><input type="checkbox" name="demo"> Use demo mode (fictional players, clearly labelled)</label>
+          </div>
+          <button class="btn btn-primary" type="submit">Create room</button>
+          <p class="form-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="solo-title">
+        <div class="card-head"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V3"/><circle cx="12" cy="3" r="0.5"/><circle cx="9" cy="13" r="1.3"/><circle cx="15" cy="13" r="1.3"/><path d="M2 12v3M22 12v3"/></svg></span><div><p class="eyebrow">On your own</p><h2 id="solo-title">Play vs AI</h2></div></div>
+        <form id="form-solo" class="stack" autocomplete="off">
+          <label>Your name<input name="name" maxlength="20" required placeholder="e.g. Ben"></label>
+          <label>Team name<input name="team" maxlength="28" required placeholder="e.g. Ben's Bandits"></label>
+          <label>AI opponents
+            <select name="opponents">
+              <option value="1">1 AI manager</option>
+              <option value="2">2 AI managers</option>
+              <option value="3" selected>3 AI managers</option>
+              <option value="4">4 AI managers</option>
+              <option value="5">5 AI managers</option>
+              <option value="6">6 AI managers</option>
+              <option value="7">7 AI managers</option>
+              <option value="8">8 AI managers</option>
+              <option value="9">9 AI managers</option>
+            </select>
+          </label>
+          <label>Players
+            <select name="pool">
+              <option value="current">This season</option>
+              <option value="legends">All-time legends</option>
+            </select>
+          </label>
+          <label>Mode
+            <select name="mode">
+              <option value="eleven">11-a-side</option>
+              <option value="seven">7-a-side (fast)</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" type="submit">Play</button>
+          <p class="form-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="join-title">
+        <div class="card-head"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><div><p class="eyebrow">Got a code?</p><h2 id="join-title">Join a room</h2></div></div>
+        <form id="form-join" class="stack" autocomplete="off">
+          <label>Room code<input name="code" maxlength="8" required placeholder="ABCDE" autocapitalize="characters" spellcheck="false" class="code-input"></label>
+          <label>Your name<input name="name" maxlength="20" required></label>
+          <label>Team name<input name="team" maxlength="28" required></label>
+          <button class="btn btn-primary" type="submit">Join room</button>
+          <p class="form-error" role="alert"></p>
+        </form>
+        <p id="rejoin-last" class="muted small" hidden></p>
+      </section>
+    </div>
+    <p class="center home-settings"><button class="btn btn-small theme-btn" type="button" data-theme-open><span class="sw" aria-hidden="true"></span>Club colours</button> <button class="btn btn-small" type="button" data-site-settings="language">Language</button></p>
+    <div class="social-row">
+      <a class="discord-card" data-discord href="#" target="_blank" rel="noopener" hidden>
+      <span class="discord-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
+      <span class="discord-text"><b>Join our Discord</b><span>Weekly auction nights, leaderboards and new games first</span></span>
+      <span class="discord-go">Join</span>
+    </a>
+      <a class="discord-card tiktok-card" data-tiktok href="https://www.tiktok.com/@footballgamehub" target="_blank" rel="noopener">
+        <span class="discord-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span>
+        <span class="discord-text"><b>Follow on TikTok</b><span>Quizzes, clips and challenges from @footballgamehub</span></span>
+        <span class="discord-go">Follow</span>
+      </a>
+    </div>
+    <p class="home-foot muted small">No accounts needed. Your seat is saved in this browser. <a href="admin">Data admin</a></p>
+    <footer data-site-footer></footer>
+  </main>
+
+  <!-- LOBBY -->
+  <main id="view-lobby" class="view lobby" hidden>
+    <header class="lobby-head">
+      <a class="lobby-brand" translate="no" href="./" aria-label="The £100m Auction home"><img src="crest.svg" alt="" width="44" height="44"><span>The £100m Auction</span></a>
+      <div><div class="scoreboard">
+        <p class="eyebrow">Room code</p>
+        <div class="room-code" id="lobby-code">-----</div>
+      </div></div>
+      <div class="invite">
+        <input id="invite-link" readonly aria-label="Invite link">
+        <button class="btn" id="btn-copy-invite" type="button">Copy link</button>
+        <button class="btn" id="btn-share-invite" type="button" hidden>Share</button>
+      </div>
+      <p class="lobby-links"><button class="btn btn-small theme-btn" type="button" data-theme-open><span class="sw" aria-hidden="true"></span>Club colours</button>
+      <a class="btn btn-small btn-discord" data-discord href="#" target="_blank" rel="noopener" hidden>Need players? Find a game in our Discord</a></p>
+    </header>
+    <section class="card">
+      <div class="row-between">
+        <h2>Managers <span id="lobby-count" class="muted"></span></h2>
+        <button class="btn" id="btn-ready" type="button" aria-pressed="false">I'm ready</button>
+      </div>
+      <ul id="lobby-managers" class="manager-list"></ul>
+      <p id="ai-wrap" hidden><button class="btn btn-small" id="btn-add-ai" type="button">+ Add AI manager</button></p>
+      <div id="host-controls" class="stack" hidden>
+        <button class="btn btn-primary btn-big" id="btn-start" type="button">Start the auction</button>
+        <p id="start-note" class="muted small"></p>
+      </div>
+      <p id="guest-note" class="muted small" hidden>Waiting for the host to start. Once it starts, the room locks to new managers.</p>
+      <p class="form-error" id="lobby-error" role="alert"></p>
+    </section>
+    <section class="card">
+      <h2>Room rules</h2>
+      <div class="rules">
+        <label class="formation-pick">Players
+          <select id="rule-pool">
+            <option value="current">This season</option>
+            <option value="legends">All-time legends</option>
+          </select>
+        </label>
+        <label class="formation-pick">Mode
+          <select id="rule-mode">
+            <option value="eleven">11-a-side</option>
+            <option value="seven">7-a-side (fast)</option>
+          </select>
+        </label>
+        <label class="formation-pick">Price cap
+          <select id="rule-cap">
+            <option value="0">No cap</option>
+            <option value="20">£20m per player</option>
+            <option value="30">£30m per player</option>
+            <option value="40">£40m per player</option>
+            <option value="50">£50m per player</option>
+          </select>
+        </label>
+        <label class="formation-pick">Starting prices
+          <select id="rule-start">
+            <option value="rank">Top players open higher</option>
+            <option value="flat">Everyone opens at £1m</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted small" id="rules-note"></p>
+    </section>
+    <section class="card">
+      <h2>Your formation</h2>
+      <div class="seg formation-seg" id="lobby-formation" role="group" aria-label="Formation"></div>
+      <div class="pitch-wrap pitch-wrap-mini"><div class="pitch" id="lobby-formation-pitch" aria-hidden="true"></div></div>
+      <p class="muted small">Everyone picks their own. You can change it during the auction too, as long as your signings still fit.</p>
+    </section>
+    <section class="card small">
+      <h2>Player data</h2>
+      <p id="lobby-data" class="data-line"></p>
+      <p id="lobby-poolcheck" class="small"></p>
+    </section>
+    <p class="center"><button class="btn btn-ghost small" id="btn-leave" type="button">Leave room</button></p>
+  </main>
+
+  <!-- GAME -->
+  <main id="view-game" class="view game" data-tab="auction" hidden>
+    <header class="topbar">
+      <div class="tb-left">
+        <span class="tb-brand" translate="no"><img src="crest.svg" alt="The £100m Auction" width="34" height="34"><span aria-hidden="true">£100m Auction</span></span>
+        <span class="chip" id="tb-code" title="Room code"></span>
+        <span class="muted small" id="tb-lot"></span>
+        <span class="badge badge-amber" id="tb-paused" hidden>Paused</span>
+      </div>
+      <div class="tb-right">
+        <button class="btn btn-small theme-btn" type="button" data-theme-open aria-label="Club colours" title="Club colours"><span class="sw" aria-hidden="true"></span></button>
+        <button class="btn btn-small" id="btn-pool-desktop" type="button">Player pool</button>
+        <button class="btn btn-small" id="btn-pause" type="button" hidden>Pause</button>
+        <span class="balance" id="tb-balance" title="Your money left"></span>
+      </div>
+    </header>
+
+    <div class="game-main">
+      <!-- Auction -->
+      <section class="panel panel-auction" id="panel-auction" aria-label="Auction">
+        <div class="lot" id="lot">
+          <div class="lot-stripe" id="lot-stripe"></div>
+          <div class="lot-body">
+            <div class="avatar" id="lot-avatar"><span id="lot-initials"></span><img id="lot-photo" alt="" hidden></div>
+            <div class="lot-info">
+              <p class="lot-meta"><span class="lot-tag">On the block</span> · <span id="lot-club"></span></p>
+              <h2 class="lot-name" id="lot-name">Waiting…</h2>
+              <div class="pos-chips" id="lot-positions"></div>
+              <p class="lot-stats muted" id="lot-stats"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bidstate" aria-live="polite">
+          <div class="price-wrap">
+            <div class="price-label muted" id="price-label">Opening price</div>
+            <div class="price" id="price">£1m</div>
+          </div>
+          <div class="leader-wrap">
+            <div class="price-label muted">Leading</div>
+            <div class="leader" id="leader">No bids yet</div>
+            <div class="leader-team muted" id="leader-team"></div>
+          </div>
+          <div class="result" id="result" hidden></div>
+        </div>
+
+        <div class="clock" id="clock" role="timer" aria-label="Time left">
+          <div class="clock-bar"><div class="clock-fill" id="clock-fill"></div></div>
+          <div class="clock-secs" id="clock-secs">15</div>
+        </div>
+
+        <div class="controls" id="controls">
+          <p class="reason" id="reason" aria-live="polite"></p>
+          <p class="maxbid">Your max bid <strong id="maxbid">£0m</strong><span class="muted" id="slots-left"></span></p>
+          <div class="btn-row">
+            <button class="btn btn-pass" id="btn-pass" type="button" aria-keyshortcuts="P">Pass</button>
+            <button class="btn btn-bid" id="btn-bid" type="button" aria-keyshortcuts="B">Bid £1m</button>
+          </div>
+          <form class="jump" id="form-jump" autocomplete="off">
+            <label for="jump-amount" class="muted small">Jump bid</label>
+            <span class="jump-input"><span aria-hidden="true">£</span><input id="jump-amount" type="number" inputmode="numeric" min="1" step="1" aria-label="Custom bid in millions"><span aria-hidden="true">m</span></span>
+            <button class="btn btn-small" type="submit">Bid</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- My XI -->
+      <section class="panel panel-xi" id="panel-xi" aria-label="My XI">
+        <div class="row-between panel-head">
+          <h2 id="xi-title">My XI</h2>
+          <span class="muted small" id="xi-summary"></span>
+        </div>
+        <label class="formation-pick">Formation
+          <select id="xi-formation" aria-label="Formation"></select>
+        </label>
+        <div class="pitch-wrap"><div class="pitch" id="my-pitch"></div></div>
+        <p class="muted small" id="xi-hint">Tap a signing, then tap another slot they can play to move or swap them.</p>
+      </section>
+
+      <!-- Activity -->
+      <section class="panel panel-activity" id="panel-activity" aria-label="Activity">
+        <h2 class="panel-head">Managers</h2>
+        <table class="standings" id="standings">
+          <thead><tr><th scope="col">Manager</th><th scope="col">XI</th><th scope="col">Left</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <h2 class="panel-head">Activity</h2>
+        <ol class="feed" id="feed"></ol>
+        <p class="data-line small" id="game-data"></p>
+      </section>
+
+      <!-- Pool -->
+      <section class="panel panel-pool" id="panel-pool" aria-label="Player pool">
+        <div class="row-between panel-head">
+          <h2>Player pool</h2>
+          <button class="btn btn-small btn-ghost" id="btn-close-pool" type="button" aria-label="Close player pool">Close</button>
+        </div>
+        <p class="muted small" id="pool-label"></p>
+        <div class="pool-filters">
+          <input id="pool-search" type="search" placeholder="Search players or clubs" aria-label="Search players">
+          <div class="seg" id="pool-pos" role="group" aria-label="Position filter"></div>
+          <div class="seg" id="pool-status" role="group" aria-label="Status filter"></div>
+        </div>
+        <ol class="pool-list" id="pool-list"></ol>
+      </section>
+    </div>
+
+    <nav class="tabbar" aria-label="Sections">
+      <button type="button" data-tab="auction" aria-keyshortcuts="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg><span>Auction</span></button>
+      <button type="button" data-tab="xi" aria-keyshortcuts="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3"/><path d="M8 2v3h8V2M8 22v-3h8v3"/></svg><span>My XI</span></button>
+      <button type="button" data-tab="pool" aria-keyshortcuts="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Pool</span></button>
+      <button type="button" data-tab="activity" aria-keyshortcuts="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Activity</span></button>
+    </nav>
+  </main>
+
+  <!-- FINAL -->
+  <main id="view-final" class="view final" hidden>
+    <header class="final-head">
+      <img src="crest.svg" alt="" width="64" height="64">
+      <div class="scoreboard">
+        <p class="eyebrow">Full time</p>
+        <h1>Final teams</h1>
+      </div>
+      <p id="final-record" class="record"></p>
+      <div class="final-actions">
+        <button class="btn btn-small theme-btn" type="button" data-theme-open><span class="sw" aria-hidden="true"></span>Club colours</button>
+        <a class="btn btn-small btn-discord" data-discord href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>Post your team in our Discord</a>
+        <a class="btn btn-small btn-support" data-support href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.5 2.9 5 6.3 5c2 0 3.2 1.1 3.9 2.2l1.8 2 1.8-2C14.5 6.1 15.7 5 17.7 5c3.4 0 5 3.5 3.5 6.4C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Enjoyed it? Help keep the games free</a>
+      </div>
+    </header>
+    <section class="card">
+      <div class="team-switch">
+        <button class="btn btn-small" id="btn-prev-team" type="button" aria-label="Previous team">‹</button>
+        <div class="team-chips" id="team-chips" role="tablist" aria-label="Teams"></div>
+        <button class="btn btn-small" id="btn-next-team" type="button" aria-label="Next team">›</button>
+      </div>
+      <div class="final-team-head">
+        <div><h2 id="final-team-name"></h2><p class="muted" id="final-team-sub"></p></div>
+        <button class="btn btn-primary" id="btn-download" type="button">Download image</button>
+      </div>
+      <div class="pitch-wrap"><div class="pitch" id="final-pitch"></div></div>
+    </section>
+    <section class="card league-card" id="league-card" aria-labelledby="league-title">
+      <div class="row-between">
+        <h2 id="league-title">Mini league</h2>
+        <div class="league-actions">
+          <button class="btn btn-primary btn-small" id="btn-league-start" type="button" hidden>Kick off the league</button>
+          <button class="btn btn-small" id="btn-league-skip" type="button" hidden>Skip to the final table</button>
+        </div>
+      </div>
+      <p class="small" id="league-status" aria-live="polite"></p>
+      <div class="league-progress" id="league-progress" hidden><div id="league-progress-fill"></div></div>
+      <div class="md-chips" id="league-mds" role="tablist" aria-label="Matchdays"></div>
+      <ul class="fixtures" id="league-results"></ul>
+      <div class="table-scroll" id="league-table-wrap" hidden>
+        <table class="compare league-table" id="league-table">
+          <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">P</th><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col">GD</th><th scope="col">Pts</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="league-scorers"></div>
+    </section>
+    <section class="card" id="vote-card" aria-labelledby="vote-title">
+      <div class="row-between">
+        <h2 id="vote-title">Vote for the best XI</h2>
+        <button class="btn btn-small" id="btn-reveal" type="button" hidden>Reveal results now</button>
+      </div>
+      <p class="small" id="vote-status" aria-live="polite"></p>
+      <div class="vote-options" id="vote-options" role="group" aria-label="Teams you can vote for"></div>
+      <ol class="vote-results" id="vote-results" hidden></ol>
+    </section>
+    <section class="card">
+      <h2>Compare</h2>
+      <div class="table-scroll">
+        <table class="compare" id="compare">
+          <thead><tr><th scope="col">Team</th><th scope="col">Spent</th><th scope="col">Left</th><th scope="col">Rating</th><th scope="col">Priciest</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="data-line small" id="final-data"></p>
+    </section>
+  </main>
+
+  <!-- Messages -->
+  <div id="view-message" class="view message" hidden>
+    <div class="card center">
+      <img src="crest.svg" alt="" width="84" height="84">
+      <h2 id="message-title"></h2>
+      <p id="message-body"></p>
+      <p><a class="btn" href="./">Back to start</a></p>
+    </div>
+  </div>
+
+  <div id="conn" class="conn" hidden role="status">Reconnecting…</div>
+  <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+
+  <script src="/site/config.js"></script>
+  <script src="/site/site.js"></script>
+  <script src="socket.io/socket.io.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,9 +1,6 @@
 node_modules
 .env
-data/*.db
-data/*.db-*
-tools
-test
-.claude
+data
+*.log
 .git
-*.md
+games/football-chain/tools/.wd-cache

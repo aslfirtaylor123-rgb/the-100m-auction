@@ -1,0 +1,112 @@
+449¦El siguiente jugador dice un futbolista que jugó allí.¦Le joueur suivant nomme un footballeur qui y a joué.¦Der nächste nennt einen Fußballer, der dort gespielt hat.¦Il giocatore successivo nomina un calciatore che ci ha giocato.¦O próximo jogador diz um jogador que atuou lá.
+450¦El siguiente dice un club¦Le suivant nomme un club¦Der nächste nennt einen¦Il successivo nomina un club¦O próximo diz um clube
+451¦distinto¦différent¦anderen¦diverso¦diferente
+452¦en el que jugó ese futbolista.¦où ce footballeur a joué.¦Verein, für den dieser Fußballer spielte.¦in cui ha giocato quel calciatore.¦em que esse jogador atuou.
+453¦Club, jugador, club, jugador… Sin repetir. Gana al reloj.¦Club, joueur, club, joueur… Pas de répétition. Bats le chrono.¦Verein, Spieler, Verein, Spieler… Keine Wiederholungen. Schlag die Uhr.¦Club, giocatore, club, giocatore… Niente ripetizioni. Batti il tempo.¦Clube, jogador, clube, jogador… Sem repetir. Vença o relógio.
+454¦Cada respuesta se comprueba en el servidor con datos de trayectoria verificados (una base de datos propia más los registros de Wikidata de cada etapa profesional). Se perdonan erratas y apodos; los enlaces inventados, no.¦Chaque réponse est vérifiée sur le serveur avec des données de carrière vérifiées (une base maison plus les fiches Wikidata de chaque passage pro). Fautes de frappe et surnoms sont tolérés, les liens inventés non.¦Jede Antwort wird auf dem Server mit geprüften Karrieredaten abgeglichen (eine eigene Datenbank plus Wikidatas Einträge zu jeder Profistation). Tippfehler und Spitznamen gehen durch, erfundene Verbindungen nicht.¦Ogni risposta viene controllata sul server con dati di carriera verificati (un database curato più i dati Wikidata su ogni esperienza da professionista). Refusi e soprannomi sono perdonati, i collegamenti inventati no.¦Cada resposta é conferida no servidor com dados de carreira verificados (um banco próprio mais os registros do Wikidata de cada passagem profissional). Erros de digitação e apelidos passam; ligações inventadas, não.
+455¦Copiar enlace de invitación¦Copier le lien d'invitation¦Einladungslink kopieren¦Copia link d'invito¦Copiar link de convite
+456¦Salir¦Quitter¦Verlassen¦Esci¦Sair
+457¦Jugadores¦Joueurs¦Spieler¦Giocatori¦Jogadores
+458¦¿Necesitas más jugadores? Encuéntralos en nuestro Discord¦Besoin de joueurs ? Trouve-les sur notre Discord¦Mehr Spieler nötig? Finde sie auf unserem Discord¦Servono altri giocatori? Trovali sul nostro Discord¦Precisa de mais jogadores? Encontre no nosso Discord
+459¦Únete desde el móvil¦Rejoins depuis ton téléphone¦Mit dem Handy beitreten¦Entra dal telefono¦Entre pelo celular
+460¦Copiar enlace¦Copier le lien¦Link kopieren¦Copia link¦Copiar link
+461¦Ajustes del partido¦Réglages du match¦Spieleinstellungen¦Impostazioni partita¦Configurações da partida
+462¦Modo¦Mode¦Modus¦Modalità¦Modo
+463¦Dificultad¦Difficulté¦Schwierigkeit¦Difficoltà¦Dificuldade
+464¦Fácil¦Facile¦Leicht¦Facile¦Fácil
+465¦Normal¦Normal¦Normal¦Normale¦Normal
+466¦Difícil¦Difficile¦Schwer¦Difficile¦Difícil
+467¦Masculino¦Hommes¦Männer¦Maschile¦Masculino
+468¦Femenino¦Femmes¦Frauen¦Femminile¦Feminino
+469¦Ambos¦Les deux¦Beide¦Entrambi¦Ambos
+470¦Faltas de ortografía¦Fautes d'orthographe¦Rechtschreibfehler¦Errori di ortografia¦Erros de digitação
+471¦Preguntar «¿Quisiste decir…?»¦Demander « Tu voulais dire… ? »¦Fragen „Meintest du …?“¦Chiedi «Intendevi…?»¦Perguntar “Você quis dizer…?”
+472¦Aceptar automáticamente¦Accepter automatiquement¦Automatisch annehmen¦Accetta automaticamente¦Aceitar automaticamente
+473¦Máx. de jugadores¦Joueurs max.¦Max. Spieler¦Max giocatori¦Máx. de jogadores
+474¦¡A jugar!¦Coup d'envoi¦Anstoß¦Calcio d'inizio¦Bola rolando
+475¦Invitar¦Inviter¦Einladen¦Invita¦Convidar
+476¦Saque inicial¦Coup d'envoi¦Anstoß¦Calcio d'inizio¦Pontapé inicial
+477¦CLUB¦CLUB¦VEREIN¦CLUB¦CLUBE
+478¦Enviar¦Valider¦Senden¦Invia¦Enviar
+479¦Pasar turno¦Passer mon tour¦Zug aufgeben¦Salta il turno¦Passar a vez
+480¦Comprobando los registros…¦Vérification des données…¦Einträge werden geprüft…¦Controllo dei dati…¦Verificando os registros…
+481¦¿Quisiste decir¦Tu voulais dire¦Meintest du¦Intendevi¦Você quis dizer
+482¦Sí¦Oui¦Ja¦Sì¦Sim
+483¦No, reescribir¦Non, retaper¦Nein, neu eingeben¦No, riscrivi¦Não, digitar de novo
+484¦La cadena¦La chaîne¦Die Kette¦La catena¦A corrente
+485¦Clasificación final¦Classement final¦Abschlusstabelle¦Classifica finale¦Classificação final
+486¦Publica tu puntuación en nuestro Discord¦Poste ton score sur notre Discord¦Teile dein Ergebnis auf unserem Discord¦Pubblica il tuo punteggio sul nostro Discord¦Poste sua pontuação no nosso Discord
+487¦Volver al inicio¦Retour à l'accueil¦Zur Startseite¦Torna alla home¦Voltar ao início
+488¦Tu ficha de jugador¦Ta carte de joueur¦Deine Spielerkarte¦La tua scheda giocatore¦Sua ficha de jogador
+489¦Nombre¦Nom¦Name¦Nome¦Nome
+490¦Dorsal¦Numéro de maillot¦Trikotnummer¦Numero di maglia¦Número da camisa
+491¦Color de la equipación¦Couleur du maillot¦Trikotfarbe¦Colore della maglia¦Cor do uniforme
+492¦Guardar¦Enregistrer¦Speichern¦Salva¦Salvar
+493¦Inicio de Football Game Hub¦Accueil Football Game Hub¦Football Game Hub Startseite¦Home di Football Game Hub¦Início do Football Game Hub
+494¦Principal¦Principal¦Hauptmenü¦Principale¦Principal
+495¦Football Game Hub · Juegos de fútbol gratis con tus amigos¦Football Game Hub · Jeux de foot gratuits avec tes potes¦Football Game Hub · Kostenlose Fußballspiele mit deinen Freunden¦Football Game Hub · Giochi di calcio gratis con i tuoi amici¦Football Game Hub · Jogos de futebol grátis com seus amigos
+496¦Ir a los juegos¦Aller aux jeux¦Zu den Spielen springen¦Vai ai giochi¦Ir para os jogos
+497¦Juegos¦Jeux¦Spiele¦Giochi¦Jogos
+498¦Cómo se juega¦Comment jouer¦So wird gespielt¦Come si gioca¦Como jogar
+499¦Comunidad¦Communauté¦Community¦Community¦Comunidade
+500¦Game Hub¦Game Hub¦Game Hub¦Game Hub¦Game Hub
+501¦Juegos de fútbol gratis para ti y tus amigos. Sin registro. Elige un juego y comparte el código.¦Des jeux de foot gratuits pour toi et tes potes. Sans inscription. Choisis un jeu, partage le code.¦Kostenlose Fußballspiele für dich und deine Freunde. Ohne Anmeldung. Spiel wählen, Code teilen.¦Giochi di calcio gratis per te e i tuoi amici. Senza registrazione. Scegli un gioco e condividi il codice.¦Jogos de futebol grátis para você e seus amigos. Sem cadastro. Escolha um jogo e compartilhe o código.
+502¦Elige un juego¦Choisis un jeu¦Wähle ein Spiel¦Scegli un gioco¦Escolha um jogo
+503¦Club, jugador, club. Di un enlace antes de que se acabe el tiempo y mantén viva la cadena.¦Club, joueur, club. Trouve un lien avant la fin du chrono et garde la chaîne en vie.¦Verein, Spieler, Verein. Nenne eine Verbindung, bevor die Zeit abläuft, und halte die Kette am Leben.¦Club, giocatore, club. Trova un collegamento prima che scada il tempo e tieni viva la catena.¦Clube, jogador, clube. Diga uma ligação antes que o tempo acabe e mantenha a corrente viva.
+504¦2–8 jugadores¦2–8 joueurs¦2–8 Spieler¦2–8 giocatori¦2–8 jogadores
+505¦Partidas en solitario¦Parties solo¦Solo-Runden¦Partite in solitaria¦Partidas solo
+506¦Jugar a Football Chain¦Jouer à Football Chain¦Football Chain spielen¦Gioca a Football Chain¦Jogar Football Chain
+507¦Presupuesto¦Budget¦Budget¦Budget¦Orçamento
+508¦Puja contra tus amigos por jugadores de la Premier League, arma tu equipo y mira quién gana la liga.¦Enchéris contre tes potes pour des joueurs de Premier League, construis ton équipe et vois qui gagne la ligue.¦Biete gegen deine Freunde um Premier-League-Spieler, stell dein Team auf und schau, wer die Liga gewinnt.¦Fai offerte contro i tuoi amici per giocatori della Premier League, costruisci la squadra e scopri chi vince il campionato.¦Dispute com seus amigos jogadores da Premier League, monte seu time e veja quem vence a liga.
+509¦2–10 mánagers¦2–10 managers¦2–10 Manager¦2–10 allenatori¦2–10 treinadores
+510¦Esta temporada o leyendas de siempre¦Cette saison ou légendes de tous les temps¦Diese Saison oder Legenden aller Zeiten¦Questa stagione o leggende di sempre¦Esta temporada ou lendas de todos os tempos
+511¦Juega contra la IA¦Joue contre l'IA¦Gegen die KI spielen¦Gioca contro l'IA¦Jogue contra a IA
+512¦Jugar a la subasta¦Jouer à l'enchère¦Auktion spielen¦Gioca all'asta¦Jogar o leilão
+513¦Únete a la comunidad¦Rejoins la communauté¦Werde Teil der Community¦Entra nella community¦Entre para a comunidade
+514¦Encuentra gente para jugar, publica tus puntuaciones y prueba los juegos nuevos antes que nadie.¦Trouve des joueurs, poste tes scores et teste les nouveaux jeux en avant-première.¦Finde Mitspieler, teile deine Ergebnisse und teste neue Spiele zuerst.¦Trova persone con cui giocare, pubblica i tuoi punteggi e prova i nuovi giochi in anteprima.¦Encontre gente para jogar, poste suas pontuações e teste os jogos novos em primeira mão.
+515¦Quizzes, clips y retos.¦Quiz, clips et défis.¦Quizze, Clips und Challenges.¦Quiz, clip e sfide.¦Quizzes, clipes e desafios.
+516¦Elige un juego¦Choisis un jeu¦Wähle ein Spiel¦Scegli un gioco¦Escolha um jogo
+517¦Football Chain pone a prueba lo que sabes. The £100m Auction, cómo gastas.¦Football Chain teste ce que tu sais. The £100m Auction teste comment tu dépenses.¦Football Chain testet, was du weißt. The £100m Auction testet, wie du ausgibst.¦Football Chain mette alla prova ciò che sai. The £100m Auction come spendi.¦Football Chain testa o que você sabe. The £100m Auction testa como você gasta.
+518¦Comparte el código¦Partage le code¦Teile den Code¦Condividi il codice¦Compartilhe o código
+519¦Crea una sala y envía el enlace o el código de 5 letras a tus amigos. Nadie necesita cuenta.¦Crée une salle et envoie le lien ou le code à 5 lettres à tes potes. Aucun compte nécessaire.¦Erstelle einen Raum und schick den Link oder den 5-stelligen Code an deine Freunde. Niemand braucht ein Konto.¦Crea una stanza e manda il link o il codice di 5 lettere ai tuoi amici. Nessuno ha bisogno di un account.¦Crie uma sala e mande o link ou o código de 5 letras para seus amigos. Ninguém precisa de conta.
+520¦Juega en cualquier móvil u ordenador. ¿Ningún amigo conectado? Prueba el reto diario o juega contra la IA.¦Joue sur n'importe quel téléphone ou ordinateur. Personne en ligne ? Essaie le défi du jour ou joue contre l'IA.¦Spiel auf jedem Handy oder Computer. Keine Freunde online? Probier die Tageschallenge oder spiel gegen die KI.¦Gioca su qualsiasi telefono o computer. Nessun amico online? Prova la sfida del giorno o gioca contro l'IA.¦Jogue em qualquer celular ou computador. Nenhum amigo online? Tente o desafio diário ou jogue contra a IA.
+521¦Privacidad · Football Game Hub¦Confidentialité · Football Game Hub¦Datenschutz · Football Game Hub¦Privacy · Football Game Hub¦Privacidade · Football Game Hub
+522¦Privacidad¦Confidentialité¦Datenschutz¦Privacy¦Privacidade
+523¦Última actualización: diciembre de 2026¦Dernière mise à jour : décembre 2026¦Zuletzt aktualisiert: Dezember 2026¦Ultimo aggiornamento: dicembre 2026¦Última atualização: dezembro de 2026
+524¦En resumen¦En bref¦Kurz gesagt¦In breve¦Resumindo
+525¦No hay cuentas, ni anuncios, ni rastreo. Solo guardamos lo que los juegos necesitan para funcionar.¦Pas de comptes, pas de pubs, pas de pistage. Nous ne gardons que ce dont les jeux ont besoin.¦Keine Konten, keine Werbung, kein Tracking. Wir speichern nur, was die Spiele brauchen.¦Niente account, pubblicità o tracciamento. Conserviamo solo ciò che serve ai giochi per funzionare.¦Sem contas, anúncios ou rastreamento. Só guardamos o que os jogos precisam para funcionar.
+526¦Qué guardamos¦Ce que nous gardons¦Was wir speichern¦Cosa conserviamo¦O que guardamos
+527¦El nombre, el nombre del equipo y la equipación que escribes, para que los demás jugadores de tu sala los vean.¦Le nom, le nom d'équipe et le maillot que tu saisis, pour que les autres joueurs de ta salle les voient.¦Den Namen, Teamnamen und das Trikot, die du eingibst, damit die anderen in deinem Raum sie sehen.¦Il nome, il nome della squadra e la maglia che inserisci, così gli altri giocatori della stanza li vedono.¦O nome, o nome do time e o uniforme que você digita, para que os outros jogadores da sala vejam.
+528¦Puntuaciones, resultados del reto diario e historial de partidos para las clasificaciones.¦Scores, résultats du défi du jour et historique des matchs pour les classements.¦Punktzahlen, Tageschallenge-Ergebnisse und Spielverlauf für die Bestenlisten.¦Punteggi, risultati della sfida del giorno e storico partite per le classifiche.¦Pontuações, resultados do desafio diário e histórico de partidas para os rankings.
+529¦Salas y pujas mientras dura una partida, para que puedas volver si se corta la conexión.¦Salles et enchères pendant une partie, pour que tu puisses revenir si la connexion coupe.¦Räume und Gebote während eines Spiels, damit du bei Verbindungsabbruch zurückkommst.¦Stanze e offerte durante una partita, così puoi rientrare se cade la connessione.¦Salas e lances enquanto um jogo acontece, para você voltar se a conexão cair.
+530¦Las puntuaciones y salas guardadas pueden borrarse cada vez que el servidor se reinicia o se actualiza.¦Les scores et salles enregistrés peuvent être effacés à chaque redémarrage ou mise à jour du serveur.¦Gespeicherte Ergebnisse und Räume können bei jedem Neustart oder Update des Servers gelöscht werden.¦Punteggi e stanze salvati possono essere cancellati a ogni riavvio o aggiornamento del server.¦Pontuações e salas salvas podem ser apagadas sempre que o servidor reinicia ou é atualizado.
+531¦Lo que se queda en tu dispositivo¦Ce qui reste sur ton appareil¦Was auf deinem Gerät bleibt¦Cosa resta sul tuo dispositivo¦O que fica no seu aparelho
+532¦Tu navegador recuerda tu nombre, tu puesto en una sala, tus colores de club y tu idioma, para que no tengas que configurarlos otra vez. Si borras los datos del navegador, desaparecen.¦Ton navigateur retient ton nom, ta place dans une salle, tes couleurs de club et ta langue, pour ne pas avoir à les régler à nouveau. Effacer les données du navigateur les supprime.¦Dein Browser merkt sich Namen, deinen Platz im Raum, Vereinsfarben und Sprache, damit du sie nicht neu einstellen musst. Löschst du die Browserdaten, sind sie weg.¦Il browser ricorda il tuo nome, il tuo posto in una stanza, i colori del club e la lingua, così non devi reimpostarli. Cancellando i dati del browser spariscono.¦Seu navegador lembra seu nome, sua vaga na sala, as cores do clube e o idioma, para você não precisar configurar de novo. Limpar os dados do navegador apaga tudo.
+533¦Lo que no hacemos¦Ce que nous ne faisons pas¦Was wir nicht tun¦Cosa non facciamo¦O que não fazemos
+534¦No pedimos tu correo, tu teléfono ni tu nombre real.¦Nous ne demandons ni ton e-mail, ni ton téléphone, ni ton vrai nom.¦Wir fragen nicht nach E-Mail, Telefonnummer oder echtem Namen.¦Non chiediamo email, numero di telefono né nome reale.¦Não pedimos seu e-mail, telefone ou nome real.
+535¦No vendemos ni compartimos nada de lo que escribes.¦Nous ne vendons ni ne partageons rien de ce que tu saisis.¦Wir verkaufen oder teilen nichts, was du eingibst.¦Non vendiamo né condividiamo nulla di ciò che inserisci.¦Não vendemos nem compartilhamos nada do que você digita.
+536¦No usamos cookies de publicidad ni de analítica.¦Nous n'utilisons pas de cookies publicitaires ou de mesure d'audience.¦Wir nutzen keine Werbe- oder Analyse-Cookies.¦Non usiamo cookie pubblicitari o di analisi.¦Não usamos cookies de publicidade ou análise.
+537¦Enlaces a otros sitios¦Liens vers d'autres sites¦Links zu anderen Seiten¦Link ad altri siti¦Links para outros sites
+538¦Los botones de Discord y TikTok te llevan a esos sitios, que tienen sus propias políticas de privacidad.¦Les boutons Discord et TikTok mènent à ces sites, qui ont leurs propres règles de confidentialité.¦Die Discord- und TikTok-Buttons führen zu diesen Seiten mit eigenen Datenschutzregeln.¦I pulsanti Discord e TikTok portano a quei siti, che hanno le loro informative sulla privacy.¦Os botões do Discord e do TikTok levam a esses sites, que têm suas próprias políticas de privacidade.
+539¦Datos de fútbol¦Données foot¦Fußballdaten¦Dati calcistici¦Dados de futebol
+540¦La información de jugadores y clubes viene de fuentes públicas como el juego Fantasy Premier League y Wikidata. Football Game Hub es un proyecto hecho por fans y no tiene relación con la Premier League, ningún club ni ningún jugador.¦Les infos joueurs et clubs viennent de sources publiques comme le jeu Fantasy Premier League et Wikidata. Football Game Hub est un projet de fans, sans lien avec la Premier League, un club ou un joueur.¦Spieler- und Vereinsinfos stammen aus öffentlichen Quellen wie Fantasy Premier League und Wikidata. Football Game Hub ist ein Fanprojekt ohne Verbindung zur Premier League, zu Vereinen oder Spielern.¦Le informazioni su giocatori e club arrivano da fonti pubbliche come il gioco Fantasy Premier League e Wikidata. Football Game Hub è un progetto di tifosi, non affiliato alla Premier League, a nessun club né giocatore.¦As informações de jogadores e clubes vêm de fontes públicas como o Fantasy Premier League e o Wikidata. Football Game Hub é um projeto de fãs, sem ligação com a Premier League, nenhum clube ou jogador.
+541¦Preguntas¦Questions¦Fragen¦Domande¦Perguntas
+542¦Escríbenos en nuestro servidor de Discord.¦Écris-nous sur notre serveur Discord.¦Schreib uns auf unserem Discord-Server.¦Scrivici sul nostro server Discord.¦Fale com a gente no nosso servidor do Discord.
+543¦Página no encontrada · Football Game Hub¦Page introuvable · Football Game Hub¦Seite nicht gefunden · Football Game Hub¦Pagina non trovata · Football Game Hub¦Página não encontrada · Football Game Hub
+544¦Fuera de juego¦Hors-jeu¦Abseits¦Fuorigioco¦Impedimento
+545¦Esa página no existe. Vuelve y elige un juego.¦Cette page n'existe pas. Reviens en arrière et choisis un jeu.¦Diese Seite gibt es nicht. Geh zurück und wähle ein Spiel.¦Questa pagina non esiste. Torna indietro e scegli un gioco.¦Essa página não existe. Volte e escolha um jogo.
+546¦Volver a los juegos¦Retour aux jeux¦Zurück zu den Spielen¦Torna ai giochi¦Voltar aos jogos
+547¦p. ej. Ben¦ex. Ben¦z. B. Ben¦es. Ben¦ex.: Ben
+548¦p. ej. Los Bandidos de Ben¦ex. Les Bandits de Ben¦z. B. Bens Banditen¦es. I Banditi di Ben¦ex.: Os Bandidos do Ben
+549¦Inicio de The £100m Auction¦Accueil The £100m Auction¦The £100m Auction Startseite¦Home di The £100m Auction¦Início do The £100m Auction
+550¦Enlace de invitación¦Lien d'invitation¦Einladungslink¦Link d'invito¦Link de convite
+551¦Formación¦Schéma¦Formation¦Modulo¦Formação
+552¦Colores del club¦Couleurs du club¦Vereinsfarben¦Colori del club¦Cores do clube
+553¦Tu dinero restante¦Ton argent restant¦Dein restliches Geld¦I tuoi soldi rimasti¦Seu dinheiro restante
+554¦Subasta¦Enchère¦Auktion¦Asta¦Leilão
+555¦Tiempo restante¦Temps restant¦Restzeit¦Tempo rimasto¦Tempo restante
+556¦Puja personalizada en millones¦Enchère personnalisée en millions¦Eigenes Gebot in Millionen¦Offerta personalizzata in milioni¦Lance personalizado em milhões
+557¦Mi once¦Mon équipe¦Mein Team¦La mia squadra¦Meu time
+558¦Actividad¦Activité¦Aktivität¦Attività¦Atividade
+559¦Grupo de jugadores¦Groupe de joueurs¦Spielerpool¦Rosa giocatori¦Grupo de jogadores
+560¦Cerrar grupo de jugadores¦Fermer le groupe de joueurs¦Spielerpool schließen¦Chiudi rosa giocatori¦Fechar grupo de jogadores

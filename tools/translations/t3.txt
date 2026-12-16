@@ -1,0 +1,112 @@
+225¦En subasta¦Aux enchères¦Wird versteigert¦All'asta¦No leilão
+226¦Sin vender · puede volver¦Invendu · peut revenir¦Unverkauft · kann zurückkommen¦Invenduto · può tornare¦Não vendido · pode voltar
+227¦valoración {1}¦note {1}¦Wertung {1}¦valutazione {1}¦nota {1}
+228¦Fichaje más caro: {1} a {2} por {3}¦Recrue la plus chère : {1} à {2} pour {3}¦Teuerste Verpflichtung: {1} zu {2} für {3}¦Acquisto più caro: {1} a {2} per {3}¦Contratação mais cara: {1} para {2} por {3}
+229¦{1} · gastado {2} · quedan {3} {4}¦{1} · dépensé {2} · reste {3} {4}¦{1} · ausgegeben {2} · übrig {3} {4}¦{1} · spesi {2} · rimasti {3} {4}¦{1} · gasto {2} · restam {3} {4}
+230¦{1} · {2} · gastado {3} · quedan {4}¦{1} · {2} · dépensé {3} · reste {4}¦{1} · {2} · ausgegeben {3} · übrig {4}¦{1} · {2} · spesi {3} · rimasti {4}¦{1} · {2} · gasto {3} · restam {4}
+231¦Modo demo: jugadores ficticios¦Mode démo : joueurs fictifs¦Demo-Modus: erfundene Spieler¦Modalità demo: giocatori fittizi¦Modo demo: jogadores fictícios
+232¦Necesitas al menos dos equipos para una liga.¦Il faut au moins deux équipes pour une ligue.¦Für eine Liga braucht es mindestens zwei Teams.¦Servono almeno due squadre per un campionato.¦São precisos pelo menos dois times para uma liga.
+233¦valoraciones de leyenda¦notes de légende¦Legenden-Wertungen¦valutazioni delle leggende¦notas de lenda
+234¦forma en FPL¦forme FPL¦FPL-Form¦forma FPL¦forma no FPL
+235¦Dale al inicio cuando todos estén mirando.¦Lance-la quand tout le monde regarde.¦Starte sie, wenn alle zuschauen.¦Avviala quando tutti stanno guardando.¦Comece quando todos estiverem assistindo.
+236¦Esperando a que el anfitrión la ponga en marcha.¦En attente du lancement par l'hôte.¦Warten, bis der Host sie startet.¦In attesa che l'host la avvii.¦Aguardando o anfitrião começar.
+237¦Cada once juega contra los demás dos veces, ida y vuelta: {1} partidos, simulados a partir de la {2} y las formaciones. {3}¦Chaque équipe affronte les autres deux fois, aller et retour : {1} matchs, simulés d'après la {2} et les schémas. {3}¦Jedes Team spielt zweimal gegen jedes andere, Hin- und Rückspiel: {1} Spiele, simuliert aus {2} und Formationen. {3}¦Ogni squadra affronta le altre due volte, andata e ritorno: {1} partite, simulate in base a {2} e moduli. {3}¦Cada time joga duas vezes contra os outros, ida e volta: {1} jogos, simulados a partir da {2} e das formações. {3}
+238¦({1}) ¡gana la liga con {2} puntos!¦({1}) remporte la ligue avec {2} points !¦({1}) gewinnt die Liga mit {2} Punkten!¦({1}) vince il campionato con {2} punti!¦({1}) vence a liga com {2} pontos!
+239¦Jornada {1} de {2}. Próximos resultados en camino…¦Journée {1} sur {2}. Prochains résultats dans un instant…¦Spieltag {1} von {2}. Nächste Ergebnisse kommen…¦Giornata {1} di {2}. Prossimi risultati in arrivo…¦Rodada {1} de {2}. Próximos resultados chegando…
+240¦¡Arranca! Llegan los primeros resultados…¦Coup d'envoi ! Les premiers résultats arrivent…¦Anpfiff! Die ersten Ergebnisse kommen…¦Si parte! Arrivano i primi risultati…¦Começou! Chegam os primeiros resultados…
+241¦Máximos goleadores¦Meilleurs buteurs¦Torjäger¦Capocannonieri¦Artilheiros
+242¦o los revelas tú¦ou tu les révèles¦oder du deckst sie auf¦o li riveli tu¦ou você os revela
+243¦{1} de {2}¦{1} sur {2}¦{1} von {2}¦{1} di {2}¦{1} de {2}
+244¦han votado. Los resultados siguen ocultos hasta que todos voten{1}.¦ont voté. Les résultats restent cachés jusqu'à ce que tout le monde vote{1}.¦haben abgestimmt. Ergebnisse bleiben verdeckt, bis alle abgestimmt haben{1}.¦hanno votato. I risultati restano nascosti finché non votano tutti{1}.¦votaram. Os resultados ficam ocultos até todos votarem{1}.
+245¦Votaste por¦Tu as voté pour¦Du hast gestimmt für¦Hai votato per¦Você votou em
+246¦. Puedes cambiarlo hasta que salgan los resultados.¦. Tu peux changer jusqu'aux résultats.¦. Du kannst es bis zu den Ergebnissen ändern.¦. Puoi cambiarlo finché non escono i risultati.¦. Você pode mudar até saírem os resultados.
+247¦Elige el mejor once. No puedes votar por tu equipo.¦Choisis la meilleure équipe. Tu ne peux pas voter pour la tienne.¦Wähle das beste Team. Für dein eigenes kannst du nicht stimmen.¦Scegli la squadra migliore. Non puoi votare la tua.¦Escolha o melhor time. Você não pode votar no seu.
+248¦¡Empate!¦Égalité !¦Unentschieden!¦Pareggio!¦Empate!
+249¦Mejor once:¦Meilleure équipe :¦Bestes Team:¦Squadra migliore:¦Melhor time:
+250¦No hubo votos.¦Aucun vote.¦Es wurden keine Stimmen abgegeben.¦Nessun voto.¦Ninguém votou.
+251¦Votos de {1}¦Votes de {1}¦Stimmen von {1}¦Voti di {1}¦Votos de {1}
+252¦Sin votos¦Aucun vote¦Keine Stimmen¦Nessun voto¦Sem votos
+253¦¿Revelar los resultados ya? Quien no haya votado se lo perderá.¦Révéler les résultats maintenant ? Ceux qui n'ont pas voté seront exclus.¦Ergebnisse jetzt aufdecken? Wer nicht abgestimmt hat, geht leer aus.¦Rivelare ora i risultati? Chi non ha votato resterà fuori.¦Revelar os resultados agora? Quem não votou fica de fora.
+254¦Reto diario¦Défi du jour¦Tageschallenge¦Sfida del giorno¦Desafio diário
+255¦Partida en solitario¦Partie solo¦Solo-Runde¦Partita in solitaria¦Partida solo
+256¦No hay nada que continuar.¦Rien à poursuivre.¦Nichts fortzusetzen.¦Niente da continuare.¦Nada para continuar.
+257¦Seguir jugando¦Continuer à jouer¦Weiterspielen¦Continua a giocare¦Continuar jogando
+258¦¡{1} sigue con {2} puntos!¦{1} continue avec {2} points !¦{1} macht mit {2} Punkten weiter!¦{1} continua con {2} punti!¦{1} continua com {2} pontos!
+259¦Partida en curso: estás mirando.¦Partie en cours : tu regardes.¦Spiel läuft – du schaust zu.¦Partita in corso: stai guardando.¦Jogo em andamento: você está assistindo.
+260¦La sala está llena: estás mirando.¦Salle pleine : tu regardes.¦Raum voll – du schaust zu.¦Stanza piena: stai guardando.¦Sala cheia: você está assistindo.
+261¦{1} se unió¦{1} a rejoint¦{1} ist beigetreten¦{1} è entrato¦{1} entrou
+262¦{1} salió del partido¦{1} a quitté le match¦{1} hat das Spiel verlassen¦{1} ha lasciato la partita¦{1} saiu da partida
+263¦Solo el anfitrión puede empezar.¦Seul l'hôte peut lancer.¦Nur der Host kann starten.¦Solo l'host può iniziare.¦Só o anfitrião pode começar.
+264¦Se necesitan al menos {1} jugadores.¦Il faut au moins {1} joueurs.¦Mindestens {1} Spieler nötig.¦Servono almeno {1} giocatori.¦São precisos pelo menos {1} jogadores.
+265¦¡Arranca! Club inicial: {1}¦Coup d'envoi ! Club de départ : {1}¦Anstoß! Startverein: {1}¦Si parte! Club di partenza: {1}¦Começou! Clube inicial: {1}
+266¦¡Se acabó el tiempo!¦Temps écoulé !¦Zeit abgelaufen!¦Tempo scaduto!¦Acabou o tempo!
+267¦No se pudo verificar esa respuesta, así que no se acepta.¦Impossible de vérifier cette réponse, elle n'est donc pas acceptée.¦Diese Antwort ließ sich nicht prüfen und zählt daher nicht.¦Impossibile verificare la risposta, quindi non è accettata.¦Não foi possível verificar essa resposta, então ela não é aceita.
+268¦{1} ya se ha usado en esta cadena.¦{1} a déjà été utilisé dans cette chaîne.¦{1} wurde in dieser Kette schon benutzt.¦{1} è già stato usato in questa catena.¦{1} já foi usado nesta corrente.
+269¦{1} ↔ {2} es demasiado obvio para el modo difícil. ¡Busca un enlace menos famoso!¦{1} ↔ {2} est trop évident en mode difficile. Trouve un lien moins connu !¦{1} ↔ {2} ist zu offensichtlich für den schweren Modus. Such eine weniger bekannte Verbindung!¦{1} ↔ {2} è troppo ovvio per la modalità difficile. Trova un collegamento meno famoso!¦{1} ↔ {2} é óbvio demais para o modo difícil. Encontre uma ligação menos famosa!
+270¦Todos los clubes de {1} ya se usaron y no quedan clubes nuevos.¦Tous les clubs de {1} ont été utilisés et il n'en reste plus de nouveaux !¦Alle Vereine von {1} sind benutzt, und es gibt keine neuen mehr!¦Tutti i club di {1} sono stati usati e non ne restano di nuovi!¦Todos os clubes de {1} já foram usados e não restam clubes novos!
+271¦Todos los clubes de {1} ya se han usado¦Tous les clubs de {1} ont été utilisés¦Alle Vereine von {1} wurden schon benutzt¦Tutti i club di {1} sono stati usati¦Todos os clubes de {1} já foram usados
+272¦{1}. ¡Nueva cadena desde {2}!¦{1}. Nouvelle chaîne à partir de {2} !¦{1}. Neue Kette ab {2}!¦{1}. Nuova catena da {2}!¦{1}. Nova corrente a partir de {2}!
+273¦Nadie pudo seguir desde {1}¦Personne n'a pu continuer après {1}¦Niemand kam von {1} aus weiter¦Nessuno è riuscito a continuare da {1}¦Ninguém conseguiu continuar a partir de {1}
+274¦¡Gana {1}!¦{1} gagne !¦{1} gewinnt!¦Vince {1}!¦{1} vence!
+275¦Puntuación final: {1}¦Score final : {1}¦Endstand: {1}¦Punteggio finale: {1}¦Pontuação final: {1}
+276¦Sala no encontrada. Revisa el código e inténtalo de nuevo.¦Salle introuvable. Vérifie le code et réessaie.¦Raum nicht gefunden. Prüfe den Code und versuch es nochmal.¦Stanza non trovata. Controlla il codice e riprova.¦Sala não encontrada. Confira o código e tente de novo.
+277¦No se pudo conectar con las bases de datos de fútbol para verificar «{1}», así que no se acepta.¦Impossible de joindre les bases de données foot pour vérifier « {1} », donc non accepté.¦Die Fußball-Datenbanken waren nicht erreichbar, um „{1}“ zu prüfen – daher zählt es nicht.¦Impossibile raggiungere i database calcistici per verificare «{1}», quindi non è accettato.¦Não foi possível acessar os bancos de dados de futebol para verificar “{1}”, então não é aceito.
+278¦No consta que {1} jugara en {2}.¦Aucune trace de {1} à {2}.¦Kein Eintrag, dass {1} für {2} gespielt hat.¦Nessun dato di {1} al {2}.¦Não há registro de {1} jogando pelo {2}.
+279¦No consta ningún futbolista llamado «{1}» en {2}.¦Aucun footballeur nommé « {1} » à {2}.¦Kein Fußballer namens „{1}“ bei {2} bekannt.¦Nessun calciatore di nome «{1}» al {2}.¦Não há registro de jogador chamado “{1}” no {2}.
+280¦No consta que {1} jugara en un club llamado «{2}».¦Aucune trace de {1} dans un club nommé « {2} ».¦Kein Eintrag, dass {1} für einen Verein namens „{2}“ gespielt hat.¦Nessun dato di {1} in un club di nome «{2}».¦Não há registro de {1} num clube chamado “{2}”.
+281¦Solo el anfitrión puede añadir mánagers IA.¦Seul l'hôte peut ajouter des managers IA.¦Nur der Host kann KI-Manager hinzufügen.¦Solo l'host può aggiungere allenatori IA.¦Só o anfitrião pode adicionar treinadores IA.
+282¦La subasta ya ha empezado.¦L'enchère a déjà commencé.¦Die Auktion hat schon begonnen.¦L'asta è già iniziata.¦O leilão já começou.
+283¦Esta sala está llena (10 mánagers).¦Cette salle est pleine (10 managers).¦Dieser Raum ist voll (10 Manager).¦Questa stanza è piena (10 allenatori).¦Esta sala está cheia (10 treinadores).
+284¦No quedan mánagers IA disponibles.¦Plus de managers IA disponibles.¦Keine KI-Manager mehr verfügbar.¦Nessun altro allenatore IA disponibile.¦Não há mais treinadores IA disponíveis.
+285¦{1} (IA) se unió como {2}¦{1} (IA) a rejoint en tant que {2}¦{1} (KI) ist als {2} beigetreten¦{1} (IA) è entrato come {2}¦{1} (IA) entrou como {2}
+286¦La IA no tiene nada que hacer.¦Rien à faire pour l'IA.¦Für die KI gibt es nichts zu tun.¦Niente da fare per l'IA.¦Nada para a IA fazer.
+287¦Bloqueo por puja de salto.¦Verrou d'enchère sautée.¦Sperre nach Sprunggebot.¦Blocco per rilancio.¦Bloqueio por lance em salto.
+288¦Solo el anfitrión puede cambiar las reglas.¦Seul l'hôte peut changer les règles.¦Nur der Host kann die Regeln ändern.¦Solo l'host può cambiare le regole.¦Só o anfitrião pode mudar as regras.
+289¦Las reglas se bloquean al empezar la subasta.¦Les règles sont verrouillées une fois l'enchère lancée.¦Die Regeln sind nach Auktionsstart gesperrt.¦Le regole si bloccano all'inizio dell'asta.¦As regras ficam travadas depois que o leilão começa.
+290¦Elige un tope de precio de la lista.¦Choisis un plafond dans la liste.¦Wähle eine Preisgrenze aus der Liste.¦Scegli un tetto di prezzo dall'elenco.¦Escolha um teto de preço da lista.
+291¦Elige una opción de precio de salida de la lista.¦Choisis une option de prix de départ dans la liste.¦Wähle eine Startpreis-Option aus der Liste.¦Scegli un'opzione di prezzo di partenza dall'elenco.¦Escolha uma opção de preço inicial da lista.
+292¦Elige un grupo de jugadores de la lista.¦Choisis un groupe de joueurs dans la liste.¦Wähle einen Spielerpool aus der Liste.¦Scegli una rosa di giocatori dall'elenco.¦Escolha um grupo de jogadores da lista.
+293¦Elige un modo de la lista.¦Choisis un mode dans la liste.¦Wähle einen Modus aus der Liste.¦Scegli una modalità dall'elenco.¦Escolha um modo da lista.
+294¦Escribe un nombre.¦Saisis un nom.¦Gib einen Namen ein.¦Inserisci un nome.¦Digite um nome.
+295¦Escribe un nombre de equipo.¦Saisis un nom d'équipe.¦Gib einen Teamnamen ein.¦Inserisci un nome per la squadra.¦Digite um nome de time.
+296¦Esta subasta ya ha empezado, así que la sala está cerrada.¦Cette enchère a déjà commencé, la salle est donc fermée.¦Diese Auktion läuft schon, der Raum ist gesperrt.¦Questa asta è già iniziata, quindi la stanza è chiusa.¦Este leilão já começou, então a sala está fechada.
+297¦Alguien en esta sala ya tiene ese nombre.¦Quelqu'un dans cette salle a déjà ce nom.¦Jemand in diesem Raum hat schon diesen Namen.¦Qualcuno in questa stanza ha già quel nome.¦Alguém nesta sala já tem esse nome.
+298¦{1} se unió como {2}¦{1} a rejoint en tant que {2}¦{1} ist als {2} beigetreten¦{1} è entrato come {2}¦{1} entrou como {2}
+299¦Solo el anfitrión puede hacer eso.¦Seul l'hôte peut faire ça.¦Nur der Host kann das.¦Solo l'host può farlo.¦Só o anfitrião pode fazer isso.
+300¦Mánager desconocido.¦Manager inconnu.¦Unbekannter Manager.¦Allenatore sconosciuto.¦Treinador desconhecido.
+301¦Ese enlace para volver ha caducado o ya se usó.¦Ce lien pour revenir a expiré ou a déjà servi.¦Dieser Rückkehr-Link ist abgelaufen oder wurde schon benutzt.¦Quel link per rientrare è scaduto o già usato.¦Esse link de retorno expirou ou já foi usado.
+302¦Ese puesto ya no existe.¦Cette place n'existe plus.¦Dieser Platz existiert nicht mehr.¦Quel posto non esiste più.¦Essa vaga não existe mais.
+303¦{1} se pasó a otro dispositivo¦{1} est passé sur un autre appareil¦{1} ist auf ein neues Gerät gewechselt¦{1} è passato a un altro dispositivo¦{1} mudou para outro aparelho
+304¦Solo el anfitrión puede quitar mánagers.¦Seul l'hôte peut retirer des managers.¦Nur der Host kann Manager entfernen.¦Solo l'host può rimuovere allenatori.¦Só o anfitrião pode remover treinadores.
+305¦No puedes quitarte a ti mismo.¦Tu ne peux pas te retirer toi-même.¦Du kannst dich nicht selbst entfernen.¦Non puoi rimuovere te stesso.¦Você não pode remover a si mesmo.
+306¦La subasta ha terminado, así que todos los equipos se quedan.¦L'enchère est finie, toutes les équipes restent.¦Die Auktion ist vorbei, alle Teams bleiben drin.¦L'asta è finita, quindi tutte le squadre restano.¦O leilão acabou, então todos os times ficam.
+307¦El anfitrión quitó a {1}¦{1} a été retiré par l'hôte¦{1} wurde vom Host entfernt¦{1} è stato rimosso dall'host¦{1} foi removido pelo anfitrião
+308¦. Sus {1} fichajes vuelven al sorteo¦. Ses {1} recrues retournent dans le tirage¦. Seine {1} Verpflichtungen gehen zurück in die Ziehung¦. I suoi {1} acquisti tornano nel sorteggio¦. Suas {1} contratações voltam ao sorteio
+309¦El anfitrión expulsó a {1}{2}.¦{1} a été exclu par l'hôte{2}.¦{1} wurde vom Host rausgeworfen{2}.¦{1} è stato espulso dall'host{2}.¦{1} foi expulso pelo anfitrião{2}.
+310¦{1} era el máximo pujador, así que la puja por {2} vuelve a empezar¦{1} menait les enchères, celles pour {2} reprennent donc à zéro¦{1} war Höchstbietender, daher beginnt das Bieten auf {2} neu¦{1} era il miglior offerente, quindi l'asta per {2} riparte¦{1} tinha o maior lance, então os lances por {2} recomeçam
+311¦Los puestos se cierran al empezar la subasta.¦Les places sont verrouillées une fois l'enchère lancée.¦Plätze sind nach Auktionsstart gesperrt.¦I posti si bloccano all'inizio dell'asta.¦As vagas fecham quando o leilão começa.
+312¦El anfitrión no puede salir de la sala de espera. Cierra la sala.¦L'hôte ne peut pas quitter le salon. Ferme simplement la salle.¦Der Host kann die Lobby nicht verlassen. Schließ einfach den Raum.¦L'host non può lasciare la sala d'attesa. Chiudi la stanza.¦O anfitrião não pode sair do lobby. Basta fechar a sala.
+313¦Solo el anfitrión puede empezar la subasta.¦Seul l'hôte peut lancer l'enchère.¦Nur der Host kann die Auktion starten.¦Solo l'host può iniziare l'asta.¦Só o anfitrião pode começar o leilão.
+314¦Necesitas al menos {1} mánagers listos para empezar.¦Il faut au moins {1} managers prêts pour commencer.¦Zum Start brauchst du mindestens {1} bereite Manager.¦Servono almeno {1} allenatori pronti per iniziare.¦São precisos pelo menos {1} treinadores prontos para começar.
+315¦Una sala puede tener como máximo {1} mánagers.¦Une salle peut avoir au plus {1} managers.¦Ein Raum kann höchstens {1} Manager haben.¦Una stanza può avere al massimo {1} allenatori.¦Uma sala pode ter no máximo {1} treinadores.
+316¦Aún no hay datos de jugadores.¦Pas encore de données joueurs.¦Noch keine Spielerdaten verfügbar.¦Dati dei giocatori non ancora disponibili.¦Ainda não há dados de jogadores.
+317¦{1}: se necesitan {2}, {3} disponibles (faltan {4})¦{1} : {2} nécessaires, {3} disponibles (il en manque {4})¦{1}: {2} nötig, {3} verfügbar ({4} fehlen)¦{1}: ne servono {2}, {3} disponibili (ne mancano {4})¦{1}: precisa de {2}, {3} disponíveis (faltam {4})
+318¦Este grupo de jugadores no da un once válido a {1} mánagers. {2}.¦Ce groupe de joueurs ne permet pas une équipe valide pour {1} managers. {2}.¦Dieser Spielerpool reicht nicht für gültige Teams für {1} Manager. {2}.¦Questa rosa non basta per una formazione valida per {1} allenatori. {2}.¦Este grupo de jogadores não dá um time válido para {1} treinadores. {2}.
+319¦{1} no estaba listo y se quedó fuera¦{1} n'était pas prêt et a été laissé de côté¦{1} war nicht bereit und bleibt außen vor¦{1} non era pronto ed è rimasto fuori¦{1} não estava pronto e ficou de fora
+320¦La subasta está en marcha con {1} mánagers. Los puestos ya están cerrados.¦L'enchère est lancée avec {1} managers. Les places sont verrouillées.¦Die Auktion läuft mit {1} Managern. Die Plätze sind jetzt gesperrt.¦L'asta è partita con {1} allenatori. I posti ora sono bloccati.¦O leilão está em andamento com {1} treinadores. As vagas estão fechadas.
+321¦Tu equipo está completo.¦Ton équipe est complète.¦Dein Team ist komplett.¦La tua squadra è completa.¦Seu time está completo.
+322¦No encaja en tu {1}: no tiene hueco para un {2}.¦Ne rentre pas dans ton {1} : pas de place pour un {2}.¦Passt nicht in dein {1}: kein Platz für einen {2}.¦Non entra nel tuo {1}: non c'è posto per un {2}.¦Não cabe no seu {1}: não há vaga para um {2}.
+323¦No encaja en tu once: tu {1} {2} completo.¦Ne rentre pas dans ton équipe : ton {1} {2} complet.¦Passt nicht in dein Team: dein {1} {2} voll.¦Non entra nella tua squadra: il tuo {1} {2} completo.¦Não cabe no seu time: seu {1} {2} completo.
+324¦Otros equipos necesitan los {1} disponibles que quedan.¦D'autres équipes ont besoin des {1} restants.¦Andere Teams brauchen die übrigen {1}.¦Altre squadre hanno bisogno dei {1} rimasti.¦Outros times precisam dos {1} restantes.
+325¦Otro equipo necesita el último {1} disponible.¦Une autre équipe a besoin du dernier {1}.¦Ein anderes Team braucht den letzten {1}.¦Un'altra squadra ha bisogno dell'ultimo {1}.¦Outro time precisa do último {1}.
+326¦Ficharlo te dejaría sin {1} disponibles para tu once.¦Le recruter ne te laisserait aucun {1} pour ton équipe.¦Ihn zu verpflichten ließe dir keinen {1} für dein Team.¦Prenderlo ti lascerebbe senza {1} per la tua squadra.¦Contratá-lo deixaria você sem {1} para o seu time.
+327¦Los jugadores sin vender vuelven al sorteo¦Les joueurs invendus reviennent dans le tirage¦Unverkaufte Spieler sind zurück in der Ziehung¦I giocatori invenduti tornano nel sorteggio¦Jogadores não vendidos voltam ao sorteio
+328¦Bajan los precios: todos los que quedan salen ahora a £1m¦Les prix baissent : tous les joueurs restants démarrent à 1 M£¦Preise fallen: Alle übrigen Spieler starten jetzt bei £1 Mio.¦I prezzi scendono: tutti i giocatori rimasti partono da £1m¦Os preços caem: todos que restam agora começam em £1m
+329¦Ningún equipo sin completar puede comprar a los jugadores que quedan.¦Aucune équipe incomplète ne peut acheter les joueurs restants.¦Kein unvollständiges Team kann die übrigen Spieler kaufen.¦Nessuna squadra incompleta può acquistare i giocatori rimasti.¦Nenhum time incompleto pode comprar os jogadores que restam.
+330¦Todos necesitan aún un portero, así que salen los porteros¦Tout le monde a encore besoin d'un gardien, les gardiens passent donc ensuite¦Alle brauchen noch einen Torwart, deshalb kommen jetzt die Torhüter¦Tutti hanno ancora bisogno di un portiere, quindi arrivano i portieri¦Todos ainda precisam de goleiro, então os goleiros vêm agora
+331¦La subasta no está en marcha.¦L'enchère n'est pas en cours.¦Die Auktion läuft nicht.¦L'asta non è in corso.¦O leilão não está em andamento.
+332¦La subasta está en pausa.¦L'enchère est en pause.¦Die Auktion ist pausiert.¦L'asta è in pausa.¦O leilão está pausado.
+333¦La subasta de ese jugador ya terminó.¦L'enchère de ce joueur est déjà terminée.¦Die Auktion für diesen Spieler ist schon vorbei.¦L'asta per quel giocatore è già finita.¦O leilão desse jogador já terminou.
+334¦{1} está en el tope de {2}. Pulsa Igualar para entrar en el sorteo.¦{1} est au plafond de {2}. Appuie sur Égaler pour entrer dans le tirage.¦{1} steht an der Grenze von {2}. Tippe auf Mitgehen für den Losentscheid.¦{1} è al tetto di {2}. Tocca Pareggia per entrare nel sorteggio.¦{1} está no teto de {2}. Toque em Igualar para entrar no sorteio.
+335¦Ya tienes la puja más alta.¦Tu as déjà la meilleure enchère.¦Du bist schon Höchstbietender.¦Hai già l'offerta più alta.¦Você já tem o maior lance.
+336¦Has pasado con este jugador.¦Tu as passé pour ce joueur.¦Du hast bei diesem Spieler gepasst.¦Hai passato su questo giocatore.¦Você passou neste jogador.

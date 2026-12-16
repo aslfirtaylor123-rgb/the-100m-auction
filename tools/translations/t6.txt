@@ -1,0 +1,146 @@
+561¦Busca jugadores o clubes¦Cherche des joueurs ou des clubs¦Spieler oder Vereine suchen¦Cerca giocatori o club¦Buscar jogadores ou clubes
+562¦Buscar jugadores¦Chercher des joueurs¦Spieler suchen¦Cerca giocatori¦Buscar jogadores
+563¦Filtro de posición¦Filtre de poste¦Positionsfilter¦Filtro ruolo¦Filtro de posição
+564¦Filtro de estado¦Filtre de statut¦Statusfilter¦Filtro stato¦Filtro de status
+565¦Secciones¦Sections¦Bereiche¦Sezioni¦Seções
+566¦Equipo anterior¦Équipe précédente¦Vorheriges Team¦Squadra precedente¦Time anterior
+567¦Equipos¦Équipes¦Teams¦Squadre¦Times
+568¦Equipo siguiente¦Équipe suivante¦Nächstes Team¦Squadra successiva¦Próximo time
+569¦Jornadas¦Journées¦Spieltage¦Giornate¦Rodadas
+570¦Equipos a los que puedes votar¦Équipes pour lesquelles tu peux voter¦Teams, für die du stimmen kannst¦Squadre che puoi votare¦Times em que você pode votar
+571¦MODO DEMO: jugadores y clubes ficticios. No es el top 300 actual.¦MODE DÉMO : joueurs et clubs fictifs. Ce n'est pas le top 300 actuel.¦DEMO-MODUS: erfundene Spieler und Vereine. Das ist nicht die aktuelle Top 300.¦MODALITÀ DEMO: giocatori e club fittizi. Non è la top 300 attuale.¦MODO DEMO: jogadores e clubes fictícios. Não é o top 300 atual.
+572¦Elige tu formación y arma un once de la Premier League (o un rápido fútbol 7) con £100m, con jugadores de esta temporada o leyendas de siempre. Un jugador real cada vez. Nunca sabes quién viene.¦Choisis ton schéma et monte une équipe de Premier League (ou un match à 7 rapide) avec 100 M£, avec les joueurs de cette saison ou des légendes de tous les temps. Un vrai joueur à la fois. Tu ne sais jamais qui arrive.¦Wähle deine Formation und stell mit £100 Mio. ein Premier-League-Team (oder ein schnelles 7er-Team) zusammen – aus Spielern dieser Saison oder Legenden aller Zeiten. Ein echter Spieler nach dem anderen. Du weißt nie, wer als Nächstes kommt.¦Scegli il modulo e costruisci una squadra di Premier League (o un veloce calcio a 7) con £100m, con i giocatori di questa stagione o le leggende di sempre. Un giocatore vero alla volta. Non sai mai chi arriva.¦Escolha sua formação e monte um time da Premier League (ou um futebol 7 rápido) com £100m, com jogadores desta temporada ou lendas de todos os tempos. Um jogador real por vez. Você nunca sabe quem vem.
+573¦Con tus amigos¦Avec tes potes¦Mit deinen Freunden¦Con i tuoi amici¦Com seus amigos
+574¦Crear una sala¦Héberger une salle¦Raum hosten¦Ospita una stanza¦Criar uma sala
+575¦Tu nombre¦Ton nom¦Dein Name¦Il tuo nome¦Seu nome
+576¦Nombre del equipo¦Nom de l'équipe¦Teamname¦Nome della squadra¦Nome do time
+577¦Esta temporada¦Cette saison¦Diese Saison¦Questa stagione¦Esta temporada
+578¦Leyendas de siempre¦Légendes de tous les temps¦Legenden aller Zeiten¦Leggende di sempre¦Lendas de todos os tempos
+579¦Clave de anfitrión¦Code d'hôte¦Host-Passwort¦Codice host¦Senha de anfitrião
+580¦Los datos de jugadores en directo no están disponibles ahora¦Les données joueurs en direct sont indisponibles pour l'instant¦Live-Spielerdaten sind gerade nicht verfügbar¦I dati dei giocatori in diretta non sono disponibili ora¦Os dados de jogadores ao vivo não estão disponíveis agora
+581¦y aún no hay ninguna copia guardada.¦et il n'y a pas encore de copie enregistrée.¦und es gibt noch keine gespeicherte Kopie.¦e non c'è ancora una copia salvata.¦e ainda não há cópia salva.
+582¦Usar modo demo (jugadores ficticios, bien identificados)¦Utiliser le mode démo (joueurs fictifs, clairement signalés)¦Demo-Modus nutzen (erfundene Spieler, klar gekennzeichnet)¦Usa la modalità demo (giocatori fittizi, ben indicati)¦Usar modo demo (jogadores fictícios, bem identificados)
+583¦Crear sala¦Créer la salle¦Raum erstellen¦Crea stanza¦Criar sala
+584¦Por tu cuenta¦En solo¦Allein¦Da solo¦Sozinho
+585¦Rivales IA¦Adversaires IA¦KI-Gegner¦Avversari IA¦Adversários IA
+586¦1 mánager IA¦1 manager IA¦1 KI-Manager¦1 allenatore IA¦1 treinador IA
+587¦2 mánagers IA¦2 managers IA¦2 KI-Manager¦2 allenatori IA¦2 treinadores IA
+588¦3 mánagers IA¦3 managers IA¦3 KI-Manager¦3 allenatori IA¦3 treinadores IA
+589¦4 mánagers IA¦4 managers IA¦4 KI-Manager¦4 allenatori IA¦4 treinadores IA
+590¦5 mánagers IA¦5 managers IA¦5 KI-Manager¦5 allenatori IA¦5 treinadores IA
+591¦6 mánagers IA¦6 managers IA¦6 KI-Manager¦6 allenatori IA¦6 treinadores IA
+592¦7 mánagers IA¦7 managers IA¦7 KI-Manager¦7 allenatori IA¦7 treinadores IA
+593¦8 mánagers IA¦8 managers IA¦8 KI-Manager¦8 allenatori IA¦8 treinadores IA
+594¦9 mánagers IA¦9 managers IA¦9 KI-Manager¦9 allenatori IA¦9 treinadores IA
+595¦Fútbol 11¦À 11¦11er-Fußball¦Calcio a 11¦Futebol 11
+596¦Fútbol 7 (rápido)¦À 7 (rapide)¦7er-Fußball (schnell)¦Calcio a 7 (veloce)¦Futebol 7 (rápido)
+597¦Jugar¦Jouer¦Spielen¦Gioca¦Jogar
+598¦¿Tienes un código?¦Tu as un code ?¦Hast du einen Code?¦Hai un codice?¦Tem um código?
+599¦Entrar en una sala¦Rejoindre une salle¦Raum beitreten¦Entra in una stanza¦Entrar numa sala
+600¦Entrar en la sala¦Rejoindre la salle¦Beitreten¦Entra nella stanza¦Entrar na sala
+601¦Idioma¦Langue¦Sprache¦Lingua¦Idioma
+602¦Noches de subasta semanales, clasificaciones y juegos nuevos antes que nadie¦Soirées enchères chaque semaine, classements et nouveaux jeux en avant-première¦Wöchentliche Auktionsabende, Bestenlisten und neue Spiele zuerst¦Serate d'asta settimanali, classifiche e nuovi giochi in anteprima¦Noites de leilão semanais, rankings e jogos novos em primeira mão
+603¦No hace falta cuenta. Tu puesto se guarda en este navegador.¦Pas de compte nécessaire. Ta place est enregistrée dans ce navigateur.¦Kein Konto nötig. Dein Platz wird in diesem Browser gespeichert.¦Nessun account necessario. Il tuo posto è salvato in questo browser.¦Não precisa de conta. Sua vaga fica salva neste navegador.
+604¦Admin de datos¦Admin des données¦Datenverwaltung¦Gestione dati¦Admin de dados
+605¦Compartir¦Partager¦Teilen¦Condividi¦Compartilhar
+606¦¿Necesitas jugadores? Encuentra partida en nuestro Discord¦Besoin de joueurs ? Trouve une partie sur notre Discord¦Spieler gesucht? Finde ein Spiel auf unserem Discord¦Ti servono giocatori? Trova una partita sul nostro Discord¦Precisa de jogadores? Encontre uma partida no nosso Discord
+607¦Mánagers¦Managers¦Manager¦Allenatori¦Treinadores
+608¦+ Añadir mánager IA¦+ Ajouter un manager IA¦+ KI-Manager hinzufügen¦+ Aggiungi allenatore IA¦+ Adicionar treinador IA
+609¦Empezar la subasta¦Lancer l'enchère¦Auktion starten¦Inizia l'asta¦Começar o leilão
+610¦Esperando a que el anfitrión empiece. Cuando empiece, la sala se cierra a nuevos mánagers.¦En attente de l'hôte. Une fois lancée, la salle est fermée aux nouveaux managers.¦Warten auf den Start durch den Host. Danach ist der Raum für neue Manager gesperrt.¦In attesa che l'host inizi. Una volta iniziata, la stanza si chiude ai nuovi allenatori.¦Aguardando o anfitrião começar. Depois que começar, a sala fecha para novos treinadores.
+611¦Reglas de la sala¦Règles de la salle¦Raumregeln¦Regole della stanza¦Regras da sala
+612¦Tope de precio¦Plafond de prix¦Preisgrenze¦Tetto di prezzo¦Teto de preço
+613¦Sin tope¦Sans plafond¦Keine Grenze¦Nessun tetto¦Sem teto
+614¦£20m por jugador¦20 M£ par joueur¦£20 Mio. pro Spieler¦£20m a giocatore¦£20m por jogador
+615¦£30m por jugador¦30 M£ par joueur¦£30 Mio. pro Spieler¦£30m a giocatore¦£30m por jogador
+616¦£40m por jugador¦40 M£ par joueur¦£40 Mio. pro Spieler¦£40m a giocatore¦£40m por jogador
+617¦£50m por jugador¦50 M£ par joueur¦£50 Mio. pro Spieler¦£50m a giocatore¦£50m por jogador
+618¦Precios de salida¦Prix de départ¦Startpreise¦Prezzi di partenza¦Preços iniciais
+619¦Los mejores salen más caros¦Les meilleurs démarrent plus haut¦Topspieler starten höher¦I migliori partono più alti¦Os melhores começam mais caros
+620¦Todos salen a £1m¦Tout le monde démarre à 1 M£¦Alle starten bei £1 Mio.¦Tutti partono da £1m¦Todos começam em £1m
+621¦Tu formación¦Ton schéma¦Deine Formation¦Il tuo modulo¦Sua formação
+622¦Cada uno elige la suya. También puedes cambiarla durante la subasta, siempre que tus fichajes sigan encajando.¦Chacun choisit le sien. Tu peux aussi le changer pendant l'enchère, tant que tes recrues rentrent.¦Jeder wählt seine eigene. Du kannst sie auch während der Auktion ändern, solange deine Verpflichtungen passen.¦Ognuno sceglie il suo. Puoi cambiarlo anche durante l'asta, purché i tuoi acquisti ci stiano ancora.¦Cada um escolhe a sua. Você pode mudar durante o leilão, desde que suas contratações ainda caibam.
+623¦Datos de jugadores¦Données joueurs¦Spielerdaten¦Dati giocatori¦Dados de jogadores
+624¦Salir de la sala¦Quitter la salle¦Raum verlassen¦Lascia la stanza¦Sair da sala
+625¦En pausa¦En pause¦Pausiert¦In pausa¦Pausado
+626¦Esperando…¦En attente…¦Warte…¦In attesa…¦Aguardando…
+627¦Liderando¦En tête¦Führt¦In testa¦Liderando
+628¦Tu puja máxima¦Ton enchère max¦Dein Höchstgebot¦La tua offerta massima¦Seu lance máximo
+629¦Pasar¦Passer¦Passen¦Passa¦Passar
+630¦Pujar £1m¦Enchérir 1 M£¦£1 Mio. bieten¦Offri £1m¦Dar lance de £1m
+631¦Puja de salto¦Enchère sautée¦Sprunggebot¦Rilancio¦Lance em salto
+632¦Pujar¦Enchérir¦Bieten¦Offri¦Dar lance
+633¦Toca un fichaje y luego otro hueco donde pueda jugar para moverlo o intercambiarlo.¦Touche une recrue, puis une autre place où elle peut jouer pour la déplacer ou l'échanger.¦Tippe auf eine Verpflichtung und dann auf einen anderen passenden Platz, um zu verschieben oder zu tauschen.¦Tocca un acquisto, poi un altro posto in cui può giocare per spostarlo o scambiarlo.¦Toque numa contratação e depois noutra vaga em que ela possa jogar para mover ou trocar.
+634¦Mánager¦Manager¦Manager¦Allenatore¦Treinador
+635¦Queda¦Reste¦Übrig¦Rimasti¦Resta
+636¦Cerrar¦Fermer¦Schließen¦Chiudi¦Fechar
+637¦Grupo¦Groupe¦Pool¦Rosa¦Grupo
+638¦Equipos finales¦Équipes finales¦Endgültige Teams¦Squadre finali¦Times finais
+639¦Publica tu equipo en nuestro Discord¦Poste ton équipe sur notre Discord¦Teile dein Team auf unserem Discord¦Pubblica la tua squadra sul nostro Discord¦Poste seu time no nosso Discord
+640¦Descargar imagen¦Télécharger l'image¦Bild herunterladen¦Scarica immagine¦Baixar imagem
+641¦Minilinga¦Mini-ligue¦Mini-Liga¦Minicampionato¦Minilinga
+642¦Arrancar la liga¦Lancer la ligue¦Liga anpfeifen¦Avvia il campionato¦Começar a liga
+643¦Saltar a la clasificación final¦Passer au classement final¦Zur Abschlusstabelle springen¦Salta alla classifica finale¦Pular para a tabela final
+644¦Equipo¦Équipe¦Team¦Squadra¦Time
+645¦Vota el mejor once¦Vote pour la meilleure équipe¦Stimm für das beste Team¦Vota la squadra migliore¦Vote no melhor time
+646¦Revelar resultados ya¦Révéler les résultats¦Ergebnisse jetzt aufdecken¦Rivela ora i risultati¦Revelar resultados agora
+647¦Comparar¦Comparer¦Vergleichen¦Confronta¦Comparar
+648¦Gastado¦Dépensé¦Ausgegeben¦Spesi¦Gasto
+649¦Valoración¦Note¦Wertung¦Valutazione¦Nota
+650¦Más caro¦Plus cher¦Teuerster¦Più caro¦Mais caro
+651¦Volver al inicio¦Retour au début¦Zurück zum Start¦Torna all'inizio¦Voltar ao início
+652¦Reconectando…¦Reconnexion…¦Verbinde neu…¦Riconnessione…¦Reconectando…
+653¦Leyendas de la Premier League, ordenadas por su mejor nivel¦Légendes de la Premier League, classées par niveau maximal¦Premier-League-Legenden, nach Bestform sortiert¦Leggende della Premier League, in ordine di valutazione massima¦Lendas da Premier League, ordenadas pelo auge
+654¦Aún no hay puntuaciones hoy. Sé el primero.¦Pas encore de score aujourd'hui. Sois le premier.¦Heute noch keine Ergebnisse. Sei der Erste.¦Nessun punteggio oggi. Sii il primo.¦Nenhuma pontuação hoje ainda. Seja o primeiro.
+655¦Aún no hay partidas en solitario. Marca el primer récord.¦Pas encore de partie solo. Établis le premier record.¦Noch keine Solo-Runden. Stell den ersten Rekord auf.¦Ancora nessuna partita in solitaria. Fai il primo record.¦Nenhuma partida solo ainda. Faça o primeiro recorde.
+656¦Ganada¦Gagné¦Gewonnen¦Vinta¦Venceu
+657¦Aún no hay partidos.¦Pas encore de matchs.¦Noch keine Spiele.¦Ancora nessuna partita.¦Nenhuma partida ainda.
+658¦Juega un partido para empezar tus estadísticas.¦Joue un match pour lancer tes stats.¦Spiel eine Partie, um deine Statistik zu starten.¦Gioca una partita per iniziare le tue statistiche.¦Jogue uma partida para começar suas estatísticas.
+659¦Anfitrión¦Hôte¦Host¦Host¦Anfitrião
+660¦Esperando jugador…¦En attente d'un joueur…¦Warte auf Spieler…¦In attesa di un giocatore…¦Aguardando jogador…
+661¦Modo difícil: sin superestrellas ni enlaces icónicos¦Mode difficile : pas de superstars, pas de liens célèbres¦Schwerer Modus: keine Superstars, keine berühmten Verbindungen¦Modalità difficile: niente superstar né collegamenti iconici¦Modo difícil: sem superestrelas nem ligações icônicas
+662¦· eliminado¦· éliminé¦· ausgeschieden¦· eliminato¦· eliminado
+663¦Listo¦Terminé¦Fertig¦Fatto¦Pronto
+664¦Elige tu club. Cambia los colores de todas las páginas, solo en este móvil u ordenador.¦Choisis ton club. Ça change les couleurs de toutes les pages, sur ce téléphone ou cet ordinateur uniquement.¦Wähle deinen Verein. Das ändert die Farben auf allen Seiten, nur auf diesem Handy oder Computer.¦Scegli il tuo club. Cambia i colori di tutte le pagine, solo su questo telefono o computer.¦Escolha seu clube. Isso muda as cores de todas as páginas, só neste celular ou computador.
+665¦La página se recarga en tu idioma. Si estás en una partida, volverás a ella.¦La page se recharge dans ta langue. Si tu es en pleine partie, tu la retrouveras.¦Die Seite lädt in deiner Sprache neu. Bist du in einem Spiel, kommst du wieder hinein.¦La pagina si ricarica nella tua lingua. Se sei in una partita, rientrerai.¦A página recarrega no seu idioma. Se estiver num jogo, você volta para ele.
+666¦· la actualización en directo falla, usando la copia guardada¦· la mise à jour en direct échoue, copie enregistrée utilisée¦· Live-Aktualisierung fehlgeschlagen, gespeicherte Kopie wird genutzt¦· l'aggiornamento in diretta non funziona, uso la copia salvata¦· a atualização ao vivo está falhando, usando a cópia salva
+667¦Pulsa Estoy listo o la subasta empezará sin ti.¦Appuie sur Je suis prêt, sinon l'enchère commencera sans toi.¦Tippe auf Ich bin bereit, sonst beginnt die Auktion ohne dich.¦Tocca Sono pronto o l'asta inizierà senza di te.¦Toque em Estou pronto ou o leilão começará sem você.
+668¦Ningún jugador coincide.¦Aucun joueur ne correspond.¦Keine passenden Spieler.¦Nessun giocatore corrisponde.¦Nenhum jogador encontrado.
+669¦Ganador¦Vainqueur¦Sieger¦Vincitore¦Vencedor
+670¦portero¦gardien¦Torwart¦portiere¦goleiro
+671¦lateral derecho¦latéral droit¦Rechtsverteidiger¦terzino destro¦lateral direito
+672¦central¦défenseur central¦Innenverteidiger¦difensore centrale¦zagueiro
+673¦lateral izquierdo¦latéral gauche¦Linksverteidiger¦terzino sinistro¦lateral esquerdo
+674¦centrocampista¦milieu¦Mittelfeldspieler¦centrocampista¦meio-campista
+675¦extremo derecho¦ailier droit¦Rechtsaußen¦ala destra¦ponta direita
+676¦delantero¦attaquant¦Stürmer¦attaccante¦atacante
+677¦extremo izquierdo¦ailier gauche¦Linksaußen¦ala sinistra¦ponta esquerda
+678¦carrilero derecho¦piston droit¦rechter Schienenspieler¦esterno destro¦ala direita
+679¦carrilero izquierdo¦piston gauche¦linker Schienenspieler¦esterno sinistro¦ala esquerda
+680¦defensa¦défenseur¦Verteidiger¦difensore¦defensor
+681¦porteros¦gardiens¦Torhüter¦portieri¦goleiros
+682¦laterales derechos¦latéraux droits¦Rechtsverteidiger¦terzini destri¦laterais direitos
+683¦centrales¦défenseurs centraux¦Innenverteidiger¦difensori centrali¦zagueiros
+684¦laterales izquierdos¦latéraux gauches¦Linksverteidiger¦terzini sinistri¦laterais esquerdos
+685¦centrocampistas¦milieux¦Mittelfeldspieler¦centrocampisti¦meio-campistas
+686¦extremos derechos¦ailiers droits¦Rechtsaußen¦ali destre¦pontas direitas
+687¦delanteros¦attaquants¦Stürmer¦attaccanti¦atacantes
+688¦extremos izquierdos¦ailiers gauches¦Linksaußen¦ali sinistre¦pontas esquerdas
+689¦carrileros derechos¦pistons droits¦rechte Schienenspieler¦esterni destri¦alas direitas
+690¦carrileros izquierdos¦pistons gauches¦linke Schienenspieler¦esterni sinistri¦alas esquerdas
+691¦defensas¦défenseurs¦Verteidiger¦difensori¦defensores
+692¦Portero¦Gardien¦Torwart¦Portiere¦Goleiro
+693¦Lateral derecho¦Latéral droit¦Rechtsverteidiger¦Terzino destro¦Lateral direito
+694¦Central¦Défenseur central¦Innenverteidiger¦Difensore centrale¦Zagueiro
+695¦Lateral izquierdo¦Latéral gauche¦Linksverteidiger¦Terzino sinistro¦Lateral esquerdo
+696¦Delantero¦Attaquant¦Stürmer¦Attaccante¦Atacante
+697¦{1}/{2} · gastado {3} · quedan {4}¦{1}/{2} · dépensé {3} · reste {4}¦{1}/{2} · ausgegeben {3} · übrig {4}¦{1}/{2} · spesi {3} · rimasti {4}¦{1}/{2} · gasto {3} · restam {4}
+698¦{1} · gastado {2} · quedan {3}¦{1} · dépensé {2} · reste {3}¦{1} · ausgegeben {2} · übrig {3}¦{1} · spesi {2} · rimasti {3}¦{1} · gasto {2} · restam {3}
+699¦{1} · {2} s¦{1} · {2} s¦{1} · {2} s¦{1} · {2} s¦{1} · {2} s
+700¦TÚ¦TOI¦DU¦TU¦VOCÊ
+701¦Apóyanos¦Soutiens-nous¦Unterstütze uns¦Sostienici¦Apoie a gente
+702¦Apoya la web¦Soutiens le site¦Unterstütze die Seite¦Sostieni il sito¦Apoie o site
+703¦Mantén los juegos gratis y el servidor en marcha. Cada café ayuda.¦Garde les jeux gratuits et le serveur en marche. Chaque café compte.¦Halte die Spiele kostenlos und den Server am Laufen. Jeder Kaffee hilft.¦Mantieni i giochi gratis e il server acceso. Ogni caffè aiuta.¦Mantenha os jogos grátis e o servidor no ar. Cada café ajuda.
+704¦Aportar¦Participer¦Beitragen¦Contribuisci¦Contribuir
+705¦¿Te ha gustado? Ayuda a que los juegos sigan gratis¦Ça t'a plu ? Aide à garder les jeux gratuits¦Hat's gefallen? Hilf, die Spiele kostenlos zu halten¦Ti è piaciuto? Aiutaci a tenere i giochi gratis¦Curtiu? Ajude a manter os jogos grátis
+706¦Si decides apoyarnos, el pago lo gestiona Ko-fi o Buy Me a Coffee. Nunca vemos los datos de tu tarjeta.¦Si tu choisis de nous soutenir, le paiement est géré par Ko-fi ou Buy Me a Coffee. Nous ne voyons jamais tes données de carte.¦Wenn du uns unterstützt, läuft die Zahlung über Ko-fi oder Buy Me a Coffee. Deine Kartendaten sehen wir nie.¦Se scegli di sostenerci, il pagamento è gestito da Ko-fi o Buy Me a Coffee. Non vediamo mai i dati della tua carta.¦Se você decidir nos apoiar, o pagamento é feito pelo Ko-fi ou Buy Me a Coffee. Nunca vemos os dados do seu cartão.
